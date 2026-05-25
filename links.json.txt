@@ -1,25 +1,25 @@
 [
     {
         "title": "Discord Server",
-        "url": "https://discord.gg/stars-community",
+        "url": "https://discord.gg/sfdRGj7Gqr",
         "class": "link-discord",
         "icon": "fab fa-discord"
     },
     {
         "title": "GitHub Profile",
-        "url": "https://github.com/YOUR_GITHUB_USERNAME",
+        "url": "https://github.com/purehurr",
         "class": "btn-github",
         "icon": "fab fa-github"
     },
     {
         "title": "Twitter Profile",
-        "url": "https://twitter.com/YOUR_TWITTER",
+        "url": "https://twitter.com/purehurr",
         "class": "link-twitter",
         "icon": "fab fa-twitter"
     },
     {
         "title": "Telegram Channel",
-        "url": "https://t.me/YOUR_TELEGRAM",
+        "url": "https://t.me/purehurr",
         "class": "link-telegram",
         "icon": "fab fa-telegram-plane"
     }
