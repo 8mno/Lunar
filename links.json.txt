@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Discord Server",
+        "url": "https://discord.gg/stars-community",
+        "class": "link-discord",
+        "icon": "fab fa-discord"
+    },
+    {
+        "title": "GitHub Profile",
+        "url": "https://github.com/YOUR_GITHUB_USERNAME",
+        "class": "btn-github",
+        "icon": "fab fa-github"
+    },
+    {
+        "title": "Twitter Profile",
+        "url": "https://twitter.com/YOUR_TWITTER",
+        "class": "link-twitter",
+        "icon": "fab fa-twitter"
+    },
+    {
+        "title": "Telegram Channel",
+        "url": "https://t.me/YOUR_TELEGRAM",
+        "class": "link-telegram",
+        "icon": "fab fa-telegram-plane"
+    }
+]

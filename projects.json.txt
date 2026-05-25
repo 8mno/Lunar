@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Mythx",
+    "type": "discord_bot",
+    "status": "Active",
+    "description": "Mythx is a powerful Discord bot designed to enhance and automate your server experience.",
+    "detailed_description": "It provides advanced tools for emoji and sticker management, smart duplication prevention, and seamless server integration. Built for performance and reliability, Mythx ensures your community stays organized, optimized, and fully customizable with ease.",
+    "link": "https://discord.com/oauth2/authorize?client_id=968927186490884116&permissions=8&integration_type=0&scope=bot",
+    "support_link": "https://discord.gg/sfdRGj7Gqr",
+    "features": [
+      { "type": "speed", "text": "Fast" },
+      { "type": "shield", "text": "Secure" },
+      { "type": "cog", "text": "Fully Automated" }
+    ]
+  },
+  {
+    "name": "Hurr Purger Engine",
+    "type": "github_tool",
+    "status": "Stable",
+    "description": "Cross-platform Advanced Discord Cleanup Utility",
+    "detailed_description": "Hurr Purger Engine is a lightweight and high-performance Discord cleanup utility designed for advanced message management, intelligent rate-limit handling, and smooth execution across Termux, Linux, and Windows environments.",
+    "github_link": "https://github.com/purehurr/Hurr-Purger-Engine",
+    "features": [
+      { "type": "speed", "text": "Optimized" },
+      { "type": "code", "text": "JavaScript" }
+    ]
+  }
+]
