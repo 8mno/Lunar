@@ -28,7 +28,12 @@
         {
           "name": "/setchannel",
           "icon": "fa-solid fa-hashtag",
-          "description": "Set the channel where Mythx listens for emojis, stickers, and images to copy. Requires the Manage Server permission."
+          "description": "Set a specific channel where Mythx listens for emojis, stickers, and images to copy. Requires the Manage Server permission."
+        },
+        {
+          "name": "/removechannel",
+          "icon": "fa-solid fa-circle-xmark",
+          "description": "Remove the currently set bot channel. Mythx will go back to listening in all channels until a new one is set. Requires the Manage Server permission."
         }
       ]
     }
