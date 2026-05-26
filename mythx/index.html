@@ -62,18 +62,9 @@ body::before{
 
 /* Scrollbar */
 
-::-webkit-scrollbar{
-    width:10px;
-}
-
-::-webkit-scrollbar-track{
-    background:#0d0e14;
-}
-
-::-webkit-scrollbar-thumb{
-    background:var(--accent);
-    border-radius:20px;
-}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:#0d0e14;}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:20px;}
 
 /* Mythx Glow */
 
@@ -88,21 +79,9 @@ body::before{
 }
 
 @keyframes glowPulse{
-    0%{
-        text-shadow:
-            0 0 5px rgba(88,101,242,0.45),
-            0 0 10px rgba(88,101,242,0.25);
-    }
-    50%{
-        text-shadow:
-            0 0 10px rgba(88,101,242,0.75),
-            0 0 18px rgba(88,101,242,0.45);
-    }
-    100%{
-        text-shadow:
-            0 0 5px rgba(88,101,242,0.45),
-            0 0 10px rgba(88,101,242,0.25);
-    }
+    0%{text-shadow:0 0 5px rgba(88,101,242,0.45),0 0 10px rgba(88,101,242,0.25);}
+    50%{text-shadow:0 0 10px rgba(88,101,242,0.75),0 0 18px rgba(88,101,242,0.45);}
+    100%{text-shadow:0 0 5px rgba(88,101,242,0.45),0 0 10px rgba(88,101,242,0.25);}
 }
 
 /* Header */
@@ -129,9 +108,7 @@ header{
     gap:10px;
 }
 
-.logo span:last-child{
-    color:var(--accent);
-}
+.logo span:last-child{color:var(--accent);}
 
 .nav-links{
     display:flex;
@@ -146,9 +123,7 @@ header{
     font-weight:500;
 }
 
-.nav-links a:hover{
-    color:white;
-}
+.nav-links a:hover{color:white;}
 
 /* Hamburger */
 
@@ -169,17 +144,9 @@ header{
     transition:.3s ease;
 }
 
-.hamburger.open span:nth-child(1){
-    transform:translateY(7px) rotate(45deg);
-}
-
-.hamburger.open span:nth-child(2){
-    opacity:0;
-}
-
-.hamburger.open span:nth-child(3){
-    transform:translateY(-7px) rotate(-45deg);
-}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
 /* Mobile Menu */
 
@@ -198,9 +165,7 @@ header{
     gap:20px;
 }
 
-.mobile-menu.open{
-    display:flex;
-}
+.mobile-menu.open{display:flex;}
 
 .mobile-menu a{
     text-decoration:none;
@@ -210,9 +175,7 @@ header{
     transition:.3s ease;
 }
 
-.mobile-menu a:hover{
-    color:white;
-}
+.mobile-menu a:hover{color:white;}
 
 /* Hero */
 
@@ -239,14 +202,12 @@ header{
     font-size:.95rem;
 }
 
-.hero-badge i{
-    animation:floatIcon 2s ease-in-out infinite;
-}
+.hero-badge i{animation:floatIcon 2s ease-in-out infinite;}
 
 @keyframes floatIcon{
-    0%{ transform:translateY(0px); }
-    50%{ transform:translateY(-4px); }
-    100%{ transform:translateY(0px); }
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-4px);}
+    100%{transform:translateY(0px);}
 }
 
 .hero h1{
@@ -288,9 +249,7 @@ header{
     transition:.3s ease;
 }
 
-.btn i{
-    font-size:1rem;
-}
+.btn i{font-size:1rem;}
 
 .btn-primary{
     background:var(--accent);
@@ -298,9 +257,7 @@ header{
     box-shadow:0 10px 30px rgba(88,101,242,0.25);
 }
 
-.btn-primary:hover{
-    transform:translateY(-5px) scale(1.02);
-}
+.btn-primary:hover{transform:translateY(-5px) scale(1.02);}
 
 .btn-secondary{
     border:1px solid var(--border);
@@ -338,11 +295,7 @@ header{
     box-shadow:0 15px 40px rgba(0,0,0,0.35);
 }
 
-.stat-card i{
-    color:var(--accent);
-    font-size:1.5rem;
-    margin-bottom:15px;
-}
+.stat-card i{color:var(--accent);font-size:1.5rem;margin-bottom:15px;}
 
 .stat-card h2{
     font-size:2rem;
@@ -350,11 +303,9 @@ header{
     min-height:2.4rem;
 }
 
-.stat-card p{
-    color:var(--muted);
-}
+.stat-card p{color:var(--muted);}
 
-/* Loading Skeleton */
+/* Skeleton */
 
 .skeleton{
     display:inline-block;
@@ -373,15 +324,11 @@ header{
 }
 
 @keyframes shimmer{
-    0%{ background-position:200% 0; }
-    100%{ background-position:-200% 0; }
+    0%{background-position:200% 0;}
+    100%{background-position:-200% 0;}
 }
 
-/* Features */
-
-.features{
-    padding:110px 8%;
-}
+/* ─── Shared Section Wrapper ─────────────────── */
 
 .section-title{
     text-align:center;
@@ -389,6 +336,10 @@ header{
     margin-bottom:70px;
     font-weight:900;
 }
+
+/* Features */
+
+.features{padding:110px 8%;}
 
 .features-grid{
     display:grid;
@@ -427,22 +378,165 @@ header{
     transition:.3s ease;
 }
 
-.feature-card:hover .icon i{
-    transform:scale(1.15);
-    color:white;
+.feature-card:hover .icon i{transform:scale(1.15);color:white;}
+
+.feature-card h3{margin-bottom:14px;font-size:1.35rem;}
+.feature-card p{color:var(--muted);line-height:1.7;}
+
+/* ─── Commands Section ─────────────────────── */
+
+.commands{
+    padding:0 8% 110px;
 }
 
-.feature-card h3{
-    margin-bottom:14px;
-    font-size:1.35rem;
+/* Category tabs */
+
+.cmd-tabs{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:48px;
 }
 
-.feature-card p{
+.cmd-tab{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 22px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.03);
     color:var(--muted);
-    line-height:1.7;
+    font-weight:600;
+    font-size:.9rem;
+    cursor:pointer;
+    transition:.25s ease;
+    user-select:none;
 }
 
-/* Footer */
+.cmd-tab i{font-size:.85rem;}
+
+.cmd-tab:hover{
+    color:white;
+    border-color:rgba(88,101,242,0.3);
+}
+
+.cmd-tab.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:white;
+    box-shadow:0 6px 24px rgba(88,101,242,0.3);
+}
+
+/* Command grid */
+
+.cmd-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:20px;
+}
+
+/* Individual command card */
+
+.cmd-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px 30px;
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    transition:.3s ease;
+    opacity:0;
+    transform:translateY(14px);
+    animation:cmdFadeIn .35s ease forwards;
+}
+
+@keyframes cmdFadeIn{
+    to{opacity:1;transform:translateY(0);}
+}
+
+.cmd-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(88,101,242,0.35);
+    box-shadow:0 12px 36px rgba(0,0,0,0.35);
+}
+
+.cmd-icon{
+    flex-shrink:0;
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:rgba(88,101,242,0.12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.cmd-icon i{
+    color:var(--accent);
+    font-size:18px;
+    transition:.3s ease;
+}
+
+.cmd-card:hover .cmd-icon i{
+    color:white;
+    transform:scale(1.1);
+}
+
+.cmd-body{flex:1;}
+
+.cmd-name{
+    font-family:'Rubik',monospace;
+    font-weight:700;
+    font-size:1rem;
+    margin-bottom:7px;
+    color:#e0e7ff;
+    letter-spacing:.3px;
+}
+
+.cmd-desc{
+    color:var(--muted);
+    font-size:.9rem;
+    line-height:1.65;
+}
+
+/* Loading / error states */
+
+.cmd-loading{
+    text-align:center;
+    color:var(--muted);
+    padding:60px 0;
+    font-size:1rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+}
+
+.cmd-loading i{
+    color:var(--accent);
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.cmd-error{
+    text-align:center;
+    color:var(--muted);
+    padding:60px 0;
+    font-size:.95rem;
+}
+
+.cmd-error i{
+    color:#f87171;
+    font-size:1.4rem;
+    margin-bottom:12px;
+    display:block;
+}
+
+/* ─── Footer ───────────────────────────────── */
 
 footer{
     padding:55px 20px;
@@ -450,9 +544,7 @@ footer{
     border-top:1px solid var(--border);
 }
 
-footer p{
-    color:var(--muted);
-}
+footer p{color:var(--muted);}
 
 .footer-links{
     display:flex;
@@ -472,15 +564,8 @@ footer p{
     transition:.3s ease;
 }
 
-.footer-links a i{
-    color:var(--accent);
-    font-size:.95rem;
-}
-
-.footer-links a:hover{
-    color:white;
-    transform:translateY(-2px);
-}
+.footer-links a i{color:var(--accent);font-size:.95rem;}
+.footer-links a:hover{color:white;transform:translateY(-2px);}
 
 .lunar-link{
     color:var(--accent);
@@ -488,28 +573,15 @@ footer p{
     font-weight:700;
 }
 
-/* Error state */
+.stat-error{font-size:1.2rem;color:var(--muted);}
 
-.stat-error{
-    font-size:1.2rem;
-    color:var(--muted);
-}
-
-/* Responsive */
+/* ─── Responsive ───────────────────────────── */
 
 @media(max-width:768px){
 
-    .hero h1{
-        font-size:2.9rem;
-    }
-
-    .nav-links{
-        display:none;
-    }
-
-    .hamburger{
-        display:flex;
-    }
+    .hero h1{font-size:2.9rem;}
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
 
     .btns{
         flex-direction:column;
@@ -517,14 +589,13 @@ footer p{
         max-width:320px;
     }
 
-    .btn{
-        width:100%;
-    }
+    .btn{width:100%;}
+    .stat-card{width:100%;}
 
-    .stat-card{
-        width:100%;
-    }
+    .section-title{font-size:2.2rem;}
 
+    .cmd-tabs{gap:8px;}
+    .cmd-tab{padding:8px 16px;font-size:.85rem;}
 }
 
 </style>
@@ -545,13 +616,12 @@ footer p{
 
     <ul class="nav-links">
         <li><a href="#features">Features</a></li>
+        <li><a href="#commands">Commands</a></li>
         <li><a href="https://discord.gg/sfdRGj7Gqr" target="_blank">Support</a></li>
     </ul>
 
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
     </div>
 
 </header>
@@ -559,7 +629,8 @@ footer p{
 <!-- Mobile Menu -->
 
 <div class="mobile-menu" id="mobileMenu">
-    <a href="#features" onclick="closeMenu()">Features</a>
+    <a href="#features"  onclick="closeMenu()">Features</a>
+    <a href="#commands"  onclick="closeMenu()">Commands</a>
     <a href="https://discord.gg/sfdRGj7Gqr" target="_blank">Support</a>
 </div>
 
@@ -577,7 +648,7 @@ footer p{
     </h1>
 
     <p>
-        Mythx is an advanced Discord bot designed to automate, protect, and enhance your server with intelligent moderation systems, emoji & sticker management, and deep customization features.
+        Mythx is an advanced Discord bot designed to automate, protect, and enhance your server with intelligent moderation systems, emoji &amp; sticker management, and deep customization features.
     </p>
 
     <div class="btns">
@@ -636,7 +707,7 @@ footer p{
 
         <div class="feature-card">
             <div class="icon"><i class="fa-solid fa-face-smile"></i></div>
-            <h3>Emoji & Sticker Management</h3>
+            <h3>Emoji &amp; Sticker Management</h3>
             <p>Manage emojis and stickers effortlessly with advanced tools built for speed, flexibility, and full server control.</p>
         </div>
 
@@ -652,6 +723,27 @@ footer p{
             <p>Customize Mythx to perfectly match your server's moderation needs and community preferences.</p>
         </div>
 
+    </div>
+
+</section>
+
+<!-- Commands -->
+
+<section class="commands" id="commands">
+
+    <h2 class="section-title">
+        Bot <span class="mythx-title">Commands</span>
+    </h2>
+
+    <!-- Tabs injected here by JS -->
+    <div class="cmd-tabs" id="cmdTabs"></div>
+
+    <!-- Cards injected here by JS -->
+    <div id="cmdContent">
+        <div class="cmd-loading">
+            <i class="fa-solid fa-circle-notch"></i>
+            Loading commands…
+        </div>
     </div>
 
 </section>
@@ -688,13 +780,13 @@ footer p{
 
 <script>
 
-/* Hamburger Menu */
+/* ═══════════════════════════════════════════
+   Hamburger
+═══════════════════════════════════════════ */
 
 function toggleMenu(){
-    const hamburger = document.getElementById('hamburger');
-    const menu = document.getElementById('mobileMenu');
-    hamburger.classList.toggle('open');
-    menu.classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
 }
 
 function closeMenu(){
@@ -702,45 +794,150 @@ function closeMenu(){
     document.getElementById('mobileMenu').classList.remove('open');
 }
 
-/* Counter Animation */
+/* ═══════════════════════════════════════════
+   Stats
+═══════════════════════════════════════════ */
 
 function animateValue(id, end){
-    const element = document.getElementById(id);
+    const el = document.getElementById(id);
     let start = 0;
     const duration = 2000;
     const increment = end / (duration / 16);
-
     const timer = setInterval(() => {
         start += increment;
-        if(start >= end){
-            start = end;
-            clearInterval(timer);
-        }
-        element.innerText = Math.floor(start).toLocaleString() + '+';
+        if(start >= end){ start = end; clearInterval(timer); }
+        el.innerText = Math.floor(start).toLocaleString() + '+';
     }, 16);
 }
 
-/* Load Real Stats */
-
 async function loadStats(){
     try{
-        const response = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29');
-        if(!response.ok) throw new Error('Server error');
-        const data = await response.json();
-        
-        // خذ أول ملف موجود بدل ما نحدد الاسم
+        const res = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29');
+        if(!res.ok) throw new Error('Server error');
+        const data = await res.json();
         const fileName = Object.keys(data.files)[0];
         const stats = JSON.parse(data.files[fileName].content);
-        
         animateValue('serverCount', stats.servers);
-        animateValue('userCount', stats.users);
-    } catch(err){
+        animateValue('userCount',   stats.users);
+    }catch(err){
         console.error('Stats fetch failed:', err);
         document.getElementById('serverCount').innerHTML = '<span class="stat-error">—</span>';
-        document.getElementById('userCount').innerHTML = '<span class="stat-error">—</span>';
+        document.getElementById('userCount').innerHTML   = '<span class="stat-error">—</span>';
     }
 }
 loadStats();
+
+/* ═══════════════════════════════════════════
+   Commands — loaded from commands.json
+   ─────────────────────────────────────────
+   To add a new command, open commands.json
+   and add an entry to the relevant category.
+   The page will render it automatically.
+═══════════════════════════════════════════ */
+
+let commandsData  = null;
+let activeCategory = 0;
+
+function renderTabs(categories){
+    const tabsEl = document.getElementById('cmdTabs');
+    tabsEl.innerHTML = '';
+
+    // "All" tab
+    const allTab = document.createElement('button');
+    allTab.className = 'cmd-tab' + (activeCategory === -1 ? ' active' : '');
+    allTab.innerHTML = '<i class="fa-solid fa-border-all"></i> All';
+    allTab.onclick = () => selectCategory(-1);
+    tabsEl.appendChild(allTab);
+
+    categories.forEach((cat, idx) => {
+        const tab = document.createElement('button');
+        tab.className = 'cmd-tab' + (activeCategory === idx ? ' active' : '');
+        tab.innerHTML = `<i class="${cat.icon}"></i> ${cat.name}`;
+        tab.onclick = () => selectCategory(idx);
+        tabsEl.appendChild(tab);
+    });
+}
+
+function renderCommands(commands){
+    const content = document.getElementById('cmdContent');
+    content.innerHTML = '';
+
+    if(!commands.length){
+        content.innerHTML = '<div class="cmd-error"><i class="fa-solid fa-inbox"></i>No commands in this category yet.</div>';
+        return;
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'cmd-grid';
+
+    commands.forEach((cmd, i) => {
+        const card = document.createElement('div');
+        card.className = 'cmd-card';
+        card.style.animationDelay = (i * 50) + 'ms';
+        card.innerHTML = `
+            <div class="cmd-icon"><i class="${cmd.icon}"></i></div>
+            <div class="cmd-body">
+                <div class="cmd-name">${escapeHtml(cmd.name)}</div>
+                <div class="cmd-desc">${escapeHtml(cmd.description)}</div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    content.appendChild(grid);
+}
+
+function selectCategory(idx){
+    activeCategory = idx;
+    renderTabs(commandsData.categories);
+
+    const commands = idx === -1
+        ? commandsData.categories.flatMap(c => c.commands)
+        : commandsData.categories[idx].commands;
+
+    renderCommands(commands);
+}
+
+function escapeHtml(str){
+    return str
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;');
+}
+
+async function loadCommands(){
+    try{
+        /* 
+         * Fetches commands.json from the same directory.
+         * When hosted on GitHub Pages / any static host,
+         * place commands.json next to index.html and it
+         * will be picked up automatically.
+         */
+        const res = await fetch('./commands.json');
+        if(!res.ok) throw new Error(`HTTP ${res.status}`);
+        commandsData = await res.json();
+
+        if(!commandsData.categories?.length) throw new Error('Empty');
+
+        // Default: show first category
+        activeCategory = 0;
+        renderTabs(commandsData.categories);
+        renderCommands(commandsData.categories[0].commands);
+
+    }catch(err){
+        console.error('Commands load failed:', err);
+        document.getElementById('cmdTabs').innerHTML    = '';
+        document.getElementById('cmdContent').innerHTML = `
+            <div class="cmd-error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Could not load commands. Make sure <code>commands.json</code>
+                is placed next to <code>index.html</code>.
+            </div>
+        `;
+    }
+}
+loadCommands();
 
 </script>
 
