@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "name": "General",
+      "icon": "fa-solid fa-star",
+      "commands": [
+        {
+          "name": "/premium",
+          "icon": "fa-solid fa-crown",
+          "description": "Open the premium panel to view your server's subscription status, current usage limits for emojis, stickers, and images, and activate a license key."
+        },
+        {
+          "name": "/invite",
+          "icon": "fa-solid fa-link",
+          "description": "Get Mythx's invite link to add the bot to another server, along with the support server link."
+        },
+        {
+          "name": "/user",
+          "icon": "fa-solid fa-user",
+          "description": "View detailed info about any user — including their avatar, banner, Discord badges, server join date, and total emoji & sticker contributions made through Mythx."
+        }
+      ]
+    },
+    {
+      "name": "Configuration",
+      "icon": "fa-solid fa-sliders",
+      "commands": [
+        {
+          "name": "/setchannel",
+          "icon": "fa-solid fa-hashtag",
+          "description": "Set the channel where Mythx listens for emojis, stickers, and images to copy. Requires the Manage Server permission."
+        }
+      ]
+    }
+  ]
+}
