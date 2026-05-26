@@ -724,29 +724,22 @@ function animateValue(id, end){
 
 async function loadStats(){
     try{
-
         const response = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29');
-
         if(!response.ok) throw new Error('Server error');
-
         const data = await response.json();
-
-        animateValue('serverCount', data.servers);
-        animateValue('userCount', data.users);
-
+        
+        // خذ أول ملف موجود بدل ما نحدد الاسم
+        const fileName = Object.keys(data.files)[0];
+        const stats = JSON.parse(data.files[fileName].content);
+        
+        animateValue('serverCount', stats.servers);
+        animateValue('userCount', stats.users);
     } catch(err){
-
         console.error('Stats fetch failed:', err);
-
-        document.getElementById('serverCount').innerHTML =
-            '<span class="stat-error">—</span>';
-
-        document.getElementById('userCount').innerHTML =
-            '<span class="stat-error">—</span>';
-
+        document.getElementById('serverCount').innerHTML = '<span class="stat-error">—</span>';
+        document.getElementById('userCount').innerHTML = '<span class="stat-error">—</span>';
     }
 }
-
 loadStats();
 
 </script>
