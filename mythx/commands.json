@@ -10,7 +10,7 @@
           "icon": "fa-solid fa-link"
         },
         {
-          "name": "/user [target]",
+          "name": "/user",
           "description": "View detailed info about any user: join dates, badges, avatar, banner, and emoji/sticker contributions.",
           "icon": "fa-solid fa-user"
         }     
