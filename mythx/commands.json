@@ -55,6 +55,11 @@
           "name": "/setchannel",
           "description": "Set the bot's main channel for announcements and activity. Requires Manage Server permission.",
           "icon": "fa-solid fa-hashtag"
+        },
+        {
+          "name": "/removechannel",
+          "description": "Remove the current bot main channel. Requires Manage Server permission.",
+          "icon": "<fa-solid fa-trash"
         }
       ]
     }
