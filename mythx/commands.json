@@ -59,7 +59,7 @@
         {
           "name": "/removechannel",
           "description": "Remove the current bot main channel. Requires Manage Server permission.",
-          "icon": "<fa-solid fa-trash"
+          "icon": "fa-solid fa-trash"
         }
       ]
     }
