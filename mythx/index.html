@@ -4,758 +4,690 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mythx — The Ultimate Discord Bot</title>
 
-<title>Mythx</title>
-
-<!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
 
 <style>
 
-:root{
-    --bg:#09090f;
-    --card:#11131a;
-    --accent:#5865F2;
-    --text:#ffffff;
-    --muted:#9ca3af;
-    --border:rgba(255,255,255,0.06);
-    --glow:rgba(88,101,242,0.18);
+/* ═══════════════════════ TOKENS ═══════════════════════ */
+:root {
+    --bg:       #06070e;
+    --bg2:      #090b15;
+    --card:     #0d0f1c;
+    --card2:    #111427;
+    --accent:   #5865F2;
+    --accent2:  #818cf8;
+    --accent3:  #a5b4fc;
+    --text:     #eef0ff;
+    --muted:    #6b7299;
+    --muted2:   #9299c0;
+    --border:   rgba(88,101,242,0.11);
+    --border-h: rgba(88,101,242,0.38);
+    --glow:     rgba(88,101,242,0.22);
+    --r-xl:     28px;
+    --r-lg:     20px;
+    --r-md:     14px;
+    --r-sm:     8px;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Rubik',sans-serif;
+/* ═══════════════════════ RESET ═══════════════════════ */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:80px; }
+body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+
+/* ═══════════════════════ SCROLLBAR ═══════════════════════ */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background:var(--accent); border-radius:20px; }
+
+/* ═══════════════════════ BG EFFECTS ═══════════════════════ */
+.orb {
+    position:fixed; border-radius:50%;
+    pointer-events:none; z-index:0;
+    filter:blur(130px);
+}
+.orb-1 {
+    width:1100px; height:700px;
+    background:radial-gradient(ellipse, rgba(88,101,242,0.16) 0%, transparent 65%);
+    top:-300px; left:50%; transform:translateX(-50%);
+}
+.orb-2 {
+    width:500px; height:500px;
+    background:radial-gradient(circle, rgba(88,101,242,0.09) 0%, transparent 70%);
+    bottom:5%; right:-150px;
+}
+.orb-3 {
+    width:400px; height:400px;
+    background:radial-gradient(circle, rgba(120,100,255,0.07) 0%, transparent 70%);
+    top:40%; left:-100px;
 }
 
-html{
-    scroll-behavior:smooth;
-    scroll-padding-top:80px;
+/* dot grid */
+body::before {
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image: radial-gradient(rgba(88,101,242,0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
 }
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-}
-
-/* Background Glow */
-
-body::before{
-    content:'';
-    position:fixed;
-    width:850px;
-    height:850px;
-    background:radial-gradient(circle,var(--glow),transparent 70%);
-    top:-350px;
-    left:50%;
-    transform:translateX(-50%);
-    filter:blur(100px);
-    z-index:-1;
-}
-
-/* Scrollbar */
-
-::-webkit-scrollbar{width:10px;}
-::-webkit-scrollbar-track{background:#0d0e14;}
-::-webkit-scrollbar-thumb{background:var(--accent);border-radius:20px;}
-
-/* Mythx Glow */
-
-.mythx-glow,
-.mythx-title,
-.logo-glow{
-    color:var(--accent);
+/* ═══════════════════════ MYTHX GLOW TEXT ═══════════════════════ */
+.mythx {
+    color: var(--accent2);
     text-shadow:
-        0 0 6px rgba(88,101,242,0.55),
-        0 0 12px rgba(88,101,242,0.35);
-    animation:glowPulse 3s ease-in-out infinite;
+        0 0 12px rgba(88,101,242,0.7),
+        0 0 28px rgba(88,101,242,0.4),
+        0 0 55px rgba(88,101,242,0.2);
+    animation: glow-breathe 3.5s ease-in-out infinite;
+}
+@keyframes glow-breathe {
+    0%,100% {
+        text-shadow:
+            0 0 10px rgba(88,101,242,0.6),
+            0 0 22px rgba(88,101,242,0.35),
+            0 0 45px rgba(88,101,242,0.15);
+    }
+    50% {
+        text-shadow:
+            0 0 16px rgba(88,101,242,0.9),
+            0 0 36px rgba(88,101,242,0.55),
+            0 0 70px rgba(88,101,242,0.3);
+    }
 }
 
-@keyframes glowPulse{
-    0%{text-shadow:0 0 5px rgba(88,101,242,0.45),0 0 10px rgba(88,101,242,0.25);}
-    50%{text-shadow:0 0 10px rgba(88,101,242,0.75),0 0 18px rgba(88,101,242,0.45);}
-    100%{text-shadow:0 0 5px rgba(88,101,242,0.45),0 0 10px rgba(88,101,242,0.25);}
-}
+.syne { font-family:'Syne',sans-serif; font-weight:900; letter-spacing:-1px; }
 
-/* Header */
-
-header{
-    position:fixed;
-    top:0;
-    width:100%;
-    z-index:1000;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 8%;
-    background:rgba(10,10,15,0.75);
-    backdrop-filter:blur(14px);
+/* ═══════════════════════ HEADER ═══════════════════════ */
+header {
+    position:fixed; top:0; width:100%; z-index:1000;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0 7%; height:70px;
+    background:rgba(6,7,14,0.7);
+    backdrop-filter:blur(24px) saturate(1.4);
     border-bottom:1px solid var(--border);
+    transition:background .3s;
+}
+header.scrolled { background:rgba(6,7,14,0.93); }
+
+.logo {
+    font-family:'Syne',sans-serif; font-weight:900; font-size:22px;
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none; color:var(--text);
+}
+.logo-box {
+    width:34px; height:34px;
+    background:linear-gradient(135deg, var(--accent), #7c5af5);
+    border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; color:#fff;
+    box-shadow:0 4px 18px rgba(88,101,242,0.45);
 }
 
-.logo{
-    font-size:28px;
-    font-weight:900;
-    display:flex;
-    align-items:center;
-    gap:10px;
+nav ul { list-style:none; display:flex; gap:32px; align-items:center; }
+nav a {
+    text-decoration:none; color:var(--muted2);
+    font-size:.9rem; font-weight:500;
+    transition:color .2s; position:relative; padding-bottom:2px;
 }
-
-.logo span:last-child{color:var(--accent);}
-
-.nav-links{
-    display:flex;
-    list-style:none;
-    gap:30px;
+nav a::after {
+    content:''; position:absolute; bottom:-2px; left:0;
+    width:0; height:1.5px; background:var(--accent2);
+    border-radius:2px; transition:width .25s;
 }
+nav a:hover { color:var(--text); }
+nav a:hover::after { width:100%; }
 
-.nav-links a{
-    text-decoration:none;
-    color:var(--muted);
-    transition:.3s ease;
-    font-weight:500;
+.nav-btn {
+    display:inline-flex; align-items:center; gap:7px;
+    padding:8px 18px;
+    background:var(--accent); color:#fff !important;
+    border-radius:var(--r-md); font-size:.86rem !important;
+    font-weight:600 !important;
+    box-shadow:0 4px 16px rgba(88,101,242,0.3);
+    transition:transform .2s, box-shadow .2s !important;
 }
+.nav-btn::after { display:none !important; }
+.nav-btn:hover { transform:translateY(-2px) !important; box-shadow:0 8px 22px rgba(88,101,242,0.45) !important; }
 
-.nav-links a:hover{color:white;}
+/* hamburger */
+.burger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
+.burger span { display:block; width:21px; height:1.8px; background:var(--text); border-radius:2px; transition:.3s; }
+.burger.open span:nth-child(1) { transform:translateY(6.8px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity:0; }
+.burger.open span:nth-child(3) { transform:translateY(-6.8px) rotate(-45deg); }
 
-/* Hamburger */
-
-.hamburger{
-    display:none;
-    flex-direction:column;
-    gap:5px;
-    cursor:pointer;
-    padding:5px;
+.mob-menu {
+    display:none; position:fixed; top:70px; left:0; width:100%;
+    background:rgba(6,7,14,0.97); backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border); z-index:999;
+    flex-direction:column; padding:22px 7%; gap:18px;
 }
+.mob-menu.open { display:flex; }
+.mob-menu a { color:var(--muted2); text-decoration:none; font-weight:500; font-size:.97rem; transition:color .2s; }
+.mob-menu a:hover { color:var(--text); }
 
-.hamburger span{
-    display:block;
-    width:24px;
-    height:2px;
-    background:var(--text);
-    border-radius:2px;
-    transition:.3s ease;
-}
-
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-/* Mobile Menu */
-
-.mobile-menu{
-    display:none;
-    position:fixed;
-    top:70px;
-    left:0;
-    width:100%;
-    background:rgba(10,10,15,0.97);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-    z-index:999;
-    flex-direction:column;
-    padding:20px 8%;
-    gap:20px;
-}
-
-.mobile-menu.open{display:flex;}
-
-.mobile-menu a{
-    text-decoration:none;
-    color:var(--muted);
-    font-weight:500;
-    font-size:1.1rem;
-    transition:.3s ease;
-}
-
-.mobile-menu a:hover{color:white;}
-
-/* Hero */
-
-.hero{
+/* ═══════════════════════ HERO ═══════════════════════ */
+.hero {
+    position:relative; z-index:1;
     min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center;
-    padding:140px 20px 80px;
+    padding:130px 24px 80px;
 }
 
-.hero-badge{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:rgba(88,101,242,0.12);
-    border:1px solid rgba(88,101,242,0.25);
-    color:#c7d2fe;
-    padding:10px 18px;
-    border-radius:999px;
-    margin-bottom:30px;
-    font-size:.95rem;
+.hero-pill {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(88,101,242,0.08);
+    border:1px solid rgba(88,101,242,0.22);
+    color:var(--accent3);
+    padding:7px 16px; border-radius:999px;
+    font-size:.8rem; font-weight:600;
+    letter-spacing:.8px; text-transform:uppercase;
+    margin-bottom:28px;
+}
+.hero-pill i { font-size:.75rem; animation:float 2.2s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+
+.hero h1 {
+    font-size:clamp(2.8rem, 7.5vw, 5.8rem);
+    line-height:1.04; max-width:920px;
+    margin-bottom:26px;
 }
 
-.hero-badge i{animation:floatIcon 2s ease-in-out infinite;}
-
-@keyframes floatIcon{
-    0%{transform:translateY(0px);}
-    50%{transform:translateY(-4px);}
-    100%{transform:translateY(0px);}
+.hero-desc {
+    max-width:600px; color:var(--muted2);
+    font-size:1.05rem; line-height:1.85;
+    margin-bottom:44px;
 }
 
-.hero h1{
-    position:relative;
-    font-size:4.4rem;
-    line-height:1.1;
-    max-width:950px;
-    margin-bottom:25px;
-    font-weight:900;
-    letter-spacing:-2px;
+/* ── Buttons ── */
+.btns { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:72px; }
+
+.btn {
+    display:inline-flex; align-items:center; gap:9px;
+    padding:13px 26px; border-radius:var(--r-lg);
+    font-weight:600; font-size:.93rem;
+    text-decoration:none; cursor:pointer; border:none;
+    transition:transform .25s, box-shadow .25s;
+    position:relative; overflow:hidden;
 }
-
-.hero p{
-    max-width:760px;
-    color:var(--muted);
-    line-height:1.8;
-    font-size:1.1rem;
-    margin-bottom:45px;
+.btn::after {
+    content:''; position:absolute; inset:0;
+    background:rgba(255,255,255,0.06); opacity:0; transition:opacity .2s;
 }
+.btn:hover::after { opacity:1; }
 
-/* Buttons */
-
-.btns{
-    display:flex;
-    gap:18px;
-    flex-wrap:wrap;
-    justify-content:center;
+.btn-primary {
+    background:var(--accent); color:#fff;
+    box-shadow:0 6px 26px rgba(88,101,242,0.38);
 }
+.btn-primary:hover { transform:translateY(-4px); box-shadow:0 12px 34px rgba(88,101,242,0.52); }
 
-.btn{
-    text-decoration:none;
-    padding:14px 30px;
-    border-radius:14px;
-    font-weight:700;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    transition:.3s ease;
-}
-
-.btn i{font-size:1rem;}
-
-.btn-primary{
-    background:var(--accent);
-    color:white;
-    box-shadow:0 10px 30px rgba(88,101,242,0.25);
-}
-
-.btn-primary:hover{transform:translateY(-5px) scale(1.02);}
-
-.btn-secondary{
-    border:1px solid var(--border);
-    color:white;
+.btn-outline {
     background:rgba(255,255,255,0.03);
+    border:1px solid var(--border-h); color:var(--text);
 }
+.btn-outline:hover { transform:translateY(-4px); background:rgba(255,255,255,0.06); }
 
-.btn-secondary:hover{
-    transform:translateY(-5px);
-    background:rgba(255,255,255,0.06);
-}
+/* ── Stats ── */
+.stats { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
 
-/* Stats */
-
-.stats{
-    margin-top:70px;
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
-.stat-card{
-    background:rgba(255,255,255,0.03);
+.stat-card {
+    background:var(--card);
     border:1px solid var(--border);
-    border-radius:22px;
-    padding:30px;
-    min-width:230px;
-    transition:.3s ease;
+    border-radius:var(--r-xl);
+    padding:26px 32px; min-width:175px;
+    text-align:center; position:relative; overflow:hidden;
+    transition:transform .3s, border-color .3s, box-shadow .3s;
 }
-
-.stat-card:hover{
+.stat-card::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% -10%, rgba(88,101,242,0.09), transparent 65%);
+    pointer-events:none;
+}
+.stat-card:hover {
     transform:translateY(-8px);
-    border-color:rgba(88,101,242,0.35);
-    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+    border-color:var(--border-h);
+    box-shadow:0 20px 48px rgba(0,0,0,0.4);
 }
 
-.stat-card i{color:var(--accent);font-size:1.5rem;margin-bottom:15px;}
-
-.stat-card h2{
-    font-size:2rem;
-    margin-bottom:5px;
-    min-height:2.4rem;
+.stat-icon-box {
+    width:42px; height:42px; margin:0 auto 14px;
+    background:rgba(88,101,242,0.11);
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
 }
+.stat-icon-box i { color:var(--accent2); font-size:17px; }
 
-.stat-card p{color:var(--muted);}
+.stat-num {
+    font-family:'Syne',sans-serif; font-size:1.9rem; font-weight:900;
+    min-height:2.3rem; margin-bottom:4px;
+}
+.stat-lbl { color:var(--muted); font-size:.83rem; font-weight:500; }
 
-/* Skeleton */
+.stat-card.featured {
+    border-color:rgba(88,101,242,0.26);
+    background:linear-gradient(140deg, var(--card), rgba(88,101,242,0.08));
+}
+.stat-card.featured .stat-icon-box { background:rgba(88,101,242,0.2); }
+.stat-card.featured .stat-num { color:var(--accent2); }
 
-.skeleton{
-    display:inline-block;
-    width:90px;
-    height:2rem;
-    background:linear-gradient(
-        90deg,
-        rgba(255,255,255,0.05) 25%,
-        rgba(255,255,255,0.1) 50%,
-        rgba(255,255,255,0.05) 75%
-    );
+/* skeleton */
+.skel {
+    display:inline-block; width:75px; height:1.75rem; vertical-align:middle;
+    background:linear-gradient(90deg,
+        rgba(255,255,255,0.04) 25%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0.04) 75%);
     background-size:200% 100%;
-    animation:shimmer 1.4s infinite;
-    border-radius:8px;
-    vertical-align:middle;
+    animation:shimmer 1.6s infinite;
+    border-radius:6px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ═══════════════════════ SECTION SHARED ═══════════════════════ */
+section { position:relative; z-index:1; }
+
+.sec-eyebrow {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    color:var(--accent2); font-size:.75rem; font-weight:700;
+    letter-spacing:2.5px; text-transform:uppercase; margin-bottom:14px;
+}
+.sec-eyebrow::before,.sec-eyebrow::after {
+    content:''; width:28px; height:1px;
+    background:var(--accent); opacity:.45;
 }
 
-@keyframes shimmer{
-    0%{background-position:200% 0;}
-    100%{background-position:-200% 0;}
-}
+.sec-title { text-align:center; margin-bottom:56px; font-size:clamp(1.9rem,4vw,2.9rem); }
 
-/* ─── Shared Section Wrapper ─────────────────── */
+/* ═══════════════════════ FEATURES ═══════════════════════ */
+.features { padding:100px 7%; }
+.feat-header { text-align:center; margin-bottom:56px; }
 
-.section-title{
-    text-align:center;
-    font-size:2.9rem;
-    margin-bottom:70px;
-    font-weight:900;
-}
-
-/* Features */
-
-.features{padding:110px 8%;}
-
-.features-grid{
+.feat-grid {
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:22px;
 }
 
-.feature-card{
+.feat-card {
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:24px;
-    padding:35px;
-    transition:.35s ease;
+    border-radius:var(--r-xl); padding:34px;
+    position:relative; overflow:hidden;
+    transition:transform .3s, border-color .3s, box-shadow .3s;
 }
-
-.feature-card:hover{
-    transform:translateY(-8px);
-    border-color:rgba(88,101,242,0.35);
-    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+/* shimmer line on top */
+.feat-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--accent2), transparent);
+    opacity:0; transition:opacity .3s;
 }
+.feat-card:hover { transform:translateY(-8px); border-color:var(--border-h); box-shadow:0 22px 52px rgba(0,0,0,0.38); }
+.feat-card:hover::before { opacity:1; }
 
-.icon{
-    width:60px;
-    height:60px;
-    border-radius:16px;
-    background:rgba(88,101,242,0.12);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin-bottom:25px;
+.feat-icon {
+    width:54px; height:54px; border-radius:15px;
+    background:rgba(88,101,242,0.11);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px; transition:background .3s;
 }
+.feat-icon i { color:var(--accent2); font-size:21px; transition:transform .3s; }
+.feat-card:hover .feat-icon { background:rgba(88,101,242,0.2); }
+.feat-card:hover .feat-icon i { transform:scale(1.18); }
 
-.icon i{
-    color:var(--accent);
-    font-size:24px;
-    transition:.3s ease;
+.feat-card h3 { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:11px; }
+.feat-card p { color:var(--muted2); line-height:1.75; font-size:.92rem; }
+
+/* ═══════════════════════ COMMANDS ═══════════════════════ */
+.commands { padding:0 7% 100px; }
+.cmd-header { text-align:center; margin-bottom:44px; }
+
+/* search */
+.search-wrap { display:flex; justify-content:center; margin-bottom:28px; }
+.search-inner { position:relative; width:100%; max-width:400px; }
+.search-inner i {
+    position:absolute; left:15px; top:50%; transform:translateY(-50%);
+    color:var(--muted); font-size:.85rem; pointer-events:none;
 }
-
-.feature-card:hover .icon i{transform:scale(1.15);color:white;}
-
-.feature-card h3{margin-bottom:14px;font-size:1.35rem;}
-.feature-card p{color:var(--muted);line-height:1.7;}
-
-/* ─── Commands Section ─────────────────────── */
-
-.commands{
-    padding:0 8% 110px;
+.cmd-search {
+    width:100%; padding:11px 16px 11px 40px;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:999px; color:var(--text);
+    font-family:'DM Sans',sans-serif; font-size:.9rem;
+    outline:none; transition:border-color .25s, box-shadow .25s;
 }
+.cmd-search::placeholder { color:var(--muted); }
+.cmd-search:focus { border-color:var(--border-h); box-shadow:0 0 0 3px rgba(88,101,242,0.13); }
 
-/* Category tabs */
-
-.cmd-tabs{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    justify-content:center;
-    margin-bottom:48px;
+/* tabs */
+.cmd-tabs {
+    display:flex; gap:9px; flex-wrap:wrap;
+    justify-content:center; margin-bottom:36px;
 }
-
-.cmd-tab{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    padding:10px 22px;
-    border-radius:999px;
-    border:1px solid var(--border);
-    background:rgba(255,255,255,0.03);
-    color:var(--muted);
-    font-weight:600;
-    font-size:.9rem;
-    cursor:pointer;
-    transition:.25s ease;
-    user-select:none;
+.cmd-tab {
+    display:inline-flex; align-items:center; gap:7px;
+    padding:8px 18px; border-radius:999px;
+    border:1px solid var(--border); background:transparent;
+    color:var(--muted2); font-family:'DM Sans',sans-serif;
+    font-size:.85rem; font-weight:600; cursor:pointer;
+    transition:all .2s;
 }
+.cmd-tab i { font-size:.76rem; }
+.cmd-tab:hover { color:var(--text); border-color:var(--border-h); }
+.cmd-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 4px 18px rgba(88,101,242,0.35); }
 
-.cmd-tab i{font-size:.85rem;}
+/* grid */
+.cmd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
 
-.cmd-tab:hover{
-    color:white;
-    border-color:rgba(88,101,242,0.3);
+/* card */
+.cmd-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--r-xl); padding:22px 24px;
+    display:flex; align-items:flex-start; gap:15px;
+    opacity:0; transform:translateY(14px);
+    animation:card-in .38s ease forwards;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
 }
+@keyframes card-in { to{opacity:1;transform:translateY(0)} }
+.cmd-card:hover { transform:translateY(-6px); border-color:var(--border-h); box-shadow:0 14px 38px rgba(0,0,0,0.35); }
 
-.cmd-tab.active{
-    background:var(--accent);
-    border-color:var(--accent);
-    color:white;
-    box-shadow:0 6px 24px rgba(88,101,242,0.3);
+.cmd-ico {
+    flex-shrink:0; width:42px; height:42px; border-radius:12px;
+    background:rgba(88,101,242,0.1);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .25s;
 }
+.cmd-ico i { color:var(--accent2); font-size:16px; transition:transform .25s; }
+.cmd-card:hover .cmd-ico { background:rgba(88,101,242,0.2); }
+.cmd-card:hover .cmd-ico i { transform:scale(1.12); }
 
-/* Command grid */
+.cmd-body { flex:1; }
 
-.cmd-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-    gap:20px;
+.cmd-badge {
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:.68rem; font-weight:700; letter-spacing:.5px;
+    text-transform:uppercase; padding:2px 7px; border-radius:5px; margin-bottom:7px;
 }
+.badge-admin   { background:rgba(239,68,68,0.1);  color:#f87171; border:1px solid rgba(239,68,68,0.2); }
+.badge-manage  { background:rgba(251,191,36,0.1);  color:#fbbf24; border:1px solid rgba(251,191,36,0.2); }
+.badge-premium { background:rgba(250,204,21,0.1);  color:#facc15; border:1px solid rgba(250,204,21,0.2); }
 
-/* Individual command card */
+.cmd-name { font-family:'Syne',sans-serif; font-size:.92rem; font-weight:700; color:#cdd5ff; margin-bottom:5px; }
+.cmd-desc { color:var(--muted2); font-size:.85rem; line-height:1.65; }
 
-.cmd-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:28px 30px;
-    display:flex;
-    align-items:flex-start;
-    gap:18px;
-    transition:.3s ease;
-    opacity:0;
-    transform:translateY(14px);
-    animation:cmdFadeIn .35s ease forwards;
+/* states */
+.cmd-state {
+    text-align:center; color:var(--muted);
+    padding:80px 0; font-size:.92rem;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
 }
+.cmd-state.loading i { color:var(--accent); font-size:1.5rem; animation:spin .8s linear infinite; }
+.cmd-state.error i   { color:#f87171; font-size:1.8rem; }
+.cmd-state.empty i   { font-size:1.8rem; }
+@keyframes spin { to{transform:rotate(360deg)} }
 
-@keyframes cmdFadeIn{
-    to{opacity:1;transform:translateY(0);}
-}
-
-.cmd-card:hover{
-    transform:translateY(-6px);
-    border-color:rgba(88,101,242,0.35);
-    box-shadow:0 12px 36px rgba(0,0,0,0.35);
-}
-
-.cmd-icon{
-    flex-shrink:0;
-    width:48px;
-    height:48px;
-    border-radius:14px;
-    background:rgba(88,101,242,0.12);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-.cmd-icon i{
-    color:var(--accent);
-    font-size:18px;
-    transition:.3s ease;
-}
-
-.cmd-card:hover .cmd-icon i{
-    color:white;
-    transform:scale(1.1);
-}
-
-.cmd-body{flex:1;}
-
-.cmd-name{
-    font-family:'Rubik',monospace;
-    font-weight:700;
-    font-size:1rem;
-    margin-bottom:7px;
-    color:#e0e7ff;
-    letter-spacing:.3px;
-}
-
-.cmd-desc{
-    color:var(--muted);
-    font-size:.9rem;
-    line-height:1.65;
-}
-
-/* Loading / error states */
-
-.cmd-loading{
-    text-align:center;
-    color:var(--muted);
-    padding:60px 0;
-    font-size:1rem;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-}
-
-.cmd-loading i{
-    color:var(--accent);
-    animation:spin .8s linear infinite;
-}
-
-@keyframes spin{to{transform:rotate(360deg);}}
-
-.cmd-error{
-    text-align:center;
-    color:var(--muted);
-    padding:60px 0;
-    font-size:.95rem;
-}
-
-.cmd-error i{
-    color:#f87171;
-    font-size:1.4rem;
-    margin-bottom:12px;
-    display:block;
-}
-
-/* ─── Footer ───────────────────────────────── */
-
-footer{
-    padding:55px 20px;
+/* ═══════════════════════ FOOTER ═══════════════════════ */
+footer {
+    position:relative; z-index:1;
+    padding:64px 20px;
     text-align:center;
     border-top:1px solid var(--border);
 }
 
-footer p{color:var(--muted);}
-
-.footer-links{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:25px;
-    flex-wrap:wrap;
-    margin-top:18px;
+.footer-brand {
+    font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:900;
+    margin-bottom:8px; display:inline-block;
 }
 
-.footer-links a{
-    color:var(--muted);
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    transition:.3s ease;
+.footer-tagline {
+    color:var(--muted2); font-size:.88rem; margin-bottom:32px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.footer-tagline i { color:#f87171; font-size:.8rem; }
+
+.footer-links {
+    display:flex; justify-content:center; align-items:center;
+    gap:24px; flex-wrap:wrap; margin-bottom:36px;
+}
+.footer-links a {
+    color:var(--muted2); text-decoration:none;
+    display:flex; align-items:center; gap:7px;
+    font-size:.86rem; font-weight:500;
+    transition:color .2s, transform .2s;
+}
+.footer-links a i { color:var(--accent); font-size:.82rem; }
+.footer-links a:hover { color:var(--text); transform:translateY(-2px); }
+
+.footer-sep {
+    width:100%; max-width:480px; height:1px; margin:0 auto 26px;
+    background:linear-gradient(90deg,transparent,rgba(88,101,242,0.3),transparent);
 }
 
-.footer-links a i{color:var(--accent);font-size:.95rem;}
-.footer-links a:hover{color:white;transform:translateY(-2px);}
+.footer-copy { color:rgba(107,114,153,0.55); font-size:.78rem; }
+.footer-copy a { color:var(--accent2); text-decoration:none; font-weight:600; }
 
-.lunar-link{
-    color:var(--accent);
-    text-decoration:none;
-    font-weight:700;
-}
-
-.stat-error{font-size:1.2rem;color:var(--muted);}
-
-/* ─── Responsive ───────────────────────────── */
-
-@media(max-width:768px){
-
-    .hero h1{font-size:2.9rem;}
-    .nav-links{display:none;}
-    .hamburger{display:flex;}
-
-    .btns{
-        flex-direction:column;
-        width:100%;
-        max-width:320px;
-    }
-
-    .btn{width:100%;}
-    .stat-card{width:100%;}
-
-    .section-title{font-size:2.2rem;}
-
-    .cmd-tabs{gap:8px;}
-    .cmd-tab{padding:8px 16px;font-size:.85rem;}
+/* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+@media(max-width:768px) {
+    nav ul { display:none; }
+    .burger { display:flex; }
+    .btns { flex-direction:column; width:100%; max-width:290px; }
+    .btn { width:100%; justify-content:center; }
+    .stat-card { min-width:150px; flex:1; }
+    .hero h1 { font-size:2.5rem; }
+    .sec-title { font-size:1.9rem; }
+    .cmd-tab { padding:7px 13px; font-size:.8rem; }
 }
 
 </style>
-
 </head>
-
 <body>
 
-<!-- Header -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
 
-<header>
+<!-- ══════════════ HEADER ══════════════ -->
+<header id="hdr">
+    <a href="#" class="logo">
+        <div class="logo-box"><i class="fa-solid fa-robot"></i></div>
+        <span class="mythx">Mythx</span>
+    </a>
 
-    <div class="logo">
-        <i class="fa-solid fa-robot"></i>
-        <span class="logo-glow">Mythx</span>
-        <span>.</span>
-    </div>
+    <nav>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#commands">Commands</a></li>
+            <li><a href="https://discord.gg/sfdRGj7Gqr" target="_blank">Support</a></li>
+            <li>
+                <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
+                   target="_blank" class="nav-btn">
+                    <i class="fa-brands fa-discord"></i> Add Bot
+                </a>
+            </li>
+        </ul>
+    </nav>
 
-    <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#commands">Commands</a></li>
-        <li><a href="https://discord.gg/sfdRGj7Gqr" target="_blank">Support</a></li>
-    </ul>
-
-    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <div class="burger" id="burger" onclick="toggleMenu()">
         <span></span><span></span><span></span>
     </div>
-
 </header>
 
-<!-- Mobile Menu -->
-
-<div class="mobile-menu" id="mobileMenu">
-    <a href="#features"  onclick="closeMenu()">Features</a>
-    <a href="#commands"  onclick="closeMenu()">Commands</a>
+<div class="mob-menu" id="mobMenu">
+    <a href="#features" onclick="closeMenu()">Features</a>
+    <a href="#commands" onclick="closeMenu()">Commands</a>
     <a href="https://discord.gg/sfdRGj7Gqr" target="_blank">Support</a>
+    <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
+       target="_blank" style="color:var(--accent2)">
+        <i class="fa-brands fa-discord"></i> Add Bot
+    </a>
 </div>
 
-<!-- Hero -->
-
+<!-- ══════════════ HERO ══════════════ -->
 <section class="hero">
 
-    <div class="hero-badge">
-        <i class="fa-solid fa-hand-sparkles"></i>
-        <span class="mythx-glow">Welcome To Mythx</span>
+    <div class="hero-pill">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Advanced Discord Bot
     </div>
 
-    <h1>
-        <span class="mythx-title">Mythx</span> The Ultimate Bot For Servers
+    <h1 class="syne">
+        The Ultimate Bot<br>For <span class="mythx">Mythx</span> Servers
     </h1>
 
-    <p>
-        Mythx is an advanced Discord bot designed to automate, protect, and enhance your server with intelligent moderation systems, emoji &amp; sticker management, and deep customization features.
+    <p class="hero-desc">
+        Automate, protect, and elevate your Discord server with intelligent moderation,
+        emoji &amp; sticker management, powerful giveaways, and deep customization.
     </p>
 
     <div class="btns">
-
-        <a
-            href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
-            target="_blank"
-            class="btn btn-primary"
-        >
+        <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
+           target="_blank" class="btn btn-primary">
             <i class="fa-brands fa-discord"></i>
-            Add To Discord
+            Add to Discord
         </a>
-
-        <a href="#features" class="btn btn-secondary">
-            <i class="fa-solid fa-circle-info"></i>
-            Learn More
+        <a href="#commands" class="btn btn-outline">
+            <i class="fa-solid fa-terminal"></i>
+            View Commands
         </a>
-
     </div>
-
-    <!-- Stats -->
 
     <div class="stats">
 
         <div class="stat-card">
-            <i class="fa-solid fa-server"></i>
-            <h2 id="serverCount"><span class="skeleton"></span></h2>
-            <p>Servers</p>
+            <div class="stat-icon-box"><i class="fa-solid fa-server"></i></div>
+            <div class="stat-num" id="serverCount"><span class="skel"></span></div>
+            <div class="stat-lbl">Servers</div>
         </div>
 
         <div class="stat-card">
-            <i class="fa-solid fa-users"></i>
-            <h2 id="userCount"><span class="skeleton"></span></h2>
-            <p>Total Users</p>
+            <div class="stat-icon-box"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-num" id="userCount"><span class="skel"></span></div>
+            <div class="stat-lbl">Total Users</div>
         </div>
 
         <div class="stat-card">
-            <i class="fa-solid fa-heart-pulse"></i>
-            <h2>99.9%</h2>
-            <p>Uptime</p>
+            <div class="stat-icon-box"><i class="fa-solid fa-face-smile"></i></div>
+            <div class="stat-num" id="emojiCount"><span class="skel"></span></div>
+            <div class="stat-lbl">Emojis Created</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon-box"><i class="fa-solid fa-note-sticky"></i></div>
+            <div class="stat-num" id="stickerCount"><span class="skel"></span></div>
+            <div class="stat-lbl">Stickers Created</div>
+        </div>
+
+        <div class="stat-card featured">
+            <div class="stat-icon-box"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="stat-num" id="totalCount"><span class="skel"></span></div>
+            <div class="stat-lbl">Total Contributions</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="stat-num">99.9%</div>
+            <div class="stat-lbl">Uptime</div>
         </div>
 
     </div>
-
 </section>
 
-<!-- Features -->
-
+<!-- ══════════════ FEATURES ══════════════ -->
 <section class="features" id="features">
 
-    <h2 class="section-title">
-        Why Choose <span class="mythx-title">Mythx</span>?
-    </h2>
+    <div class="feat-header">
+        <div class="sec-eyebrow">Why Choose Us?</div>
+        <h2 class="sec-title syne">
+            Everything Your Server <span class="mythx">Needs</span>
+        </h2>
+    </div>
 
-    <div class="features-grid">
+    <div class="feat-grid">
 
-        <div class="feature-card">
-            <div class="icon"><i class="fa-solid fa-face-smile"></i></div>
+        <div class="feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-face-smile"></i></div>
             <h3>Emoji &amp; Sticker Management</h3>
             <p>Manage emojis and stickers effortlessly with advanced tools built for speed, flexibility, and full server control.</p>
         </div>
 
-        <div class="feature-card">
-            <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <h3>Smart Protection System</h3>
-            <p>Automatically detect spam, duplicate content, and abuse with intelligent moderation systems.</p>
+            <p>Automatically detect spam, duplicate content, and abuse with intelligent moderation that keeps your community safe.</p>
         </div>
 
-        <div class="feature-card">
-            <div class="icon"><i class="fa-solid fa-sliders"></i></div>
+        <div class="feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-gift"></i></div>
+            <h3>Giveaway System</h3>
+            <p>Run professional giveaways with customizable duration, winner count, and required-server entry conditions.</p>
+        </div>
+
+        <div class="feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-crown"></i></div>
+            <h3>Premium Features</h3>
+            <p>Unlock exclusive capabilities with a premium license, managed directly through the bot's intuitive panel.</p>
+        </div>
+
+        <div class="feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-sliders"></i></div>
             <h3>Deep Customization</h3>
-            <p>Customize Mythx to perfectly match your server's moderation needs and community preferences.</p>
+            <p>Configure channels, permissions, and bot behavior to perfectly match your server's unique style and needs.</p>
+        </div>
+
+        <div class="feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Live Dashboard</h3>
+            <p>Monitor real-time stats, manage servers, and oversee all bot activity from a powerful admin dashboard.</p>
         </div>
 
     </div>
-
 </section>
 
-<!-- Commands -->
-
+<!-- ══════════════ COMMANDS ══════════════ -->
 <section class="commands" id="commands">
 
-    <h2 class="section-title">
-        Bot <span class="mythx-title">Commands</span>
-    </h2>
+    <div class="cmd-header">
+        <div class="sec-eyebrow">Slash Commands</div>
+        <h2 class="sec-title syne">
+            Bot <span class="mythx">Commands</span>
+        </h2>
+    </div>
 
-    <!-- Tabs injected here by JS -->
+    <div class="search-wrap">
+        <div class="search-inner">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="cmd-search" id="cmdSearch"
+                   placeholder="Search commands…"
+                   oninput="onSearch(this.value)" autocomplete="off">
+        </div>
+    </div>
+
     <div class="cmd-tabs" id="cmdTabs"></div>
-
-    <!-- Cards injected here by JS -->
     <div id="cmdContent">
-        <div class="cmd-loading">
+        <div class="cmd-state loading">
             <i class="fa-solid fa-circle-notch"></i>
-            Loading commands…
+            <span>Loading commands…</span>
         </div>
     </div>
 
 </section>
 
-<!-- Footer -->
-
+<!-- ══════════════ FOOTER ══════════════ -->
 <footer>
 
-    <p>
-        Developed and owned by
-        <a class="lunar-link" href="https://lunar-team.vercel.app/" target="_blank">Lunar Team</a>
-    </p>
+    <div class="footer-brand">
+        <span class="mythx">Mythx</span>
+    </div>
+
+    <div class="footer-tagline">
+        <i class="fa-solid fa-heart"></i>
+        Built with care by the
+        <a href="https://lunar-team.vercel.app/" target="_blank"
+           style="color:var(--accent2);text-decoration:none;font-weight:600;">Lunar Team</a>
+    </div>
 
     <div class="footer-links">
 
@@ -774,172 +706,184 @@ footer p{color:var(--muted);}
             Support Server
         </a>
 
+        <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116" target="_blank">
+            <i class="fa-solid fa-robot"></i>
+            Invite Bot
+        </a>
+
     </div>
+
+    <div class="footer-sep"></div>
+
+    <p class="footer-copy">
+        &copy; 2025 <a href="https://lunar-team.vercel.app/" target="_blank">Mythx</a>.
+        All rights reserved.
+    </p>
 
 </footer>
 
+<!-- ══════════════ SCRIPTS ══════════════ -->
 <script>
 
-/* ═══════════════════════════════════════════
-   Hamburger
-═══════════════════════════════════════════ */
+/* ── Header scroll ── */
+window.addEventListener('scroll', () => {
+    document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
+});
 
-function toggleMenu(){
-    document.getElementById('hamburger').classList.toggle('open');
-    document.getElementById('mobileMenu').classList.toggle('open');
+/* ── Hamburger ── */
+function toggleMenu() {
+    document.getElementById('burger').classList.toggle('open');
+    document.getElementById('mobMenu').classList.toggle('open');
+}
+function closeMenu() {
+    document.getElementById('burger').classList.remove('open');
+    document.getElementById('mobMenu').classList.remove('open');
 }
 
-function closeMenu(){
-    document.getElementById('hamburger').classList.remove('open');
-    document.getElementById('mobileMenu').classList.remove('open');
-}
-
-/* ═══════════════════════════════════════════
-   Stats
-═══════════════════════════════════════════ */
-
-function animateValue(id, end){
+/* ── Animate counter ── */
+function animateValue(id, end) {
     const el = document.getElementById(id);
+    if (!el) return;
     let start = 0;
-    const duration = 2000;
-    const increment = end / (duration / 16);
-    const timer = setInterval(() => {
-        start += increment;
-        if(start >= end){ start = end; clearInterval(timer); }
+    const inc = end / (2000 / 16);
+    const t = setInterval(() => {
+        start += inc;
+        if (start >= end) { start = end; clearInterval(t); }
         el.innerText = Math.floor(start).toLocaleString() + '+';
     }, 16);
 }
 
-async function loadStats(){
-    try{
-        const res = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29');
-        if(!res.ok) throw new Error('Server error');
+/* ── Stats ── */
+async function loadStats() {
+    try {
+        const res  = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29');
+        if (!res.ok) throw new Error();
         const data = await res.json();
-        const fileName = Object.keys(data.files)[0];
-        const stats = JSON.parse(data.files[fileName].content);
-        animateValue('serverCount', stats.servers);
-        animateValue('userCount',   stats.users);
-    }catch(err){
-        console.error('Stats fetch failed:', err);
-        document.getElementById('serverCount').innerHTML = '<span class="stat-error">—</span>';
-        document.getElementById('userCount').innerHTML   = '<span class="stat-error">—</span>';
+        const file = Object.keys(data.files)[0];
+        const s    = JSON.parse(data.files[file].content);
+
+        animateValue('serverCount',  s.servers  || 0);
+        animateValue('userCount',    s.users     || 0);
+        animateValue('emojiCount',   s.emojis    || 0);
+        animateValue('stickerCount', s.stickers  || 0);
+        animateValue('totalCount',  (s.emojis || 0) + (s.stickers || 0));
+    } catch {
+        ['serverCount','userCount','emojiCount','stickerCount','totalCount']
+            .forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '—';
+            });
     }
 }
 loadStats();
 
-/* ═══════════════════════════════════════════
-   Commands — loaded from commands.json
-   ─────────────────────────────────────────
-   To add a new command, open commands.json
-   and add an entry to the relevant category.
-   The page will render it automatically.
-═══════════════════════════════════════════ */
-
-let commandsData  = null;
+/* ── Commands ── */
+let commandsData   = null;
 let activeCategory = 0;
 
-function renderTabs(categories){
-    const tabsEl = document.getElementById('cmdTabs');
-    tabsEl.innerHTML = '';
+function escHtml(s) {
+    return String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-    // "All" tab
-    const allTab = document.createElement('button');
-    allTab.className = 'cmd-tab' + (activeCategory === -1 ? ' active' : '');
-    allTab.innerHTML = '<i class="fa-solid fa-border-all"></i> All';
-    allTab.onclick = () => selectCategory(-1);
-    tabsEl.appendChild(allTab);
+function badge(cmd) {
+    if (cmd.adminOnly)   return `<span class="cmd-badge badge-admin"><i class="fa-solid fa-lock"></i> Admin Only</span>`;
+    if (cmd.manageGuild) return `<span class="cmd-badge badge-manage"><i class="fa-solid fa-gear"></i> Manage Server</span>`;
+    if (cmd.premium)     return `<span class="cmd-badge badge-premium"><i class="fa-solid fa-crown"></i> Premium</span>`;
+    return '';
+}
 
-    categories.forEach((cat, idx) => {
-        const tab = document.createElement('button');
-        tab.className = 'cmd-tab' + (activeCategory === idx ? ' active' : '');
-        tab.innerHTML = `<i class="${cat.icon}"></i> ${cat.name}`;
-        tab.onclick = () => selectCategory(idx);
-        tabsEl.appendChild(tab);
+function renderTabs(cats) {
+    const el = document.getElementById('cmdTabs');
+    el.innerHTML = '';
+
+    const all = document.createElement('button');
+    all.className = 'cmd-tab' + (activeCategory === -1 ? ' active' : '');
+    all.innerHTML = '<i class="fa-solid fa-border-all"></i> All';
+    all.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(-1); };
+    el.appendChild(all);
+
+    cats.forEach((cat, i) => {
+        const b = document.createElement('button');
+        b.className = 'cmd-tab' + (activeCategory === i ? ' active' : '');
+        b.innerHTML = `<i class="${cat.icon}"></i> ${cat.name}`;
+        b.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(i); };
+        el.appendChild(b);
     });
 }
 
-function renderCommands(commands){
-    const content = document.getElementById('cmdContent');
-    content.innerHTML = '';
+function renderCommands(cmds) {
+    const el = document.getElementById('cmdContent');
+    el.innerHTML = '';
 
-    if(!commands.length){
-        content.innerHTML = '<div class="cmd-error"><i class="fa-solid fa-inbox"></i>No commands in this category yet.</div>';
+    if (!cmds.length) {
+        el.innerHTML = `<div class="cmd-state empty"><i class="fa-solid fa-inbox"></i><span>No commands found.</span></div>`;
         return;
     }
 
     const grid = document.createElement('div');
     grid.className = 'cmd-grid';
 
-    commands.forEach((cmd, i) => {
-        const card = document.createElement('div');
-        card.className = 'cmd-card';
-        card.style.animationDelay = (i * 50) + 'ms';
-        card.innerHTML = `
-            <div class="cmd-icon"><i class="${cmd.icon}"></i></div>
+    cmds.forEach((cmd, i) => {
+        const c = document.createElement('div');
+        c.className = 'cmd-card';
+        c.style.animationDelay = (i * 38) + 'ms';
+        c.innerHTML = `
+            <div class="cmd-ico"><i class="${escHtml(cmd.icon)}"></i></div>
             <div class="cmd-body">
-                <div class="cmd-name">${escapeHtml(cmd.name)}</div>
-                <div class="cmd-desc">${escapeHtml(cmd.description)}</div>
-            </div>
-        `;
-        grid.appendChild(card);
+                ${badge(cmd)}
+                <div class="cmd-name">${escHtml(cmd.name)}</div>
+                <div class="cmd-desc">${escHtml(cmd.description)}</div>
+            </div>`;
+        grid.appendChild(c);
     });
 
-    content.appendChild(grid);
+    el.appendChild(grid);
 }
 
-function selectCategory(idx){
+function selectCat(idx) {
     activeCategory = idx;
     renderTabs(commandsData.categories);
-
-    const commands = idx === -1
+    const pool = idx === -1
         ? commandsData.categories.flatMap(c => c.commands)
         : commandsData.categories[idx].commands;
-
-    renderCommands(commands);
+    renderCommands(pool);
 }
 
-function escapeHtml(str){
-    return str
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;');
+function onSearch(val) {
+    if (!commandsData) return;
+    const q = val.trim().toLowerCase();
+    if (!q) { selectCat(activeCategory === -1 ? 0 : activeCategory); return; }
+    activeCategory = -1;
+    renderTabs(commandsData.categories);
+    const all = commandsData.categories.flatMap(c => c.commands);
+    renderCommands(all.filter(cmd =>
+        cmd.name.toLowerCase().includes(q) ||
+        cmd.description.toLowerCase().includes(q)
+    ));
 }
 
-async function loadCommands(){
-    try{
-        /* 
-         * Fetches commands.json from the same directory.
-         * When hosted on GitHub Pages / any static host,
-         * place commands.json next to index.html and it
-         * will be picked up automatically.
-         */
+async function loadCommands() {
+    try {
         const res = await fetch('./commands.json');
-        if(!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error();
         commandsData = await res.json();
-
-        if(!commandsData.categories?.length) throw new Error('Empty');
-
-        // Default: show first category
+        if (!commandsData.categories?.length) throw new Error();
         activeCategory = 0;
         renderTabs(commandsData.categories);
         renderCommands(commandsData.categories[0].commands);
-
-    }catch(err){
-        console.error('Commands load failed:', err);
-        document.getElementById('cmdTabs').innerHTML    = '';
+    } catch {
+        document.getElementById('cmdTabs').innerHTML = '';
         document.getElementById('cmdContent').innerHTML = `
-            <div class="cmd-error">
+            <div class="cmd-state error">
                 <i class="fa-solid fa-triangle-exclamation"></i>
-                Could not load commands. Make sure <code>commands.json</code>
-                is placed next to <code>index.html</code>.
-            </div>
-        `;
+                <span>Could not load <code>commands.json</code>. Place it next to <code>index.html</code>.</span>
+            </div>`;
     }
 }
 loadCommands();
 
 </script>
-
 </body>
 </html>
