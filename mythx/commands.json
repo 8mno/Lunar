@@ -2,38 +2,59 @@
   "categories": [
     {
       "name": "General",
-      "icon": "fa-solid fa-star",
+      "icon": "fa-solid fa-house",
       "commands": [
         {
-          "name": "/premium",
-          "icon": "fa-solid fa-crown",
-          "description": "Open the premium panel to view your server's subscription status, current usage limits for emojis, stickers, and images, and activate a license key."
-        },
-        {
           "name": "/invite",
-          "icon": "fa-solid fa-link",
-          "description": "Get Mythx's invite link to add the bot to another server, along with the support server link."
+          "description": "Get the bot invite link and support server link.",
+          "icon": "fa-solid fa-link"
         },
         {
-          "name": "/user",
-          "icon": "fa-solid fa-user",
-          "description": "View detailed info about any user — including their avatar, banner, Discord badges, server join date, and total emoji & sticker contributions made through Mythx."
+          "name": "/user [target]",
+          "description": "View detailed info about any user: join dates, badges, avatar, banner, and emoji/sticker contributions.",
+          "icon": "fa-solid fa-user"
+        }     
+      ]
+    },
+    {
+      "name": "Giveaway",
+      "icon": "fa-solid fa-gift",
+      "commands": [
+        {
+          "name": "/giveaway create",
+          "description": "Start a new giveaway. Set a prize, duration (e.g. 2d, 40m, 1mo), winner count, and optional required server.",
+          "icon": "fa-solid fa-circle-plus"
+        },
+        {
+          "name": "/giveaway edit",
+          "description": "Edit an active giveaway by message ID. Change the prize, winner count, or add/remove time.",
+          "icon": "fa-solid fa-pen-to-square"
+        },
+        {
+          "name": "/giveaway end",
+          "description": "End a giveaway early and immediately pick winners.",
+          "icon": "fa-solid fa-stop"
+        },
+        {
+          "name": "/giveaway reroll",
+          "description": "Reroll winners for an already-ended giveaway. Optionally specify a new winner count.",
+          "icon": "fa-solid fa-rotate"
         }
       ]
     },
     {
-      "name": "Configuration",
-      "icon": "fa-solid fa-sliders",
+      "name": "Admin",
+      "icon": "fa-solid fa-shield-halved",
       "commands": [
         {
-          "name": "/setchannel",
-          "icon": "fa-solid fa-hashtag",
-          "description": "Set a specific channel where Mythx listens for emojis, stickers, and images to copy. Requires the Manage Server permission."
+          "name": "/premium",
+          "description": "Open the premium panel to view and manage your premium subscription.",
+          "icon": "fa-solid fa-crown"
         },
         {
-          "name": "/removechannel",
-          "icon": "fa-solid fa-circle-xmark",
-          "description": "Remove the currently set bot channel. Mythx will go back to listening in all channels until a new one is set. Requires the Manage Server permission."
+          "name": "/setchannel",
+          "description": "Set the bot's main channel for announcements and activity. Requires Manage Server permission.",
+          "icon": "fa-solid fa-hashtag"
         }
       ]
     }
