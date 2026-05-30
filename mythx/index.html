@@ -6,10 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mythx — The Ultimate Discord Bot</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 
@@ -37,7 +38,7 @@
 /* ═══════════════════════ RESET ═══════════════════════ */
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:80px; }
-body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+body { background:var(--bg); color:var(--text); font-family:'Rubik',sans-serif; overflow-x:hidden; }
 
 /* ═══════════════════════ SCROLLBAR ═══════════════════════ */
 ::-webkit-scrollbar { width:5px; }
@@ -97,7 +98,7 @@ body::before {
     }
 }
 
-.syne { font-family:'Syne',sans-serif; font-weight:900; letter-spacing:-1px; }
+.syne { font-family:'Rubik',sans-serif; font-weight:800; letter-spacing:-1px; }
 
 /* ═══════════════════════ HEADER ═══════════════════════ */
 header {
@@ -112,7 +113,7 @@ header {
 header.scrolled { background:rgba(6,7,14,0.93); }
 
 .logo {
-    font-family:'Syne',sans-serif; font-weight:900; font-size:22px;
+    font-family:'Rubik',sans-serif; font-weight:800; font-size:22px;
     display:flex; align-items:center; gap:10px;
     text-decoration:none; color:var(--text);
 }
@@ -262,7 +263,7 @@ nav a:hover::after { width:100%; }
 .stat-icon-box i { color:var(--accent2); font-size:17px; }
 
 .stat-num {
-    font-family:'Syne',sans-serif; font-size:1.9rem; font-weight:900;
+    font-family:'Rubik',sans-serif; font-size:1.9rem; font-weight:800;
     min-height:2.3rem; margin-bottom:4px;
 }
 .stat-lbl { color:var(--muted); font-size:.83rem; font-weight:500; }
@@ -338,7 +339,7 @@ section { position:relative; z-index:1; }
 .feat-card:hover .feat-icon { background:rgba(88,101,242,0.2); }
 .feat-card:hover .feat-icon i { transform:scale(1.18); }
 
-.feat-card h3 { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:11px; }
+.feat-card h3 { font-family:'Rubik',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:11px; }
 .feat-card p { color:var(--muted2); line-height:1.75; font-size:.92rem; }
 
 /* ═══════════════════════ COMMANDS ═══════════════════════ */
@@ -356,7 +357,7 @@ section { position:relative; z-index:1; }
     width:100%; padding:11px 16px 11px 40px;
     background:var(--card); border:1px solid var(--border);
     border-radius:999px; color:var(--text);
-    font-family:'DM Sans',sans-serif; font-size:.9rem;
+    font-family:'Rubik',sans-serif; font-size:.9rem;
     outline:none; transition:border-color .25s, box-shadow .25s;
 }
 .cmd-search::placeholder { color:var(--muted); }
@@ -371,7 +372,7 @@ section { position:relative; z-index:1; }
     display:inline-flex; align-items:center; gap:7px;
     padding:8px 18px; border-radius:999px;
     border:1px solid var(--border); background:transparent;
-    color:var(--muted2); font-family:'DM Sans',sans-serif;
+    color:var(--muted2); font-family:'Rubik',sans-serif;
     font-size:.85rem; font-weight:600; cursor:pointer;
     transition:all .2s;
 }
@@ -415,7 +416,7 @@ section { position:relative; z-index:1; }
 .badge-manage  { background:rgba(251,191,36,0.1);  color:#fbbf24; border:1px solid rgba(251,191,36,0.2); }
 .badge-premium { background:rgba(250,204,21,0.1);  color:#facc15; border:1px solid rgba(250,204,21,0.2); }
 
-.cmd-name { font-family:'Syne',sans-serif; font-size:.92rem; font-weight:700; color:#cdd5ff; margin-bottom:5px; }
+.cmd-name { font-family:'Rubik',sans-serif; font-size:.92rem; font-weight:700; color:#cdd5ff; margin-bottom:5px; }
 .cmd-desc { color:var(--muted2); font-size:.85rem; line-height:1.65; }
 
 /* states */
@@ -438,7 +439,7 @@ footer {
 }
 
 .footer-brand {
-    font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:900;
+    font-family:'Rubik',sans-serif; font-size:1.5rem; font-weight:800;
     margin-bottom:8px; display:inline-block;
 }
 
@@ -479,6 +480,50 @@ footer {
     .hero h1 { font-size:2.5rem; }
     .sec-title { font-size:1.9rem; }
     .cmd-tab { padding:7px 13px; font-size:.8rem; }
+}
+
+
+/* ═══════════════════════ MOBILE PERFORMANCE ═══════════════════════ */
+@media (max-width: 768px) {
+
+    /* kill heavy backdrop-blur on mobile */
+    header, .mob-menu {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(6,7,14,0.97) !important;
+    }
+
+    /* disable orb blurs — biggest perf killer on mobile */
+    .orb { display: none; }
+
+    /* lighter dot grid */
+    body::before { background-size: 48px 48px; }
+
+    /* disable glow animation — saves battery */
+    .mythx { animation: none; }
+    .hero-pill i { animation: none; }
+
+    /* reduce card hover effects */
+    .feat-card:hover,
+    .stat-card:hover,
+    .cmd-card:hover { transform: none; box-shadow: none; }
+
+    /* no shimmer line */
+    .feat-card::before { display: none; }
+
+    /* stats wrap nicely */
+    .stats { gap: 10px; }
+    .stat-card { padding: 20px 18px; min-width: 140px; }
+    .stat-num { font-size: 1.6rem; }
+
+    /* tighter hero */
+    .hero { padding: 110px 18px 60px; }
+    .hero-desc { font-size: .97rem; }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 </style>
@@ -596,7 +641,7 @@ footer {
 </section>
 
 <!-- ══════════════ FEATURES ══════════════ -->
-<section class="features" id="features">
+<section class="features" id="features" style="content-visibility:auto;contain-intrinsic-size:0 800px;">
 
     <div class="feat-header">
         <div class="sec-eyebrow">Why Choose Us?</div>
@@ -647,7 +692,7 @@ footer {
 </section>
 
 <!-- ══════════════ COMMANDS ══════════════ -->
-<section class="commands" id="commands">
+<section class="commands" id="commands" style="content-visibility:auto;contain-intrinsic-size:0 600px;">
 
     <div class="cmd-header">
         <div class="sec-eyebrow">Slash Commands</div>
@@ -882,8 +927,9 @@ async function loadCommands() {
             </div>`;
     }
 }
-loadCommands();
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", loadCommands); } else { loadCommands(); }
 
 </script>
 </body>
 </html>
+ 
