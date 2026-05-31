@@ -4,503 +4,955 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lunar Team | Showroom</title>
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
     <style>
-        
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            -webkit-tap-highlight-color: transparent; 
-            user-select: none; 
+        :root {
+            --accent: #a855f7;
+            --accent-2: #ec4899;
+            --accent-glow: rgba(168,85,247,0.35);
+            --bg: #04020a;
+            --surface: rgba(255,255,255,0.03);
+            --surface-hover: rgba(255,255,255,0.06);
+            --border: rgba(168,85,247,0.18);
+            --border-hover: rgba(168,85,247,0.5);
+            --text: #f1f0f5;
+            --muted: #8b87a0;
+            --radius: 18px;
         }
-        
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            background-color: #000000; 
-            background-image: radial-gradient(circle at top, #14051f, #000000 80%);
-            color: #fff; 
-            min-height: 100dvh; 
-            display: flex; 
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            overflow-x: hidden; 
-            cursor: none;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100dvh;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
-            font-family: 'Rubik', sans-serif;
         }
 
-        
-        .stars-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
-        .stars-bg {
-            position: absolute; width: 100%; height: 100%;
-            background-image: radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
-            background-size: 400px 400px;
-            opacity: 0.5;
-        }
-
-        
-        .custom-cursor { position: fixed; width: 25px; height: 25px; border: 2px solid #a855f7; background: rgba(168, 85, 247, 0.1); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); z-index: 10000; box-shadow: 0 0 15px rgba(168, 85, 247, 0.6); transition: width 0.2s, height 0.2s, background 0.2s; mix-blend-mode: screen; }
-        @media (pointer: coarse) { .custom-cursor { display: none; } body { cursor: auto; } }
-
-        
-        header {
-            width: 100%;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: rgba(10, 10, 10, 0.2);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            z-index: 10;
-        }
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            background: linear-gradient(to right, #9333ea, #c084fc, #f472b6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 8px;
-            text-align: center;
-        }
-        header p {
-            font-size: 0.75rem;
-            color: #a1a1aa;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        
-        .social-trigger {
+        /* ── CANVAS BACKGROUND ── */
+        #bg-canvas {
             position: fixed;
-            top: 22px;
-            left: 20px;
-            z-index: 5000;
-            width: 44px;
-            height: 44px;
-            background: rgba(15, 10, 25, 0.85);
-            border: 1px solid rgba(168, 85, 247, 0.4);
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── NOISE OVERLAY ── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        /* ── CURSOR ── */
+        .cursor {
+            position: fixed;
+            width: 12px; height: 12px;
+            background: var(--accent);
             border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #fff;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-        }
-        .social-trigger:hover {
-            border-color: #a855f7;
-            background: #a855f7;
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
-            transform: scale(1.05);
-        }
-        @media (max-width: 450px) { .social-trigger { top: 15px; left: 15px; width: 40px; height: 40px; font-size: 1rem; } }
-
-        
-        .showroom-container {
-            width: 100%;
-            max-width: 1200px;
-            padding: 40px 20px;
-            z-index: 5;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .section-intro { width: 100%; text-align: center; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .section-intro h2 { font-size: 1.4rem; font-weight: 800; color: #f4f4f5; margin-bottom: 12px; letter-spacing: 0.5px; text-align: center; }
-        .section-intro p { font-size: 0.85rem; color: #a1a1aa; max-width: 600px; line-height: 1.6; text-align: center; }
-
-        
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 25px;
-            width: 100%;
-            justify-content: center;
-        }
-
-        
-        .project-card {
-            background: #0d0816; 
-            border: 1px solid rgba(168, 85, 247, 0.2);
-            padding: 30px 25px 25px 25px;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: center; 
-            text-align: center;  
-            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
-            cursor: pointer;
-            overflow: hidden;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%,-50%);
+            mix-blend-mode: screen;
+            transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
             will-change: transform;
         }
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(168, 85, 247, 0.5);
-            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.15);
+        .cursor-ring {
+            position: fixed;
+            width: 36px; height: 36px;
+            border: 1.5px solid rgba(168,85,247,0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%,-50%);
+            transition: left 0.12s ease-out, top 0.12s ease-out, width 0.25s, height 0.25s, border-color 0.2s;
+            will-change: transform;
+        }
+        @media (pointer: coarse) { .cursor, .cursor-ring { display: none; } }
+
+        /* ── WRAPPER ── */
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100dvh;
         }
 
-        .card-header { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; }
-        .card-title { font-size: 1.3rem; font-weight: 700; color: #fff; letter-spacing: 0.5px; transition: color 0.2s; text-align: center; }
-        .project-card:hover .card-title { color: #c084fc; }
-        .status-badge { font-size: 0.65rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; text-align: center; }
-        .card-body { font-size: 0.85rem; color: #d4d4d8; line-height: 1.6; margin-bottom: 20px; width: 100%; text-align: center; }
-
-        .features-wrapper { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 18px; width: 100%; }
-        .feature-tag { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.05); padding: 6px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 500; color: #e4e4e7; }
-        .feature-tag i { font-size: 0.85rem; background: linear-gradient(135deg, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        .trigger-expand-btn { width: 100%; background: rgba(168, 85, 247, 0.06); color: #c084fc; padding: 11px 15px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(168, 85, 247, 0.15); transition: background 0.3s ease, color 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .trigger-expand-btn i { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-
-        
-        .expanded-content {
+        /* ── HEADER ── */
+        header {
             width: 100%;
-            max-height: 0;
-            opacity: 0;
+            padding: 56px 24px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo-mark {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            box-shadow: 0 0 30px rgba(124,58,237,0.5);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%,100% { box-shadow: 0 0 25px rgba(124,58,237,0.4); }
+            50%      { box-shadow: 0 0 45px rgba(236,72,153,0.55); }
+        }
+
+        header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            background: linear-gradient(135deg, #e2d9f3 20%, var(--accent) 60%, var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ── SOCIAL FAB ── */
+        .fab-social {
+            position: fixed;
+            top: 20px; left: 20px;
+            z-index: 500;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: rgba(10,6,20,0.85);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text);
+            font-size: 1rem;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+            will-change: transform;
+        }
+        .fab-social:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            background: rgba(168,85,247,0.15);
+        }
+
+        /* ── MAIN ── */
+        main {
+            width: 100%;
+            max-width: 1140px;
+            padding: 0 20px 60px;
+            flex: 1;
+        }
+
+        .section-label {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .section-label h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .section-label p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        /* ── GRID ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px 22px 22px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            position: relative;
             overflow: hidden;
-            transform: scale(0.96) translateY(-10px);
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            /* GPU composite only */
+            will-change: border-color, box-shadow;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% -20%, rgba(168,85,247,0.1) 0%, transparent 65%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 0 30px rgba(168,85,247,0.12), 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .card:hover::before { opacity: 1; }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            transition: color 0.2s;
+            line-height: 1.2;
+        }
+        .card:hover .card-title { color: #d8b4fe; }
+
+        .badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            background: rgba(168,85,247,0.1);
+            border: 1px solid rgba(168,85,247,0.25);
+            color: #c084fc;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .card-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        /* ── TAGS ── */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 5px 11px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #c4c0d4;
+        }
+        .tag i {
+            font-size: 0.72rem;
+            background: linear-gradient(135deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ── EXPAND TOGGLE ── */
+        .expand-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(168,85,247,0.05);
+            border: 1px solid rgba(168,85,247,0.12);
+            border-radius: 11px;
+            padding: 10px 14px;
+            color: #b08de0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .card.open .expand-btn {
+            background: rgba(168,85,247,0.12);
+            border-color: rgba(168,85,247,0.3);
+            color: #e2d9f3;
+        }
+
+        .chevron {
+            width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.34,1.3,0.64,1);
+            flex-shrink: 0;
+        }
+        .card.open .chevron { transform: rotate(180deg); }
+
+        /* ── EXPANDED PANEL ── */
+        .panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.4,0,0.2,1);
+        }
+        .card.open .panel { grid-template-rows: 1fr; }
+
+        .panel-inner {
+            overflow: hidden;
+        }
+
+        .panel-body {
+            padding-top: 18px;
+            border-top: 1px dashed rgba(168,85,247,0.2);
+            margin-top: 14px;
+        }
+
+        .panel-text {
+            font-size: 0.79rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .btn-row {
             display: flex;
             flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: flex;
             align-items: center;
             justify-content: center;
+            gap: 9px;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 11px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+            font-family: 'DM Sans', sans-serif;
+            will-change: transform;
         }
-        
-        .project-card.active .expanded-content {
-            max-height: 500px;
+        .btn:active { transform: scale(0.97) !important; }
+        .btn-primary {
+            background: linear-gradient(135deg, #6d28d9, #9333ea);
+            color: #fff;
+            border: 1px solid rgba(168,85,247,0.3);
+            box-shadow: 0 4px 18px rgba(109,40,217,0.35);
+        }
+        .btn-primary:hover { filter: brightness(1.15); box-shadow: 0 6px 24px rgba(147,51,234,0.5); }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.03);
+            color: #c4c0d4;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.07); }
+
+        .btn-dark {
+            background: #111418;
+            color: #e2e2e2;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .btn-dark:hover { background: #1a1f25; border-color: rgba(168,85,247,0.35); }
+
+        /* ── SKELETON ── */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.04) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+
+        .skeleton-card {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius);
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4,2,10,0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .modal-overlay.open {
             opacity: 1;
-            transform: scale(1) translateY(0);
-            border-top: 1px dashed rgba(168, 85, 247, 0.25);
-            padding-top: 20px;
-            margin-top: 20px;
+            pointer-events: auto;
         }
-        .project-card.active .trigger-expand-btn i { transform: rotate(180deg); }
-        .project-card.active .trigger-expand-btn { background: rgba(168, 85, 247, 0.2); color: #fff; }
 
-        .extra-info-text { font-size: 0.8rem; color: #a1a1aa; line-height: 1.6; margin-bottom: 20px; text-align: center; width: 100%; }
-        .action-buttons-group { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
-
-        
-        .action-btn { width: 100%; max-width: 260px; display: flex; justify-content: center; align-items: center; gap: 10px; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s; text-align: center; }
-        .btn-invite { background: linear-gradient(135deg, #7c3aed, #9333ea); border: 1px solid rgba(168, 85, 247, 0.3); }
-        .btn-invite:hover { transform: scale(1.03); box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4); }
-        .btn-support { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .btn-support:hover { background: rgba(255, 255, 255, 0.08); transform: scale(1.03); }
-        .btn-github { background: #1f2326; border: 1px solid rgba(255, 255, 255, 0.1); }
-        .btn-github:hover { background: #2b3136; transform: scale(1.03); border-color: rgba(168, 85, 247, 0.4); }
-
-        
-        .custom-modal { 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            background: rgba(4, 2, 8, 0.85); 
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 9000; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            opacity: 0; 
-            pointer-events: none; 
-            transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
+        .modal {
+            background: #0c0716;
+            border: 1px solid rgba(168,85,247,0.5);
+            border-radius: 22px;
+            padding: 32px 22px 24px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 40px rgba(168,85,247,0.15);
+            transform: translateY(16px) scale(0.96);
+            transition: transform 0.4s cubic-bezier(0.34,1.3,0.64,1);
         }
-        .custom-modal.open { 
-            opacity: 1; 
-            pointer-events: auto; 
+        .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+        .modal h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
         }
-        .modal-content { 
-            background: #0b0712; 
-            border: 1px solid rgba(168, 85, 247, 0.6); 
-            width: 90%; 
-            max-width: 400px; 
-            border-radius: 24px; 
-            padding: 35px 24px; 
-            text-align: center; 
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(168, 85, 247, 0.2); 
-            transform: scale(0.92) translateY(15px); 
-            transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1); 
+
+        .social-btn {
+            width: 100%;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 10px;
+            padding: 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: filter 0.2s, transform 0.2s;
+            font-family: 'DM Sans', sans-serif;
         }
-        .custom-modal.open .modal-content { 
-            transform: scale(1) translateY(0); 
+        .social-btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+        .social-btn:active { transform: scale(0.98); }
+        .s-discord  { background: #5865F2; }
+        .s-twitter  { background: #1A8CD8; }
+        .s-telegram { background: #0088cc; }
+        .s-generic  { background: rgba(168,85,247,0.2); border: 1px solid rgba(168,85,247,0.35); }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--muted);
+            padding: 8px 24px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            font-family: 'DM Sans', sans-serif;
         }
-        
-        .modal-content h3 { color: #fff; margin-bottom: 22px; font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; text-align: center; }
-        
-        .social-link-btn {
-            width: 100%; max-width: 280px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px; border-radius: 14px; text-decoration: none; color: #fff; font-size: 0.9rem; font-weight: 700; margin: 0 auto 12px auto; transition: 0.2s cubic-bezier(0.25, 1, 0.5, 1); text-align: center;
+        .modal-close:hover {
+            background: rgba(239,68,68,0.08);
+            color: #f87171;
+            border-color: rgba(239,68,68,0.2);
         }
-        .link-discord { background: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.2); }
-        .link-twitter { background: #1DA1F2; box-shadow: 0 4px 15px rgba(29, 161, 242, 0.2); }
-        .link-telegram { background: #0088cc; box-shadow: 0 4px 15px rgba(0, 136, 204, 0.2); }
-        .link-generic { background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); box-shadow: 0 4px 15px rgba(168, 85, 247, 0.1); }
-        .social-link-btn:hover { transform: translateY(-3px); filter: brightness(1.1); box-shadow: 0 5px 20px rgba(255,255,255,0.15); }
 
-        .close-modal-btn { background: rgba(255,255,255,0.05); color: #a1a1aa; border: 1px solid rgba(255,255,255,0.08); padding: 9px 28px; border-radius: 12px; font-weight: 600; cursor: pointer; margin-top: 15px; transition: 0.2s; font-size: 0.8rem; text-align: center; }
-        .close-modal-btn:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2); }
+        /* ── RADIO ── */
+        .radio-pill {
+            position: fixed;
+            top: 18px; right: 18px;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10,6,20,0.88);
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            padding: 8px 14px 8px 10px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: max-width 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.35s, opacity 0.3s;
+            overflow: hidden;
+            max-width: 200px;
+        }
+        .radio-pill.mini {
+            max-width: 44px;
+            padding: 8px;
+            border-color: rgba(168,85,247,0.55);
+        }
+        .radio-pill.mini .radio-label { opacity: 0; width: 0; }
 
-        
-        .footer { width: 100%; text-align: center; padding: 25px 20px; color: #52525b; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; background: rgba(0, 0, 0, 0.3); border-top: 1px solid rgba(255, 255, 255, 0.02); display: flex; justify-content: center; align-items: center; }
+        .radio-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+            animation: blink 1.2s ease-in-out infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+        .radio-pill.paused .radio-dot { animation: none; background: var(--muted); }
 
-        
-        .radio-controller { position: fixed; top: 20px; right: 20px; background: rgba(15, 10, 25, 0.9); border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 30px; padding: 8px 16px; z-index: 5000; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; max-width: 300px; }
-        .radio-controller.minimized { padding: 8px; gap: 0; border-radius: 50%; max-width: 48px; height: 48px; justify-content: center; border-color: rgba(168, 85, 247, 0.7); background: rgba(0, 0, 0, 0.85); box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
-        .radio-controller.minimized .radio-info { display: none; }
-        .radio-info { font-size: 0.75rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-        .radio-info i { color: #a855f7; }
-        .radio-btn { width: 32px; height: 32px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.75rem; flex-shrink: 0; }
-        .radio-btn:hover { background: #a855f7; box-shadow: 0 0 10px #a855f7; }
+        .radio-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            transition: opacity 0.3s, width 0.35s;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
 
-        @media (max-width: 450px) { .radio-controller { top: 15px; right: 15px; padding: 6px 12px; } .radio-controller.minimized { padding: 6px; width: 42px; height: 42px; } }
+        .radio-toggle {
+            width: 28px; height: 28px;
+            background: rgba(168,85,247,0.12);
+            border: 1px solid rgba(168,85,247,0.2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: #c084fc;
+            font-size: 0.65rem;
+            transition: background 0.2s, box-shadow 0.2s;
+            flex-shrink: 0;
+        }
+        .radio-toggle:hover {
+            background: rgba(168,85,247,0.25);
+            box-shadow: 0 0 10px rgba(168,85,247,0.4);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            color: rgba(139,135,160,0.5);
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.025);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ── CARD ENTRANCE ANIMATION ── */
+        .card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: card-in 0.5s cubic-bezier(0.34,1.1,0.64,1) forwards;
+        }
+        @keyframes card-in {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 52px 18px 32px; }
+            main { padding: 0 14px 48px; }
+            .grid { gap: 14px; }
+            .card { padding: 20px 16px 16px; }
+            .radio-pill { top: 14px; right: 14px; }
+            .fab-social { top: 16px; left: 16px; }
+        }
     </style>
 </head>
-<body onclick="initAudioOnFirstInteraction()" ontouchstart="initAudioOnFirstInteraction()">
 
-    <div class="stars-container"><div class="stars-bg"></div></div>
-    <div class="custom-cursor"></div>
+<body>
 
-    <audio id="audio-player" loop preload="auto" crossorigin="anonymous"></audio>
+<!-- BACKGROUND CANVAS -->
+<canvas id="bg-canvas"></canvas>
 
-    <div class="social-trigger" onclick="openSocialModal(event)">
-        <i class="fas fa-link"></i>
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- AUDIO -->
+<audio id="audio" loop preload="none" crossorigin="anonymous"></audio>
+
+<!-- FAB SOCIAL -->
+<button class="fab-social" id="fab-social" aria-label="Show social links">
+    <i class="fas fa-satellite-dish"></i>
+</button>
+
+<!-- RADIO PILL -->
+<div class="radio-pill paused" id="radio-pill">
+    <div class="radio-dot"></div>
+    <span class="radio-label">Lofi Radio</span>
+    <div class="radio-toggle" id="radio-toggle" aria-label="Toggle radio">
+        <i class="fas fa-play" id="radio-icon"></i>
     </div>
+</div>
+
+<!-- WRAPPER -->
+<div class="wrapper">
 
     <header>
+        <div class="logo-mark">
+            <i class="fas fa-moon" style="color:#fff;"></i>
+        </div>
         <h1>LUNAR TEAM</h1>
-        <p>The Official Project Showroom</p>
+        <p class="header-sub">Official Project Showroom</p>
     </header>
 
-    <main class="showroom-container">
-        <div class="section-intro">
+    <main>
+        <div class="section-label">
             <h2>Project Showcase</h2>
-            <p>Explore exclusive tools, automation systems, and applications crafted flawlessly by Lunar Team.</p>
+            <p>Explore exclusive tools, automation systems, and applications crafted by Lunar Team.</p>
         </div>
 
-        <div class="projects-grid" id="projects-container">
-            <div style="text-align: center; grid-column: 1/-1; color: #71717a; font-size: 0.85rem;">
-                <i class="fas fa-circle-notch fa-spin" style="margin-right: 8px; color: #a855f7;"></i> Synchronizing entries...
+        <div class="grid" id="grid">
+            <!-- skeleton -->
+            <div class="skeleton-card">
+                <div class="skeleton" style="height:18px; width:55%;"></div>
+                <div class="skeleton" style="height:12px; width:85%;"></div>
+                <div class="skeleton" style="height:12px; width:70%;"></div>
+                <div class="skeleton" style="height:36px; width:100%; margin-top:8px;"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton" style="height:18px; width:48%;"></div>
+                <div class="skeleton" style="height:12px; width:90%;"></div>
+                <div class="skeleton" style="height:12px; width:65%;"></div>
+                <div class="skeleton" style="height:36px; width:100%; margin-top:8px;"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton" style="height:18px; width:60%;"></div>
+                <div class="skeleton" style="height:12px; width:80%;"></div>
+                <div class="skeleton" style="height:12px; width:75%;"></div>
+                <div class="skeleton" style="height:36px; width:100%; margin-top:8px;"></div>
             </div>
         </div>
     </main>
 
-    <div id="social-modal" class="custom-modal" onclick="closeSocialModal()">
-        <div class="modal-content" onclick="preventCardClose(event)">
-            <h3>Lunar Team Official Links</h3>
-            
-            <div id="dynamic-links-wrapper" style="width: 100%;">
-                <div style="color: #71717a; font-size: 0.8rem;"><i class="fas fa-spinner fa-spin"></i> Fetching nodes...</div>
-            </div>
+    <footer>© 2026 Lunar Team. All rights reserved.</footer>
+</div>
 
-            <button class="close-modal-btn" onclick="closeSocialModal()">Dismiss</button>
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+        <h3>Lunar Team Links</h3>
+        <div id="links-container">
+            <p style="color:var(--muted);font-size:0.78rem;">
+                <i class="fas fa-spinner fa-spin"></i> Loading...
+            </p>
         </div>
+        <button class="modal-close" id="modal-close">Dismiss</button>
     </div>
+</div>
 
-    <div class="radio-controller" id="radio-box">
-        <div class="radio-info"><i class="fas fa-radio fa-bounce"></i> <span>Lofi Girl Radio Live</span></div>
-        <div class="radio-btn" onclick="toggleRadio(event)"><i class="fas fa-play" id="radio-icon"></i></div>
-    </div>
+<script>
+/* ─────────────────────────────
+   CONSTANTS
+───────────────────────────── */
+const RADIO_SRC = "https://stream.zeno.fm/0r0xa792kwzuv";
+const ICON_MAP  = {
+    speed:  "fas fa-bolt",
+    shield: "fas fa-shield-halved",
+    cog:    "fas fa-gear",
+    code:   "fas fa-code",
+    star:   "fas fa-star"
+};
 
-    <footer class="footer">
-        © 2026 Lunar Team. All rights reserved.
-    </footer>
+/* ─────────────────────────────
+   CANVAS STAR FIELD  (no lag: 
+   only redraws on rAF, no DOM)
+───────────────────────────── */
+(function initCanvas() {
+    const canvas = document.getElementById('bg-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, stars = [];
 
-    <script>
-        const RADIO_URL = "https://stream.zeno.fm/0r0xa792kwzuv";
-        const audio = document.getElementById("audio-player");
-        const projectsContainer = document.getElementById("projects-container");
-        const linksWrapper = document.getElementById("dynamic-links-wrapper");
-        const radioBox = document.getElementById("radio-box");
-        let audioInitialized = false;
+    const STAR_COUNT  = () => Math.min(140, Math.floor((W * H) / 7000));
+    const NEBULA_CLR  = ['rgba(88,28,135,0.12)', 'rgba(124,58,237,0.09)', 'rgba(236,72,153,0.06)'];
 
-        const iconMapping = { speed: "fas fa-bolt", shield: "fas fa-shield-halved", cog: "fas fa-gear", code: "fas fa-code", star: "fas fa-star" };
+    function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        buildStars();
+    }
 
-        function initAudioOnFirstInteraction() {
-            if (!audioInitialized) {
-                audioInitialized = true;
-                audio.src = RADIO_URL;
-                audio.volume = 0.4;
-                
-                audio.play().then(() => { 
-                    document.getElementById("radio-icon").className = "fas fa-pause"; 
-                }).catch((e) => { 
-                    console.log("Autoplay restrictions enforced by environment.");
-                    audioInitialized = false; 
-                });
-                
-                setTimeout(() => { 
-                    if (!audio.paused) {
-                        radioBox.classList.add("minimized"); 
-                    }
-                }, 4000);
+    function buildStars() {
+        const count = STAR_COUNT();
+        stars = Array.from({ length: count }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 1.2 + 0.3,
+            a: Math.random(),
+            speed: Math.random() * 0.004 + 0.001,
+            phase: Math.random() * Math.PI * 2
+        }));
+    }
+
+    let t = 0;
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        /* subtle nebula blobs */
+        const blobs = [
+            { x: W * 0.2, y: H * 0.15, r: W * 0.35, c: NEBULA_CLR[0] },
+            { x: W * 0.8, y: H * 0.6,  r: W * 0.3,  c: NEBULA_CLR[1] },
+            { x: W * 0.5, y: H * 0.85, r: W * 0.25, c: NEBULA_CLR[2] },
+        ];
+        blobs.forEach(b => {
+            const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+            g.addColorStop(0, b.c);
+            g.addColorStop(1, 'transparent');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        /* stars */
+        stars.forEach(s => {
+            s.a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed * 60 + s.phase));
+            ctx.globalAlpha = s.a;
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        ctx.globalAlpha = 1;
+        t += 0.016;
+        requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    draw();
+})();
+
+/* ─────────────────────────────
+   CURSOR  (desktop only)
+───────────────────────────── */
+if (window.matchMedia('(pointer: fine)').matches) {
+    const dot  = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = -100, my = -100;
+
+    document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left  = mx + 'px';
+        dot.style.top   = my + 'px';
+        ring.style.left = mx + 'px';
+        ring.style.top  = my + 'px';
+    }, { passive: true });
+}
+
+/* ─────────────────────────────
+   RADIO
+───────────────────────────── */
+const audio       = document.getElementById('audio');
+const radioPill   = document.getElementById('radio-pill');
+const radioToggle = document.getElementById('radio-toggle');
+const radioIcon   = document.getElementById('radio-icon');
+let radioLoaded   = false;
+let autoMiniTimer = null;
+
+function setRadioPlaying(playing) {
+    radioIcon.className = playing ? 'fas fa-pause' : 'fas fa-play';
+    radioPill.classList.toggle('paused', !playing);
+}
+
+function scheduleAutoMini() {
+    clearTimeout(autoMiniTimer);
+    autoMiniTimer = setTimeout(() => {
+        if (!audio.paused) radioPill.classList.add('mini');
+    }, 4000);
+}
+
+radioToggle.addEventListener('click', e => {
+    e.stopPropagation();
+
+    if (radioPill.classList.contains('mini')) {
+        radioPill.classList.remove('mini');
+        scheduleAutoMini();
+        return;
+    }
+
+    if (!radioLoaded) {
+        audio.src = RADIO_SRC;
+        radioLoaded = true;
+    }
+
+    if (audio.paused) {
+        audio.play().then(() => {
+            setRadioPlaying(true);
+            scheduleAutoMini();
+        }).catch(() => {});
+    } else {
+        audio.pause();
+        setRadioPlaying(false);
+    }
+});
+
+/* ─────────────────────────────
+   MODAL
+───────────────────────────── */
+const overlay   = document.getElementById('modal-overlay');
+const modalClose = document.getElementById('modal-close');
+
+document.getElementById('fab-social').addEventListener('click', e => {
+    e.stopPropagation();
+    overlay.classList.add('open');
+    loadLinks();
+});
+
+function closeModal() { overlay.classList.remove('open'); }
+
+overlay.addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', e => e.stopPropagation());
+modalClose.addEventListener('click', closeModal);
+
+let linksLoaded = false;
+async function loadLinks() {
+    if (linksLoaded) return;
+    const container = document.getElementById('links-container');
+    try {
+        const res   = await fetch('./links.json');
+        const links = await res.json();
+        const html  = links.map(l => `
+            <a href="${l.url}" target="_blank" rel="noopener" class="social-btn ${l.class || 's-generic'}">
+                <i class="${l.icon || 'fas fa-external-link-alt'}"></i> ${l.title}
+            </a>
+        `).join('');
+        container.innerHTML = html;
+        linksLoaded = true;
+    } catch {
+        container.innerHTML = `<p style="color:#f87171;font-size:0.75rem;">
+            <i class="fas fa-exclamation-circle"></i> Could not load links.
+        </p>`;
+    }
+}
+
+/* ─────────────────────────────
+   PROJECTS
+───────────────────────────── */
+async function loadProjects() {
+    const grid = document.getElementById('grid');
+    try {
+        const res      = await fetch('./projects.json');
+        const projects = await res.json();
+
+        const fragment = document.createDocumentFragment();
+
+        projects.forEach((p, i) => {
+            const tagsHTML = (p.features || []).map(f => `
+                <div class="tag">
+                    <i class="${ICON_MAP[f.type] || 'fas fa-cubes'}"></i>
+                    <span>${f.text}</span>
+                </div>
+            `).join('');
+
+            let btnsHTML = '';
+            if (p.type === 'discord_bot') {
+                btnsHTML = `
+                    <a href="${p.link || '#'}" target="_blank" rel="noopener" class="btn btn-primary" data-stop>
+                        <i class="fab fa-discord"></i> Invite Bot
+                    </a>
+                    <a href="${p.support_link || '#'}" target="_blank" rel="noopener" class="btn btn-ghost" data-stop>
+                        <i class="fas fa-headset"></i> Support Server
+                    </a>`;
+            } else if (p.type === 'github_tool') {
+                btnsHTML = `
+                    <a href="${p.github_link || '#'}" target="_blank" rel="noopener" class="btn btn-dark" data-stop>
+                        <i class="fab fa-github"></i> GitHub Repository
+                    </a>`;
             }
-        }
 
-        async function loadDynamicSocialLinks() {
-            try {
-                const res = await fetch('./links.json');
-                const links = await res.json();
-                linksWrapper.innerHTML = '';
-
-                links.forEach(link => {
-                    const btnClass = link.class || 'link-generic';
-                    const iconClass = link.icon || 'fas fa-external-link-alt';
-                    
-                    linksWrapper.innerHTML += `
-                        <a href="${link.url}" target="_blank" class="social-link-btn ${btnClass}">
-                            <i class="${iconClass}"></i> ${link.title}
-                        </a>
-                    `;
-                });
-            } catch (err) {
-                linksWrapper.innerHTML = `<p style="color:#ef4444; font-size:0.75rem;"><i class="fas fa-exclamation-circle"></i> Error compiling link arrays.</p>`;
-            }
-        }
-
-        async function loadShowroomProjects() {
-            try {
-                const res = await fetch('./projects.json');
-                const projects = await res.json();
-                projectsContainer.innerHTML = '';
-
-                projects.forEach((project) => {
-                    let tagsHTML = '';
-                    if (project.features && project.features.length > 0) {
-                        tagsHTML = `<div class="features-wrapper">`;
-                        project.features.forEach(f => {
-                            const iconClass = iconMapping[f.type] || "fas fa-cubes";
-                            tagsHTML += `<div class="feature-tag"><i class="${iconClass}"></i><span>${f.text}</span></div>`;
-                        });
-                        tagsHTML += `</div>`;
-                    }
-
-                    let buttonsHTML = '';
-                    if (project.type === "discord_bot") {
-                        buttonsHTML = `
-                            <a href="${project.link || '#'}" target="_blank" class="action-btn btn-invite" onclick="preventCardClose(event)">
-                                <i class="fab fa-discord"></i> Invite Discord Bot
-                            </a>
-                            <a href="${project.support_link || '#'}" target="_blank" class="action-btn btn-support" onclick="preventCardClose(event)">
-                                <i class="fas fa-headset"></i> Access Support Server
-                            </a>
-                        `;
-                    } else if (project.type === "github_tool") {
-                        buttonsHTML = `
-                            <a href="${project.github_link || '#'}" target="_blank" class="action-btn btn-github" onclick="preventCardClose(event)">
-                                <i class="fab fa-github"></i> View GitHub Repository
-                            </a>
-                        `;
-                    }
-
-                    const cardHTML = `
-                        <div class="project-card" onclick="toggleCardExpand(this)">
-                            <div style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                <div class="card-header">
-                                    <h3 class="card-title">${project.name}</h3>
-                                    <span class="status-badge">${project.status}</span>
-                                </div>
-                                <p class="card-body">${project.description}</p>
-                            </div>
-                            
-                            <div style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                ${tagsHTML}
-                                <div class="trigger-expand-btn">
-                                    <span>System Options & Overview</span>
-                                    <i class="fas fa-chevron-down"></i>
-                                </div>
-                            </div>
-
-                            <div class="expanded-content">
-                                <p class="extra-info-text">${project.detailed_description || ''}</p>
-                                <div class="action-buttons-group">
-                                    ${buttonsHTML}
-                                </div>
-                            </div>
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.animationDelay = (i * 80) + 'ms';
+            card.setAttribute('role', 'article');
+            card.innerHTML = `
+                <div class="card-top">
+                    <h3 class="card-title">${p.name}</h3>
+                    <span class="badge">${p.status}</span>
+                </div>
+                <p class="card-desc">${p.description}</p>
+                ${tagsHTML ? `<div class="tags">${tagsHTML}</div>` : ''}
+                <button class="expand-btn" aria-expanded="false">
+                    <span>Details & Options</span>
+                    <div class="chevron"><i class="fas fa-chevron-down" style="font-size:0.65rem;"></i></div>
+                </button>
+                <div class="panel">
+                    <div class="panel-inner">
+                        <div class="panel-body">
+                            <p class="panel-text">${p.detailed_description || ''}</p>
+                            <div class="btn-row">${btnsHTML}</div>
                         </div>
-                    `;
-                    projectsContainer.innerHTML += cardHTML;
-                });
-            } catch (err) {
-                projectsContainer.innerHTML = `<p style="color:#ef4444; font-size:0.85rem; text-align:center; grid-column: 1/-1;"><i class="fas fa-triangle-exclamation"></i> Error fetching project archives.</p>`;
-            }
-        }
+                    </div>
+                </div>
+            `;
 
-        function toggleCardExpand(cardElement) {
-            const isActive = cardElement.classList.contains("active");
-
-            document.querySelectorAll('.project-card').forEach(c => {
-                if (c !== cardElement) c.classList.remove('active');
+            /* toggle expand */
+            card.addEventListener('click', () => {
+                const isOpen = card.classList.toggle('open');
+                card.querySelector('.expand-btn').setAttribute('aria-expanded', isOpen);
             });
 
-            if (!isActive) {
-                cardElement.classList.add("active");
-            } else {
-                cardElement.classList.remove("active");
-            }
-        }
+            /* prevent link clicks from toggling card */
+            card.querySelectorAll('[data-stop]').forEach(el => {
+                el.addEventListener('click', e => e.stopPropagation());
+            });
 
-        function preventCardClose(event) { event.stopPropagation(); }
+            fragment.appendChild(card);
+        });
 
-        function openSocialModal(event) {
-            event.stopPropagation();
-            document.getElementById("social-modal").classList.add("open");
-        }
-        function closeSocialModal() {
-            document.getElementById("social-modal").classList.remove("open");
-        }
+        grid.innerHTML = '';
+        grid.appendChild(fragment);
 
-        function toggleRadio(event) {
-            event.stopPropagation();
-            if (radioBox.classList.contains("minimized")) {
-                radioBox.classList.remove("minimized");
-                setTimeout(() => { 
-                    if (!audio.paused) radioBox.classList.add("minimized"); 
-                }, 4000);
-                return;
-            }
-            
-            if (audio.paused) { 
-                if(!audio.src || audio.src !== RADIO_URL) {
-                    audio.src = RADIO_URL;
-                }
-                audio.play(); 
-                document.getElementById("radio-icon").className = "fas fa-pause"; 
-            } else { 
-                audio.pause(); 
-                document.getElementById("radio-icon").className = "fas fa-play"; 
-            }
-        }
+    } catch {
+        grid.innerHTML = `
+            <p style="color:#f87171;font-size:0.82rem;text-align:center;grid-column:1/-1;padding:40px 0;">
+                <i class="fas fa-triangle-exclamation"></i> Failed to load projects.
+            </p>`;
+    }
+}
 
-        const cursor = document.querySelector('.custom-cursor');
-        document.addEventListener('mousemove', (e) => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
-
-        window.onload = function() {
-            loadShowroomProjects();
-            loadDynamicSocialLinks();
-        };
-    </script>
+window.addEventListener('DOMContentLoaded', loadProjects);
+</script>
 </body>
 </html>
