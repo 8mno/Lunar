@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -122,10 +122,11 @@
         }
 
         header h1 {
-            font-family: 'Rubik', sans-serif;
+            font-family: 'Syne', sans-serif;
             font-size: clamp(2rem, 6vw, 3.2rem);
-            font-weight: 800;
-            letter-spacing: -0.5px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
             line-height: 1;
             background: linear-gradient(135deg, #e2d9f3 20%, var(--accent) 60%, var(--accent-2));
             -webkit-background-clip: text;
@@ -202,26 +203,36 @@
 
         /* ── CARD ── */
         .card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+            background: linear-gradient(160deg, rgba(168,85,247,0.06) 0%, rgba(255,255,255,0.01) 50%, rgba(0,0,0,0.2) 100%);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 26px 22px 22px;
+            border-radius: 22px;
+            padding: 0;
             cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 0;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: border-color 0.35s, box-shadow 0.35s;
             position: relative;
             overflow: hidden;
-            /* GPU composite only */
             will-change: border-color, box-shadow;
         }
 
+        /* top accent line */
         .card::before {
             content: '';
             position: absolute;
+            top: 0; left: 15%; right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(168,85,247,0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        /* inner glow */
+        .card::after {
+            content: '';
+            position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse at 50% -20%, rgba(168,85,247,0.1) 0%, transparent 65%);
+            background: radial-gradient(ellipse at 50% 0%, rgba(168,85,247,0.09) 0%, transparent 60%);
             opacity: 0;
             transition: opacity 0.4s;
             pointer-events: none;
@@ -229,21 +240,47 @@
 
         .card:hover {
             border-color: var(--border-hover);
-            box-shadow: 0 0 30px rgba(168,85,247,0.12), 0 8px 32px rgba(0,0,0,0.5);
+            box-shadow: 0 0 0 1px rgba(168,85,247,0.08), 0 12px 40px rgba(0,0,0,0.6), 0 0 30px rgba(168,85,247,0.1);
         }
         .card:hover::before { opacity: 1; }
+        .card:hover::after  { opacity: 1; }
+
+        /* ── CARD INNER PADDING ── */
+        .card-body-wrap {
+            padding: 24px 22px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
         .card-top {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(236,72,153,0.2));
+            border: 1px solid rgba(168,85,247,0.25);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem;
+            color: #c084fc;
+            flex-shrink: 0;
         }
 
         .card-title {
             font-family: 'Rubik', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text);
             transition: color 0.2s;
@@ -252,34 +289,39 @@
         .card:hover .card-title { color: #d8b4fe; }
 
         .badge {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 20px;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            background: rgba(168,85,247,0.1);
-            border: 1px solid rgba(168,85,247,0.25);
-            color: #c084fc;
+            background: rgba(168,85,247,0.08);
+            border: 1px solid rgba(168,85,247,0.2);
+            color: #a78bca;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
         .card-desc {
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             color: var(--muted);
-            line-height: 1.65;
+            line-height: 1.7;
             margin-bottom: 16px;
+        }
+
+        /* ── DIVIDER ── */
+        .card-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(168,85,247,0.15), transparent);
+            margin: 0 0 14px;
         }
 
         /* ── TAGS ── */
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
             margin-bottom: 16px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255,255,255,0.04);
         }
         .tag {
             display: flex;
@@ -921,26 +963,33 @@ async function loadProjects() {
                     </a>`;
             }
 
+            const typeIcon = p.type === 'discord_bot' ? 'fab fa-discord' : 'fab fa-github';
+
             const card = document.createElement('div');
             card.className = 'card';
             card.style.animationDelay = (i * 80) + 'ms';
             card.setAttribute('role', 'article');
             card.innerHTML = `
-                <div class="card-top">
-                    <h3 class="card-title">${p.name}</h3>
-                    <span class="badge">${p.status}</span>
-                </div>
-                <p class="card-desc">${p.description}</p>
-                ${tagsHTML ? `<div class="tags">${tagsHTML}</div>` : ''}
-                <button class="expand-btn" aria-expanded="false">
-                    <span>Details & Options</span>
-                    <div class="chevron"><i class="fas fa-chevron-down" style="font-size:0.65rem;"></i></div>
-                </button>
-                <div class="panel">
-                    <div class="panel-inner">
-                        <div class="panel-body">
-                            <p class="panel-text">${p.detailed_description || ''}</p>
-                            <div class="btn-row">${btnsHTML}</div>
+                <div class="card-body-wrap">
+                    <div class="card-top">
+                        <div class="card-title-wrap">
+                            <div class="card-icon"><i class="${typeIcon}"></i></div>
+                            <h3 class="card-title">${p.name}</h3>
+                        </div>
+                        <span class="badge">${p.status}</span>
+                    </div>
+                    <p class="card-desc">${p.description}</p>
+                    ${tagsHTML ? `<div class="card-divider"></div><div class="tags">${tagsHTML}</div>` : ''}
+                    <button class="expand-btn" aria-expanded="false">
+                        <span>Details & Options</span>
+                        <div class="chevron"><i class="fas fa-chevron-down" style="font-size:0.65rem;"></i></div>
+                    </button>
+                    <div class="panel">
+                        <div class="panel-inner">
+                            <div class="panel-body">
+                                <p class="panel-text">${p.detailed_description || ''}</p>
+                                <div class="btn-row">${btnsHTML}</div>
+                            </div>
                         </div>
                     </div>
                 </div>
