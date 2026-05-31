@@ -5,12 +5,12 @@
       "icon": "fa-solid fa-house",
       "commands": [
         {
-          "name": "/invite",
+          "name": "invite",
           "description": "Get the bot invite link and support server link.",
           "icon": "fa-solid fa-link"
         },
         {
-          "name": "/user",
+          "name": "user",
           "description": "View detailed info about any user: join dates, badges, avatar, banner, and emoji/sticker contributions.",
           "icon": "fa-solid fa-user"
         }     
@@ -21,22 +21,22 @@
       "icon": "fa-solid fa-gift",
       "commands": [
         {
-          "name": "/giveaway create",
+          "name": "giveaway create",
           "description": "Start a new giveaway. Set a prize, duration (e.g. 2d, 40m, 1mo), winner count, and optional required server.",
           "icon": "fa-solid fa-circle-plus"
         },
         {
-          "name": "/giveaway edit",
+          "name": "giveaway edit",
           "description": "Edit an active giveaway by message ID. Change the prize, winner count, or add/remove time.",
           "icon": "fa-solid fa-pen-to-square"
         },
         {
-          "name": "/giveaway end",
+          "name": "giveaway end",
           "description": "End a giveaway early and immediately pick winners.",
           "icon": "fa-solid fa-stop"
         },
         {
-          "name": "/giveaway reroll",
+          "name": "giveaway reroll",
           "description": "Reroll winners for an already-ended giveaway. Optionally specify a new winner count.",
           "icon": "fa-solid fa-rotate"
         }
@@ -47,17 +47,17 @@
       "icon": "fa-solid fa-shield-halved",
       "commands": [
         {
-          "name": "/premium",
+          "name": "premium",
           "description": "Open the premium panel to view and manage your premium subscription.",
           "icon": "fa-solid fa-crown"
         },
         {
-          "name": "/setchannel",
+          "name": "setchannel",
           "description": "Set the bot's main channel for announcements and activity. Requires Manage Server permission.",
           "icon": "fa-solid fa-hashtag"
         },
         {
-          "name": "/removechannel",
+          "name": "removechannel",
           "description": "Remove the current bot main channel. Requires Manage Server permission.",
           "icon": "fa-solid fa-trash"
         }
