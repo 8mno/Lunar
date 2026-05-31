@@ -7,7 +7,6 @@
 <title>Mythx — The Ultimate Discord Bot</title>
 <meta name="description" content="Automate, protect and elevate your Discord server with Mythx — intelligent moderation, emoji & sticker management, powerful giveaways and deep customization.">
 
-<!-- Preload critical assets -->
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,28 +15,55 @@
 
 <style>
 
-/* ═══════════════════════ TOKENS ═══════════════════════ */
+/* ═══════════════════════ TOKENS — Logo-extracted palette ═══════════════════════
+   Logo colours:
+     Indigo-violet  #7B5CF0  (dominant body)
+     Sky-blue       #4EAAFF  (bright edge highlight)
+     Deep blue      #3D6FE8  (mid-tone blue)
+     Gold           #E8B94A  (lower-left tip)
+     Ghost white    rgba(220,225,255,0.18)  (translucent layer)
+   ══════════════════════════════════════════════════════════════════════════════ */
 :root {
-    --bg:       #06070e;
-    --bg2:      #090b15;
-    --card:     #0d0f1c;
-    --card2:    #111427;
-    --accent:   #5865F2;
-    --accent2:  #818cf8;
-    --accent3:  #a5b4fc;
+    /* backgrounds — deep navy-indigo */
+    --bg:       #07080f;
+    --bg2:      #0a0b16;
+    --card:     #0e1020;
+    --card2:    #121528;
+
+    /* primary accent — indigo/violet from logo body */
+    --accent:   #7B5CF0;
+    --accent-b: #3D6FE8;   /* blue sibling */
+    --accent2:  #9D82F5;   /* lighter violet */
+    --accent3:  #b8a6f8;   /* pastel violet */
+
+    /* sky blue — logo right-edge highlight */
+    --sky:      #4EAAFF;
+    --sky-dim:  rgba(78,170,255,0.13);
+
+    /* gold — logo lower-left tip (replaces old --gold) */
+    --gold:     #E8B94A;
+    --gold-b:   #F0C96A;
+    --gold-dim: rgba(232,185,74,0.13);
+
+    /* text */
     --text:     #eef0ff;
-    --muted:    #6b7299;
-    --muted2:   #9299c0;
-    --border:   rgba(88,101,242,0.11);
-    --border-h: rgba(88,101,242,0.38);
-    --glow:     rgba(88,101,242,0.22);
-    --r-xl:     28px;
-    --r-lg:     20px;
-    --r-md:     14px;
-    --r-sm:     8px;
-    /* NEW: premium gold */
-    --gold:     #facc15;
-    --gold-dim: rgba(250,204,21,0.12);
+    --muted:    #6b6f99;
+    --muted2:   #9096c0;
+
+    /* borders */
+    --border:   rgba(123,92,240,0.13);
+    --border-h: rgba(123,92,240,0.42);
+    --glow:     rgba(123,92,240,0.25);
+
+    /* radii */
+    --r-xl: 28px;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 8px;
+
+    /* gradient shorthands */
+    --grad-brand: linear-gradient(135deg, var(--accent) 0%, var(--accent-b) 60%, var(--sky) 100%);
+    --grad-gold:  linear-gradient(135deg, var(--gold) 0%, var(--gold-b) 100%);
 }
 
 /* ═══════════════════════ RESET ═══════════════════════ */
@@ -45,70 +71,76 @@
 html { scroll-behavior:smooth; scroll-padding-top:80px; }
 body { background:var(--bg); color:var(--text); font-family:'Rubik',sans-serif; overflow-x:hidden; }
 
-/* ═══════════════════════ SCROLLBAR ═══════════════════════ */
 ::-webkit-scrollbar { width:5px; }
 ::-webkit-scrollbar-track { background:var(--bg2); }
 ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:20px; }
 
-/* ═══════════════════════ BG EFFECTS ═══════════════════════ */
-.orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(130px); }
+/* ═══════════════════════ BG ATMOSPHERE ═══════════════════════ */
+.orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(140px); }
+
+/* top-center — violet bloom */
 .orb-1 {
-    width:1100px; height:700px;
-    background:radial-gradient(ellipse, rgba(88,101,242,0.16) 0%, transparent 65%);
-    top:-300px; left:50%; transform:translateX(-50%);
+    width:1200px; height:700px;
+    background:radial-gradient(ellipse, rgba(123,92,240,0.18) 0%, rgba(61,111,232,0.08) 55%, transparent 75%);
+    top:-320px; left:50%; transform:translateX(-50%);
 }
+/* bottom-right — sky blue */
 .orb-2 {
-    width:500px; height:500px;
-    background:radial-gradient(circle, rgba(88,101,242,0.09) 0%, transparent 70%);
-    bottom:5%; right:-150px;
+    width:540px; height:540px;
+    background:radial-gradient(circle, rgba(78,170,255,0.11) 0%, transparent 70%);
+    bottom:4%; right:-160px;
 }
+/* mid-left — gold warmth */
 .orb-3 {
-    width:400px; height:400px;
-    background:radial-gradient(circle, rgba(120,100,255,0.07) 0%, transparent 70%);
-    top:40%; left:-100px;
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(232,185,74,0.07) 0%, transparent 70%);
+    top:45%; left:-120px;
+}
+/* extra — deep blue bottom */
+.orb-4 {
+    width:380px; height:380px;
+    background:radial-gradient(circle, rgba(61,111,232,0.09) 0%, transparent 70%);
+    bottom:20%; left:35%;
 }
 
-/* dot grid */
 body::before {
     content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image: radial-gradient(rgba(88,101,242,0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(123,92,240,0.065) 1px, transparent 1px);
     background-size: 32px 32px;
 }
 
 /* ═══════════════════════ GLOW TEXT ═══════════════════════ */
 .mythx {
-    color: var(--accent2);
-    text-shadow:
-        0 0 12px rgba(88,101,242,0.7),
-        0 0 28px rgba(88,101,242,0.4),
-        0 0 55px rgba(88,101,242,0.2);
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(123,92,240,0.55));
     animation: glow-breathe 3.5s ease-in-out infinite;
 }
 @keyframes glow-breathe {
-    0%,100% { text-shadow: 0 0 10px rgba(88,101,242,0.6), 0 0 22px rgba(88,101,242,0.35), 0 0 45px rgba(88,101,242,0.15); }
-    50%      { text-shadow: 0 0 16px rgba(88,101,242,0.9), 0 0 36px rgba(88,101,242,0.55), 0 0 70px rgba(88,101,242,0.3); }
+    0%,100% { filter: drop-shadow(0 0 12px rgba(123,92,240,0.45)); }
+    50%      { filter: drop-shadow(0 0 28px rgba(78,170,255,0.65)); }
 }
-.syne { font-family:'Rubik',sans-serif; font-weight:800; letter-spacing:-1px; }
+.syne { font-weight:800; letter-spacing:-1px; }
 
 /* ═══════════════════════ HEADER ═══════════════════════ */
 header {
     position:fixed; top:0; width:100%; z-index:1000;
     display:flex; justify-content:space-between; align-items:center;
     padding:0 7%; height:70px;
-    background:rgba(6,7,14,0.7);
+    background:rgba(7,8,15,0.7);
     backdrop-filter:blur(24px) saturate(1.4);
     border-bottom:1px solid var(--border);
     transition:background .3s;
 }
-header.scrolled { background:rgba(6,7,14,0.93); }
+header.scrolled { background:rgba(7,8,15,0.94); }
 
 .logo {
-    font-family:'Rubik',sans-serif; font-weight:800; font-size:22px;
+    font-weight:800; font-size:22px;
     display:flex; align-items:center; gap:10px;
     text-decoration:none; color:var(--text);
 }
-
-/* ── UPDATED: Logo image box ── */
 .logo-box {
     width:36px; height:36px;
     border-radius:9px;
@@ -118,11 +150,11 @@ header.scrolled { background:rgba(6,7,14,0.93); }
 .logo-box img {
     width:100%; height:100%;
     object-fit:contain;
-    filter: drop-shadow(0 0 8px rgba(88,101,242,0.55));
+    filter: drop-shadow(0 0 7px rgba(123,92,240,0.6));
     transition: filter 0.3s, transform 0.3s;
 }
 .logo:hover .logo-box img {
-    filter: drop-shadow(0 0 14px rgba(88,101,242,0.9));
+    filter: drop-shadow(0 0 14px rgba(78,170,255,0.9));
     transform: scale(1.08);
 }
 
@@ -134,7 +166,8 @@ nav a {
 }
 nav a::after {
     content:''; position:absolute; bottom:-2px; left:0;
-    width:0; height:1.5px; background:var(--accent2);
+    width:0; height:1.5px;
+    background: var(--grad-brand);
     border-radius:2px; transition:width .25s;
 }
 nav a:hover { color:var(--text); }
@@ -143,14 +176,14 @@ nav a:hover::after { width:100%; }
 .nav-btn {
     display:inline-flex; align-items:center; gap:7px;
     padding:8px 18px;
-    background:var(--accent); color:#fff !important;
+    background: var(--grad-brand); color:#fff !important;
     border-radius:var(--r-md); font-size:.86rem !important;
     font-weight:600 !important;
-    box-shadow:0 4px 16px rgba(88,101,242,0.3);
+    box-shadow:0 4px 18px rgba(123,92,240,0.38);
     transition:transform .2s, box-shadow .2s !important;
 }
 .nav-btn::after { display:none !important; }
-.nav-btn:hover { transform:translateY(-2px) !important; box-shadow:0 8px 22px rgba(88,101,242,0.45) !important; }
+.nav-btn:hover { transform:translateY(-2px) !important; box-shadow:0 8px 26px rgba(78,170,255,0.45) !important; }
 
 .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
 .burger span { display:block; width:21px; height:1.8px; background:var(--text); border-radius:2px; transition:.3s; }
@@ -160,7 +193,7 @@ nav a:hover::after { width:100%; }
 
 .mob-menu {
     display:none; position:fixed; top:70px; left:0; width:100%;
-    background:rgba(6,7,14,0.97); backdrop-filter:blur(20px);
+    background:rgba(7,8,15,0.97); backdrop-filter:blur(20px);
     border-bottom:1px solid var(--border); z-index:999;
     flex-direction:column; padding:22px 7%; gap:18px;
 }
@@ -179,8 +212,8 @@ nav a:hover::after { width:100%; }
 
 .hero-pill {
     display:inline-flex; align-items:center; gap:8px;
-    background:rgba(88,101,242,0.08);
-    border:1px solid rgba(88,101,242,0.22);
+    background:rgba(123,92,240,0.09);
+    border:1px solid rgba(123,92,240,0.28);
     color:var(--accent3);
     padding:7px 16px; border-radius:999px;
     font-size:.8rem; font-weight:600;
@@ -191,7 +224,6 @@ nav a:hover::after { width:100%; }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
 
 .hero h1 { font-size:clamp(2.8rem, 7.5vw, 5.8rem); line-height:1.04; max-width:920px; margin-bottom:26px; }
-
 .hero-desc { max-width:600px; color:var(--muted2); font-size:1.05rem; line-height:1.85; margin-bottom:44px; }
 
 /* ── Buttons ── */
@@ -205,14 +237,18 @@ nav a:hover::after { width:100%; }
     transition:transform .25s, box-shadow .25s;
     position:relative; overflow:hidden;
 }
-.btn::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.06); opacity:0; transition:opacity .2s; }
+.btn::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.07); opacity:0; transition:opacity .2s; }
 .btn:hover::after { opacity:1; }
 
-.btn-primary { background:var(--accent); color:#fff; box-shadow:0 6px 26px rgba(88,101,242,0.38); }
-.btn-primary:hover { transform:translateY(-4px); box-shadow:0 12px 34px rgba(88,101,242,0.52); }
+.btn-primary {
+    background: var(--grad-brand);
+    color:#fff;
+    box-shadow:0 6px 28px rgba(123,92,240,0.42);
+}
+.btn-primary:hover { transform:translateY(-4px); box-shadow:0 14px 36px rgba(78,170,255,0.48); }
 
 .btn-outline { background:rgba(255,255,255,0.03); border:1px solid var(--border-h); color:var(--text); }
-.btn-outline:hover { transform:translateY(-4px); background:rgba(255,255,255,0.06); }
+.btn-outline:hover { transform:translateY(-4px); background:rgba(123,92,240,0.07); border-color:rgba(78,170,255,0.4); }
 
 /* ── Stats ── */
 .stats { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
@@ -225,32 +261,34 @@ nav a:hover::after { width:100%; }
 }
 .stat-card::before {
     content:''; position:absolute; inset:0;
-    background:radial-gradient(ellipse at 50% -10%, rgba(88,101,242,0.09), transparent 65%);
+    background:radial-gradient(ellipse at 50% -10%, rgba(123,92,240,0.1), transparent 65%);
     pointer-events:none;
 }
-.stat-card:hover { transform:translateY(-8px); border-color:var(--border-h); box-shadow:0 20px 48px rgba(0,0,0,0.4); }
+.stat-card:hover { transform:translateY(-8px); border-color:var(--border-h); box-shadow:0 20px 50px rgba(0,0,0,0.45); }
 
 .stat-icon-box {
     width:42px; height:42px; margin:0 auto 14px;
-    background:rgba(88,101,242,0.11); border-radius:12px;
+    background:rgba(123,92,240,0.12); border-radius:12px;
     display:flex; align-items:center; justify-content:center;
 }
 .stat-icon-box i { color:var(--accent2); font-size:17px; }
 
-.stat-num { font-family:'Rubik',sans-serif; font-size:1.9rem; font-weight:800; min-height:2.3rem; margin-bottom:4px; }
+.stat-num { font-size:1.9rem; font-weight:800; min-height:2.3rem; margin-bottom:4px; }
 .stat-lbl { color:var(--muted); font-size:.83rem; font-weight:500; }
 
 .stat-card.featured {
-    border-color:rgba(88,101,242,0.26);
-    background:linear-gradient(140deg, var(--card), rgba(88,101,242,0.08));
+    border-color:rgba(123,92,240,0.3);
+    background:linear-gradient(140deg, var(--card), rgba(123,92,240,0.09));
 }
-.stat-card.featured .stat-icon-box { background:rgba(88,101,242,0.2); }
-.stat-card.featured .stat-num { color:var(--accent2); }
+.stat-card.featured .stat-icon-box { background:rgba(123,92,240,0.22); }
+.stat-card.featured .stat-num {
+    background: var(--grad-brand);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
 
-/* skeleton */
 .skel {
     display:inline-block; width:75px; height:1.75rem; vertical-align:middle;
-    background:linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background:linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
     background-size:200% 100%; animation:shimmer 1.6s infinite; border-radius:6px;
 }
 @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
@@ -260,10 +298,18 @@ section { position:relative; z-index:1; }
 
 .sec-eyebrow {
     display:flex; align-items:center; justify-content:center; gap:10px;
-    color:var(--accent2); font-size:.75rem; font-weight:700;
+    font-size:.75rem; font-weight:700;
     letter-spacing:2.5px; text-transform:uppercase; margin-bottom:14px;
+    background: var(--grad-brand);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
 }
-.sec-eyebrow::before,.sec-eyebrow::after { content:''; width:28px; height:1px; background:var(--accent); opacity:.45; }
+.sec-eyebrow::before,.sec-eyebrow::after {
+    content:''; width:28px; height:1px;
+    background: var(--grad-brand);
+    opacity:.5;
+    /* can't apply gradient to pseudo with bg-clip on parent, so use solid */
+    background: var(--accent);
+}
 .sec-title { text-align:center; margin-bottom:56px; font-size:clamp(1.9rem,4vw,2.9rem); }
 
 /* ═══════════════════════ FEATURES ═══════════════════════ */
@@ -279,67 +325,64 @@ section { position:relative; z-index:1; }
 }
 .feat-card::before {
     content:''; position:absolute; top:0; left:0; right:0; height:1px;
-    background:linear-gradient(90deg, transparent, var(--accent2), transparent);
+    background: var(--grad-brand);
     opacity:0; transition:opacity .3s;
 }
-.feat-card:hover { transform:translateY(-8px); border-color:var(--border-h); box-shadow:0 22px 52px rgba(0,0,0,0.38); }
+.feat-card:hover { transform:translateY(-8px); border-color:rgba(78,170,255,0.35); box-shadow:0 22px 52px rgba(0,0,0,0.38); }
 .feat-card:hover::before { opacity:1; }
 
 .feat-icon {
     width:54px; height:54px; border-radius:15px;
-    background:rgba(88,101,242,0.11);
+    background:rgba(123,92,240,0.12);
     display:flex; align-items:center; justify-content:center;
     margin-bottom:22px; transition:background .3s;
 }
-.feat-icon i { color:var(--accent2); font-size:21px; transition:transform .3s; }
-.feat-card:hover .feat-icon { background:rgba(88,101,242,0.2); }
-.feat-card:hover .feat-icon i { transform:scale(1.18); }
-.feat-card h3 { font-family:'Rubik',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:11px; }
+.feat-icon i { color:var(--accent2); font-size:21px; transition:transform .3s, color .3s; }
+.feat-card:hover .feat-icon { background:rgba(78,170,255,0.15); }
+.feat-card:hover .feat-icon i { transform:scale(1.18); color:var(--sky); }
+.feat-card h3 { font-size:1.15rem; font-weight:800; margin-bottom:11px; }
 .feat-card p { color:var(--muted2); line-height:1.75; font-size:.92rem; }
 
-/* ── NEW: Feature badge inside card ── */
 .feat-badge {
     display:inline-flex; align-items:center; gap:4px;
     font-size:.68rem; font-weight:700; letter-spacing:.5px;
     text-transform:uppercase; padding:3px 8px; border-radius:6px;
     margin-bottom:12px;
 }
-.feat-badge-premium { background:var(--gold-dim); color:var(--gold); border:1px solid rgba(250,204,21,0.25); }
-.feat-badge-new     { background:rgba(34,197,94,0.1); color:#4ade80; border:1px solid rgba(34,197,94,0.2); }
+.feat-badge-premium { background:var(--gold-dim); color:var(--gold); border:1px solid rgba(232,185,74,0.3); }
+.feat-badge-new     { background:rgba(78,170,255,0.1); color:var(--sky); border:1px solid rgba(78,170,255,0.25); }
 
 /* ═══════════════════════ HOW IT WORKS ═══════════════════════ */
 .howitworks { padding:0 7% 100px; }
-.hiw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; counter-reset:step; }
+.hiw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; }
 
 .hiw-step {
     position:relative; padding:36px 32px;
-    text-align:center; counter-increment:step;
+    text-align:center;
     border:1px solid var(--border); background:var(--card);
     transition:background .3s;
 }
 .hiw-step:first-child { border-radius:var(--r-xl) 0 0 var(--r-xl); }
 .hiw-step:last-child  { border-radius:0 var(--r-xl) var(--r-xl) 0; }
 .hiw-step + .hiw-step { border-left:none; }
-
-/* step connector arrow */
 .hiw-step:not(:last-child)::after {
     content:''; position:absolute;
     right:-14px; top:50%; transform:translateY(-50%);
     width:0; height:0;
     border-top:10px solid transparent;
     border-bottom:10px solid transparent;
-    border-left:14px solid var(--border-h);
+    border-left:14px solid rgba(123,92,240,0.4);
     z-index:2;
 }
 .hiw-step:hover { background:var(--card2); }
-
 .hiw-num {
-    font-size:2.6rem; font-weight:900; color:rgba(88,101,242,0.2);
-    font-family:'Rubik',sans-serif; line-height:1; margin-bottom:14px;
-    transition:color .3s;
+    font-size:2.6rem; font-weight:900;
+    background: var(--grad-brand); -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent; background-clip:text;
+    opacity:.25; line-height:1; margin-bottom:14px; transition:opacity .3s;
 }
-.hiw-step:hover .hiw-num { color:rgba(88,101,242,0.45); }
-.hiw-step i { font-size:1.4rem; color:var(--accent2); margin-bottom:12px; display:block; }
+.hiw-step:hover .hiw-num { opacity:.6; }
+.hiw-step i { font-size:1.4rem; color:var(--sky); margin-bottom:12px; display:block; }
 .hiw-step h4 { font-weight:700; font-size:1rem; margin-bottom:8px; }
 .hiw-step p { color:var(--muted2); font-size:.85rem; line-height:1.65; }
 
@@ -353,27 +396,24 @@ section { position:relative; z-index:1; }
     position:relative; overflow:hidden;
 }
 .limit-card.premium-card {
-    border-color:rgba(250,204,21,0.3);
-    background:linear-gradient(140deg, var(--card), rgba(250,204,21,0.04));
+    border-color:rgba(232,185,74,0.35);
+    background:linear-gradient(140deg, var(--card), rgba(232,185,74,0.05));
 }
 .limit-card.premium-card::before {
     content:''; position:absolute; top:0; left:0; right:0; height:1px;
-    background:linear-gradient(90deg, transparent, rgba(250,204,21,0.6), transparent);
+    background: var(--grad-gold);
 }
 
-.limit-tier {
-    display:flex; align-items:center; gap:10px; margin-bottom:24px;
-}
+.limit-tier { display:flex; align-items:center; gap:10px; margin-bottom:24px; }
 .limit-tier-icon {
     width:40px; height:40px; border-radius:11px;
     display:flex; align-items:center; justify-content:center; font-size:16px;
 }
-.free-icon   { background:rgba(88,101,242,0.12); color:var(--accent2); }
-.prem-icon   { background:var(--gold-dim); color:var(--gold); }
-
+.free-icon { background:rgba(123,92,240,0.13); color:var(--accent2); }
+.prem-icon { background:var(--gold-dim); color:var(--gold); }
 .limit-tier-name { font-weight:800; font-size:1.15rem; }
-.free-name   { color:var(--text); }
-.prem-name   { color:var(--gold); }
+.free-name { color:var(--text); }
+.prem-name { color:var(--gold); }
 
 .limit-rows { display:flex; flex-direction:column; gap:12px; }
 .limit-row {
@@ -384,9 +424,9 @@ section { position:relative; z-index:1; }
 .limit-row-label { display:flex; align-items:center; gap:8px; color:var(--muted2); font-size:.88rem; font-weight:500; }
 .limit-row-label i { color:var(--accent); font-size:.8rem; width:14px; text-align:center; }
 .limit-row-value { font-weight:700; font-size:.9rem; }
-.val-free  { color:var(--text); }
-.val-prem  { color:var(--gold); }
-.val-inf   { color:#4ade80; }
+.val-free { color:var(--text); }
+.val-prem { color:var(--gold); }
+.val-inf  { color:var(--sky); }
 
 .limit-cta {
     margin-top:24px;
@@ -394,11 +434,12 @@ section { position:relative; z-index:1; }
     padding:12px 22px; border-radius:var(--r-lg);
     font-weight:600; font-size:.88rem; width:100%;
     justify-content:center; cursor:pointer; text-decoration:none;
-    background:var(--gold); color:#000;
-    border:none; transition:transform .2s, box-shadow .2s;
-    box-shadow:0 4px 18px rgba(250,204,21,0.28);
+    background: var(--grad-gold);
+    color:#0a0800; border:none;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 4px 20px rgba(232,185,74,0.32);
 }
-.limit-cta:hover { transform:translateY(-3px); box-shadow:0 8px 26px rgba(250,204,21,0.4); }
+.limit-cta:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(232,185,74,0.48); }
 
 /* ═══════════════════════ COMMANDS ═══════════════════════ */
 .commands { padding:0 7% 100px; }
@@ -415,7 +456,7 @@ section { position:relative; z-index:1; }
     outline:none; transition:border-color .25s, box-shadow .25s;
 }
 .cmd-search::placeholder { color:var(--muted); }
-.cmd-search:focus { border-color:var(--border-h); box-shadow:0 0 0 3px rgba(88,101,242,0.13); }
+.cmd-search:focus { border-color:var(--border-h); box-shadow:0 0 0 3px rgba(123,92,240,0.15); }
 
 .cmd-tabs { display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin-bottom:36px; }
 .cmd-tab {
@@ -427,12 +468,15 @@ section { position:relative; z-index:1; }
 }
 .cmd-tab i { font-size:.76rem; }
 .cmd-tab:hover { color:var(--text); border-color:var(--border-h); }
-.cmd-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 4px 18px rgba(88,101,242,0.35); }
+.cmd-tab.active {
+    background: var(--grad-brand);
+    border-color:transparent; color:#fff;
+    box-shadow:0 4px 20px rgba(123,92,240,0.4);
+}
 
-/* ── NEW: Command count badge in header ── */
 .cmd-count-badge {
     display:inline-flex; align-items:center; gap:6px;
-    background:rgba(88,101,242,0.1); border:1px solid var(--border-h);
+    background:rgba(123,92,240,0.1); border:1px solid var(--border-h);
     color:var(--accent2); padding:4px 12px; border-radius:999px;
     font-size:.78rem; font-weight:600; margin-bottom:10px;
 }
@@ -448,16 +492,16 @@ section { position:relative; z-index:1; }
     transition:transform .25s, border-color .25s, box-shadow .25s;
 }
 @keyframes card-in { to{opacity:1;transform:translateY(0)} }
-.cmd-card:hover { transform:translateY(-6px); border-color:var(--border-h); box-shadow:0 14px 38px rgba(0,0,0,0.35); }
+.cmd-card:hover { transform:translateY(-6px); border-color:rgba(78,170,255,0.3); box-shadow:0 14px 40px rgba(0,0,0,0.35); }
 
 .cmd-ico {
     flex-shrink:0; width:42px; height:42px; border-radius:12px;
-    background:rgba(88,101,242,0.1);
+    background:rgba(123,92,240,0.11);
     display:flex; align-items:center; justify-content:center; transition:background .25s;
 }
-.cmd-ico i { color:var(--accent2); font-size:16px; transition:transform .25s; }
-.cmd-card:hover .cmd-ico { background:rgba(88,101,242,0.2); }
-.cmd-card:hover .cmd-ico i { transform:scale(1.12); }
+.cmd-ico i { color:var(--accent2); font-size:16px; transition:transform .25s, color .25s; }
+.cmd-card:hover .cmd-ico { background:rgba(78,170,255,0.15); }
+.cmd-card:hover .cmd-ico i { transform:scale(1.12); color:var(--sky); }
 .cmd-body { flex:1; }
 
 .cmd-badge {
@@ -466,26 +510,22 @@ section { position:relative; z-index:1; }
     text-transform:uppercase; padding:2px 7px; border-radius:5px; margin-bottom:7px;
 }
 .badge-admin   { background:rgba(239,68,68,0.1);  color:#f87171; border:1px solid rgba(239,68,68,0.2); }
-.badge-manage  { background:rgba(251,191,36,0.1);  color:#fbbf24; border:1px solid rgba(251,191,36,0.2); }
-.badge-premium { background:rgba(250,204,21,0.1);  color:#facc15; border:1px solid rgba(250,204,21,0.2); }
+.badge-manage  { background:rgba(232,185,74,0.1);  color:var(--gold); border:1px solid rgba(232,185,74,0.25); }
+.badge-premium { background:var(--gold-dim); color:var(--gold); border:1px solid rgba(232,185,74,0.25); }
 
-.cmd-name { font-family:'Rubik',sans-serif; font-size:.92rem; font-weight:700; color:#cdd5ff; margin-bottom:5px; }
+.cmd-name { font-size:.92rem; font-weight:700; color:var(--accent3); margin-bottom:5px; }
 .cmd-desc { color:var(--muted2); font-size:.85rem; line-height:1.65; }
 
-/* ── Subcommands ── */
-.cmd-subs {
-    margin-top:10px; display:flex; flex-wrap:wrap; gap:5px;
-}
+.cmd-subs { margin-top:10px; display:flex; flex-wrap:wrap; gap:5px; }
 .cmd-sub {
-    display:inline-block; background:rgba(88,101,242,0.07);
-    border:1px solid rgba(88,101,242,0.15); border-radius:5px;
-    padding:2px 8px; font-size:.72rem; color:var(--accent3);
+    display:inline-block; background:rgba(78,170,255,0.07);
+    border:1px solid rgba(78,170,255,0.18); border-radius:5px;
+    padding:2px 8px; font-size:.72rem; color:var(--sky);
     font-weight:600; font-family:monospace;
 }
 
 .cmd-state {
-    text-align:center; color:var(--muted);
-    padding:80px 0; font-size:.92rem;
+    text-align:center; color:var(--muted); padding:80px 0; font-size:.92rem;
     display:flex; flex-direction:column; align-items:center; gap:14px;
 }
 .cmd-state.loading i { color:var(--accent); font-size:1.5rem; animation:spin .8s linear infinite; }
@@ -493,7 +533,7 @@ section { position:relative; z-index:1; }
 .cmd-state.empty i   { font-size:1.8rem; }
 @keyframes spin { to{transform:rotate(360deg)} }
 
-/* ═══════════════════════ GIVEAWAY SECTION (NEW) ═══════════════════════ */
+/* ═══════════════════════ GIVEAWAY SECTION ═══════════════════════ */
 .giveaway-section { padding:0 7% 100px; }
 
 .giveaway-showcase {
@@ -504,8 +544,8 @@ section { position:relative; z-index:1; }
 }
 .giveaway-showcase::before {
     content:''; position:absolute; top:0; right:0;
-    width:400px; height:400px;
-    background:radial-gradient(circle, rgba(88,101,242,0.08) 0%, transparent 70%);
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(78,170,255,0.07) 0%, rgba(123,92,240,0.05) 50%, transparent 70%);
     pointer-events:none;
 }
 
@@ -513,15 +553,11 @@ section { position:relative; z-index:1; }
 .giveaway-text p  { color:var(--muted2); line-height:1.8; margin-bottom:28px; font-size:.95rem; }
 
 .giveaway-features { display:flex; flex-direction:column; gap:13px; }
-.gw-feat {
-    display:flex; align-items:center; gap:12px;
-    color:var(--muted2); font-size:.9rem;
-}
-.gw-feat i { color:var(--accent2); font-size:.9rem; width:18px; text-align:center; flex-shrink:0; }
+.gw-feat { display:flex; align-items:center; gap:12px; color:var(--muted2); font-size:.9rem; }
+.gw-feat i { color:var(--sky); font-size:.9rem; width:18px; text-align:center; flex-shrink:0; }
 
-/* mock Discord message */
 .giveaway-preview {
-    background:rgba(88,101,242,0.05); border:1px solid var(--border-h);
+    background:rgba(123,92,240,0.06); border:1px solid rgba(123,92,240,0.28);
     border-radius:var(--r-lg); padding:24px;
     font-family:monospace; font-size:.85rem;
     position:relative; z-index:1;
@@ -529,7 +565,7 @@ section { position:relative; z-index:1; }
 .gw-mock-header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
 .gw-mock-avatar {
     width:36px; height:36px; border-radius:50%;
-    background:linear-gradient(135deg, var(--accent), #7c5af5);
+    background: var(--grad-brand);
     display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff;
 }
 .gw-mock-name { font-weight:700; font-size:.9rem; color:var(--text); }
@@ -537,11 +573,12 @@ section { position:relative; z-index:1; }
 .gw-mock-time { color:var(--muted); font-size:.72rem; margin-left:auto; }
 .gw-mock-prize { font-size:1.2rem; font-weight:800; color:var(--text); margin-bottom:10px; }
 .gw-mock-info  { color:var(--muted2); font-size:.82rem; line-height:1.8; margin-bottom:14px; }
-.gw-mock-info span { color:var(--accent3); font-weight:600; }
+.gw-mock-info span { color:var(--sky); font-weight:600; }
 .gw-mock-btn {
     display:inline-flex; align-items:center; gap:7px;
-    background:var(--accent); color:#fff; border:none; border-radius:8px;
+    background: var(--grad-brand); color:#fff; border:none; border-radius:8px;
     padding:8px 18px; font-size:.85rem; font-weight:600; cursor:pointer;
+    box-shadow:0 3px 14px rgba(123,92,240,0.35);
 }
 
 /* ═══════════════════════ FOOTER ═══════════════════════ */
@@ -550,7 +587,7 @@ footer {
     padding:64px 20px; text-align:center;
     border-top:1px solid var(--border);
 }
-.footer-brand { font-family:'Rubik',sans-serif; font-size:1.5rem; font-weight:800; margin-bottom:8px; display:inline-block; }
+.footer-brand { font-size:1.5rem; font-weight:800; margin-bottom:8px; display:inline-block; }
 .footer-tagline {
     color:var(--muted2); font-size:.88rem; margin-bottom:32px;
     display:flex; align-items:center; justify-content:center; gap:8px;
@@ -566,9 +603,10 @@ footer {
 .footer-links a:hover { color:var(--text); transform:translateY(-2px); }
 .footer-sep {
     width:100%; max-width:480px; height:1px; margin:0 auto 26px;
-    background:linear-gradient(90deg,transparent,rgba(88,101,242,0.3),transparent);
+    background: linear-gradient(90deg, transparent, var(--accent), var(--sky), transparent);
+    opacity:.4;
 }
-.footer-copy { color:rgba(107,114,153,0.55); font-size:.78rem; }
+.footer-copy { color:rgba(107,111,153,0.55); font-size:.78rem; }
 .footer-copy a { color:var(--accent2); text-decoration:none; font-weight:600; }
 
 /* ═══════════════════════ TOAST ═══════════════════════ */
@@ -584,7 +622,7 @@ footer {
     pointer-events:none;
 }
 #toast.show { transform:translateY(0); opacity:1; }
-#toast i { color:var(--accent2); font-size:1rem; }
+#toast i { color:var(--sky); font-size:1rem; }
 
 /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
 @media(max-width:900px) {
@@ -596,7 +634,6 @@ footer {
     .hiw-step + .hiw-step { border-left:1px solid var(--border); border-top:none; }
     .hiw-step:not(:last-child)::after { display:none; }
 }
-
 @media(max-width:768px) {
     nav ul { display:none; }
     .burger { display:flex; }
@@ -606,14 +643,7 @@ footer {
     .hero h1 { font-size:2.5rem; }
     .sec-title { font-size:1.9rem; }
     .cmd-tab { padding:7px 13px; font-size:.8rem; }
-}
-
-@media (max-width:768px) {
-    header, .mob-menu {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        background: rgba(6,7,14,0.97) !important;
-    }
+    header, .mob-menu { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background:rgba(7,8,15,0.97) !important; }
     .orb { display:none; }
     body::before { background-size:48px 48px; }
     .mythx { animation:none; }
@@ -627,7 +657,6 @@ footer {
     .hero-desc { font-size:.97rem; }
     .giveaway-preview { display:none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
 }
@@ -639,6 +668,7 @@ footer {
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
+<div class="orb orb-4"></div>
 
 <!-- ══════════════ HEADER ══════════════ -->
 <header id="hdr">
@@ -646,7 +676,6 @@ footer {
         <div class="logo-box"><img src="logo.png" alt="Mythx Logo"></div>
         <span class="mythx">Mythx</span>
     </a>
-
     <nav>
         <ul>
             <li><a href="#features">Features</a></li>
@@ -661,7 +690,6 @@ footer {
             </li>
         </ul>
     </nav>
-
     <div class="burger" id="burger" onclick="toggleMenu()">
         <span></span><span></span><span></span>
     </div>
@@ -673,28 +701,24 @@ footer {
     <a href="#commands"   onclick="closeMenu()">Commands</a>
     <a href="https://discord.gg/sfdRGj7Gqr" target="_blank">Support</a>
     <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
-       target="_blank" style="color:var(--accent2)">
-        <i class="fa-brands fa-discord"></i> Add Bot
+       target="_blank" style="background:var(--grad-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+        <i class="fa-brands fa-discord" style="-webkit-text-fill-color:var(--sky)"></i> Add Bot
     </a>
 </div>
 
 <!-- ══════════════ HERO ══════════════ -->
 <section class="hero">
-
     <div class="hero-pill">
         <i class="fa-solid fa-handshake"></i>
         Trusted by Hundreds of Servers
     </div>
-
     <h1 class="syne">
         <span class="mythx">Mythx</span> — The Ultimate Bot<br>For Your Server
     </h1>
-
     <p class="hero-desc">
         Copy emojis &amp; stickers, run giveaways, protect your community, and unlock
         unlimited power with Premium — all from one intelligent Discord bot.
     </p>
-
     <div class="btns">
         <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
            target="_blank" class="btn btn-primary">
@@ -707,109 +731,88 @@ footer {
         </a>
     </div>
 
-    <!-- ── Stats ── -->
     <div class="stats">
-
         <div class="stat-card">
             <div class="stat-icon-box"><i class="fa-solid fa-server"></i></div>
             <div class="stat-num" id="serverCount"><span class="skel"></span></div>
             <div class="stat-lbl">Servers</div>
         </div>
-
         <div class="stat-card">
             <div class="stat-icon-box"><i class="fa-solid fa-users"></i></div>
             <div class="stat-num" id="userCount"><span class="skel"></span></div>
             <div class="stat-lbl">Total Users</div>
         </div>
-
         <div class="stat-card">
             <div class="stat-icon-box"><i class="fa-solid fa-face-smile"></i></div>
             <div class="stat-num" id="emojiCount"><span class="skel"></span></div>
             <div class="stat-lbl">Emojis Created</div>
         </div>
-
         <div class="stat-card">
             <div class="stat-icon-box"><i class="fa-solid fa-note-sticky"></i></div>
             <div class="stat-num" id="stickerCount"><span class="skel"></span></div>
             <div class="stat-lbl">Stickers Created</div>
         </div>
-
         <div class="stat-card">
             <div class="stat-icon-box"><i class="fa-solid fa-gift"></i></div>
             <div class="stat-num" id="giveawayCount"><span class="skel"></span></div>
             <div class="stat-lbl">Giveaways Hosted</div>
         </div>
-
         <div class="stat-card featured">
             <div class="stat-icon-box"><i class="fa-solid fa-layer-group"></i></div>
             <div class="stat-num" id="totalCount"><span class="skel"></span></div>
             <div class="stat-lbl">Total Contributions</div>
         </div>
-
         <div class="stat-card">
             <div class="stat-icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
             <div class="stat-num">99.9%</div>
             <div class="stat-lbl">Uptime</div>
         </div>
-
     </div>
 </section>
 
 <!-- ══════════════ FEATURES ══════════════ -->
 <section class="features" id="features" style="content-visibility:auto;contain-intrinsic-size:0 800px;">
-
     <div class="feat-header">
         <div class="sec-eyebrow">Why Choose Us?</div>
-        <h2 class="sec-title syne">
-            Everything Your Server <span class="mythx">Needs</span>
-        </h2>
+        <h2 class="sec-title syne">Everything Your Server <span class="mythx">Needs</span></h2>
     </div>
-
     <div class="feat-grid">
-
         <div class="feat-card">
             <div class="feat-icon"><i class="fa-solid fa-face-smile"></i></div>
             <h3>Emoji &amp; Sticker Management</h3>
             <p>Copy emojis and stickers from any server with automatic compression, name transliteration for Arabic, and smart size optimization for Discord limits.</p>
         </div>
-
         <div class="feat-card">
             <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <h3>Smart Protection System</h3>
             <p>Automatically detect spam, duplicate content, and abuse with intelligent moderation that keeps your community safe around the clock.</p>
         </div>
-
         <div class="feat-card">
             <div class="feat-icon"><i class="fa-solid fa-gift"></i></div>
             <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> Feature</div>
             <h3>Advanced Giveaway System</h3>
             <p>Run professional giveaways with custom duration, winner count, images, descriptions, and required-server entry conditions. Edit or reroll at any time.</p>
         </div>
-
         <div class="feat-card">
             <div class="feat-icon"><i class="fa-solid fa-crown"></i></div>
             <div class="feat-badge feat-badge-premium"><i class="fa-solid fa-crown"></i> Premium</div>
             <h3>Unlimited Premium Features</h3>
             <p>Unlock unlimited emoji, sticker, and image copies per week. Activate with a license key directly through the bot's intuitive panel.</p>
         </div>
-
         <div class="feat-card">
             <div class="feat-icon"><i class="fa-solid fa-sliders"></i></div>
             <h3>Deep Customization</h3>
             <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique style and workflow.</p>
         </div>
-
     </div>
 </section>
 
 <!-- ══════════════ HOW IT WORKS ══════════════ -->
 <section class="howitworks" id="howitworks" style="content-visibility:auto;contain-intrinsic-size:0 300px;">
-
     <div style="text-align:center;margin-bottom:56px;">
         <div class="sec-eyebrow">Simple Setup</div>
         <h2 class="sec-title syne">Get Started in <span class="mythx">Minutes</span></h2>
     </div>
-
     <div class="hiw-grid">
         <div class="hiw-step">
             <div class="hiw-num">01</div>
@@ -821,7 +824,7 @@ footer {
             <div class="hiw-num">02</div>
             <i class="fa-solid fa-sliders"></i>
             <h4>Set Your Channel</h4>
-            <p>Use <code style="background:rgba(88,101,242,0.1);padding:1px 5px;border-radius:4px;font-size:.82em;">/setchannel</code> to pick where the bot listens and posts.</p>
+            <p>Use <code style="background:rgba(123,92,240,0.12);padding:1px 5px;border-radius:4px;font-size:.82em;">/setchannel</code> to pick where the bot listens and posts.</p>
         </div>
         <div class="hiw-step">
             <div class="hiw-num">03</div>
@@ -833,29 +836,21 @@ footer {
             <div class="hiw-num">04</div>
             <i class="fa-solid fa-rocket"></i>
             <h4>Go Premium (Optional)</h4>
-            <p>Activate a license key via <code style="background:rgba(88,101,242,0.1);padding:1px 5px;border-radius:4px;font-size:.82em;">/premium</code> to remove all limits.</p>
+            <p>Activate a license key via <code style="background:rgba(123,92,240,0.12);padding:1px 5px;border-radius:4px;font-size:.82em;">/premium</code> to remove all limits.</p>
         </div>
     </div>
-
 </section>
 
 <!-- ══════════════ GIVEAWAY SECTION ══════════════ -->
 <section class="giveaway-section" id="giveaways" style="content-visibility:auto;contain-intrinsic-size:0 500px;">
-
     <div style="text-align:center;margin-bottom:48px;">
         <div class="sec-eyebrow">Built-In System</div>
         <h2 class="sec-title syne">Powerful <span class="mythx">Giveaways</span></h2>
     </div>
-
     <div class="giveaway-showcase">
-
         <div class="giveaway-text">
             <h2>Run <span class="mythx">Fair &amp; Exciting</span> Giveaways</h2>
-            <p>
-                Mythx has a full-featured giveaway engine built in. Create, edit, end, and reroll
-                giveaways — with optional images, descriptions, server-join requirements, and live entry tracking.
-            </p>
-
+            <p>Mythx has a full-featured giveaway engine built in. Create, edit, end, and reroll giveaways — with optional images, descriptions, server-join requirements, and live entry tracking.</p>
             <div class="giveaway-features">
                 <div class="gw-feat"><i class="fa-solid fa-clock"></i> Flexible duration: seconds, minutes, hours, days, weeks, months</div>
                 <div class="gw-feat"><i class="fa-solid fa-users"></i> Up to 20 winners per giveaway</div>
@@ -865,13 +860,11 @@ footer {
                 <div class="gw-feat"><i class="fa-solid fa-shuffle"></i> Instant reroll for ended giveaways</div>
             </div>
         </div>
-
-        <!-- Mock Discord message preview -->
         <div class="giveaway-preview">
             <div class="gw-mock-header">
                 <div class="gw-mock-avatar"><i class="fa-solid fa-robot"></i></div>
                 <div>
-                    <div class="gw-mock-name">Mythx <span style="background:#5865F2;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:4px;font-family:sans-serif;">BOT</span></div>
+                    <div class="gw-mock-name">Mythx <span style="background:var(--accent);color:#fff;font-size:.65rem;padding:1px 5px;border-radius:4px;font-family:sans-serif;">BOT</span></div>
                     <div class="gw-mock-tag">Today at 3:00 PM</div>
                 </div>
                 <div class="gw-mock-time">🎉 Giveaway</div>
@@ -887,21 +880,16 @@ footer {
                 <i class="fa-solid fa-ticket"></i> Enter
             </button>
         </div>
-
     </div>
 </section>
 
 <!-- ══════════════ LIMITS / PRICING ══════════════ -->
 <section class="limits" id="premium" style="content-visibility:auto;contain-intrinsic-size:0 500px;">
-
     <div style="text-align:center;margin-bottom:56px;">
         <div class="sec-eyebrow">Plans</div>
         <h2 class="sec-title syne">Free vs <span class="mythx">Premium</span></h2>
     </div>
-
     <div class="limits-grid">
-
-        <!-- Free -->
         <div class="limit-card">
             <div class="limit-tier">
                 <div class="limit-tier-icon free-icon"><i class="fa-solid fa-ghost"></i></div>
@@ -930,8 +918,6 @@ footer {
                 </div>
             </div>
         </div>
-
-        <!-- Premium -->
         <div class="limit-card premium-card">
             <div class="limit-tier">
                 <div class="limit-tier-icon prem-icon"><i class="fa-solid fa-crown"></i></div>
@@ -963,18 +949,14 @@ footer {
                 <i class="fa-brands fa-discord"></i> Get Premium via Support
             </a>
         </div>
-
     </div>
 </section>
 
 <!-- ══════════════ COMMANDS ══════════════ -->
 <section class="commands" id="commands" style="content-visibility:auto;contain-intrinsic-size:0 600px;">
-
     <div class="cmd-header">
         <div class="sec-eyebrow">Slash Commands</div>
-        <h2 class="sec-title syne">
-            Bot <span class="mythx">Commands</span>
-        </h2>
+        <h2 class="sec-title syne">Bot <span class="mythx">Commands</span></h2>
         <div style="text-align:center;">
             <span class="cmd-count-badge" id="totalCmdBadge" style="display:none;">
                 <i class="fa-solid fa-terminal"></i>
@@ -982,7 +964,6 @@ footer {
             </span>
         </div>
     </div>
-
     <div class="search-wrap">
         <div class="search-inner">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -991,7 +972,6 @@ footer {
                    oninput="onSearch(this.value)" autocomplete="off">
         </div>
     </div>
-
     <div class="cmd-tabs" id="cmdTabs"></div>
     <div id="cmdContent">
         <div class="cmd-state loading">
@@ -999,20 +979,17 @@ footer {
             <span>Loading commands…</span>
         </div>
     </div>
-
 </section>
 
 <!-- ══════════════ FOOTER ══════════════ -->
 <footer>
     <div class="footer-brand"><span class="mythx">Mythx</span></div>
-
     <div class="footer-tagline">
         <i class="fa-solid fa-heart"></i>
         Built with care by the
         <a href="https://lunar-team.vercel.app/" target="_blank"
            style="color:var(--accent2);text-decoration:none;font-weight:600;">Lunar Team</a>
     </div>
-
     <div class="footer-links">
         <a href="https://purehurr.github.io/Mythx-Legal/terms-of-service" target="_blank">
             <i class="fa-solid fa-file-contract"></i> Terms of Service
@@ -1027,27 +1004,20 @@ footer {
             <i class="fa-solid fa-robot"></i> Invite Bot
         </a>
     </div>
-
     <div class="footer-sep"></div>
-
     <p class="footer-copy">
         &copy; 2025 <a href="https://lunar-team.vercel.app/" target="_blank">Mythx</a>.
         All rights reserved.
     </p>
 </footer>
 
-<!-- ══════════════ TOAST ══════════════ -->
 <div id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
 
-<!-- ══════════════ SCRIPTS ══════════════ -->
 <script>
-
-/* ── Header scroll ── */
 window.addEventListener('scroll', () => {
     document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
 });
 
-/* ── Hamburger ── */
 function toggleMenu() {
     document.getElementById('burger').classList.toggle('open');
     document.getElementById('mobMenu').classList.toggle('open');
@@ -1057,7 +1027,6 @@ function closeMenu() {
     document.getElementById('mobMenu').classList.remove('open');
 }
 
-/* ── Toast ── */
 let toastTimer;
 function showToast(msg) {
     const el = document.getElementById('toast');
@@ -1067,19 +1036,17 @@ function showToast(msg) {
     toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-/* ── Giveaway mock button ── */
 let mockCount = 0;
 function mockJoin(btn) {
     mockCount++;
     document.getElementById('mockEntries').textContent = mockCount;
-    btn.style.background = mockCount % 2 === 1 ? '#4b5563' : 'var(--accent)';
+    btn.style.background = mockCount % 2 === 1 ? '#4b5563' : '';
     btn.innerHTML = mockCount % 2 === 1
         ? '<i class="fa-solid fa-xmark"></i> Leave'
         : '<i class="fa-solid fa-ticket"></i> Enter';
     showToast(mockCount % 2 === 1 ? 'Entered giveaway!' : 'Left giveaway.');
 }
 
-/* ── Animate counter ── */
 function animateValue(id, end) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -1092,7 +1059,6 @@ function animateValue(id, end) {
     }, 16);
 }
 
-/* ── Stats ── */
 async function loadStats() {
     try {
         const res  = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29');
@@ -1100,7 +1066,6 @@ async function loadStats() {
         const data = await res.json();
         const file = Object.keys(data.files)[0];
         const s    = JSON.parse(data.files[file].content);
-
         animateValue('serverCount',   s.servers   || 0);
         animateValue('userCount',     s.users      || 0);
         animateValue('emojiCount',    s.emojis     || 0);
@@ -1109,47 +1074,35 @@ async function loadStats() {
         animateValue('totalCount',   (s.emojis || 0) + (s.stickers || 0));
     } catch {
         ['serverCount','userCount','emojiCount','stickerCount','giveawayCount','totalCount']
-            .forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = '—';
-            });
+            .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
     }
 }
 loadStats();
 
-/* ── Commands ── */
-let commandsData   = null;
+let commandsData = null;
 let activeCategory = 0;
 
 function escHtml(s) {
-    return String(s)
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-
 function badge(cmd) {
     if (cmd.adminOnly)   return `<span class="cmd-badge badge-admin"><i class="fa-solid fa-lock"></i> Admin Only</span>`;
     if (cmd.manageGuild) return `<span class="cmd-badge badge-manage"><i class="fa-solid fa-gear"></i> Manage Server</span>`;
     if (cmd.premium)     return `<span class="cmd-badge badge-premium"><i class="fa-solid fa-crown"></i> Premium</span>`;
     return '';
 }
-
 function subcommandPills(cmd) {
     if (!cmd.subcommands || !cmd.subcommands.length) return '';
-    const pills = cmd.subcommands.map(s => `<span class="cmd-sub">${escHtml(s)}</span>`).join('');
-    return `<div class="cmd-subs">${pills}</div>`;
+    return `<div class="cmd-subs">${cmd.subcommands.map(s=>`<span class="cmd-sub">${escHtml(s)}</span>`).join('')}</div>`;
 }
-
 function renderTabs(cats) {
     const el = document.getElementById('cmdTabs');
     el.innerHTML = '';
-
     const all = document.createElement('button');
     all.className = 'cmd-tab' + (activeCategory === -1 ? ' active' : '');
     all.innerHTML = '<i class="fa-solid fa-border-all"></i> All';
     all.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(-1); };
     el.appendChild(all);
-
     cats.forEach((cat, i) => {
         const b = document.createElement('button');
         b.className = 'cmd-tab' + (activeCategory === i ? ' active' : '');
@@ -1158,46 +1111,27 @@ function renderTabs(cats) {
         el.appendChild(b);
     });
 }
-
 function renderCommands(cmds) {
     const el = document.getElementById('cmdContent');
     el.innerHTML = '';
-
-    if (!cmds.length) {
-        el.innerHTML = `<div class="cmd-state empty"><i class="fa-solid fa-inbox"></i><span>No commands found.</span></div>`;
-        return;
-    }
-
+    if (!cmds.length) { el.innerHTML = `<div class="cmd-state empty"><i class="fa-solid fa-inbox"></i><span>No commands found.</span></div>`; return; }
     const grid = document.createElement('div');
     grid.className = 'cmd-grid';
-
     cmds.forEach((cmd, i) => {
         const c = document.createElement('div');
         c.className = 'cmd-card';
         c.style.animationDelay = (i * 38) + 'ms';
-        c.innerHTML = `
-            <div class="cmd-ico"><i class="${escHtml(cmd.icon)}"></i></div>
-            <div class="cmd-body">
-                ${badge(cmd)}
-                <div class="cmd-name">/${escHtml(cmd.name)}</div>
-                <div class="cmd-desc">${escHtml(cmd.description)}</div>
-                ${subcommandPills(cmd)}
-            </div>`;
+        c.innerHTML = `<div class="cmd-ico"><i class="${escHtml(cmd.icon)}"></i></div><div class="cmd-body">${badge(cmd)}<div class="cmd-name">/${escHtml(cmd.name)}</div><div class="cmd-desc">${escHtml(cmd.description)}</div>${subcommandPills(cmd)}</div>`;
         grid.appendChild(c);
     });
-
     el.appendChild(grid);
 }
-
 function selectCat(idx) {
     activeCategory = idx;
     renderTabs(commandsData.categories);
-    const pool = idx === -1
-        ? commandsData.categories.flatMap(c => c.commands)
-        : commandsData.categories[idx].commands;
+    const pool = idx === -1 ? commandsData.categories.flatMap(c => c.commands) : commandsData.categories[idx].commands;
     renderCommands(pool);
 }
-
 function onSearch(val) {
     if (!commandsData) return;
     const q = val.trim().toLowerCase();
@@ -1205,12 +1139,8 @@ function onSearch(val) {
     activeCategory = -1;
     renderTabs(commandsData.categories);
     const all = commandsData.categories.flatMap(c => c.commands);
-    renderCommands(all.filter(cmd =>
-        cmd.name.toLowerCase().includes(q) ||
-        cmd.description.toLowerCase().includes(q)
-    ));
+    renderCommands(all.filter(cmd => cmd.name.toLowerCase().includes(q) || cmd.description.toLowerCase().includes(q)));
 }
-
 async function loadCommands() {
     try {
         const res = await fetch('./commands.json');
@@ -1219,27 +1149,17 @@ async function loadCommands() {
         commandsData = parsed.categories ? parsed : { categories: parsed };
         if (!commandsData.categories?.length) throw new Error();
         activeCategory = 0;
-
-        /* show total command count badge */
         const total = commandsData.categories.reduce((n, c) => n + c.commands.length, 0);
-        const badge = document.getElementById('totalCmdBadge');
         document.getElementById('totalCmdCount').textContent = total;
-        badge.style.display = 'inline-flex';
-
+        document.getElementById('totalCmdBadge').style.display = 'inline-flex';
         renderTabs(commandsData.categories);
         renderCommands(commandsData.categories[0].commands);
     } catch {
         document.getElementById('cmdTabs').innerHTML = '';
-        document.getElementById('cmdContent').innerHTML = `
-            <div class="cmd-state error">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <span>Could not load <code>commands.json</code>. Place it next to <code>index.html</code>.</span>
-            </div>`;
+        document.getElementById('cmdContent').innerHTML = `<div class="cmd-state error"><i class="fa-solid fa-triangle-exclamation"></i><span>Could not load <code>commands.json</code>. Place it next to <code>index.html</code>.</span></div>`;
     }
 }
 if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", loadCommands); } else { loadCommands(); }
-
 </script>
 </body>
 </html>
- 
