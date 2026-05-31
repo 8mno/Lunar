@@ -2,25 +2,25 @@
     {
         "title": "Discord Server",
         "url": "https://discord.gg/sfdRGj7Gqr",
-        "class": "link-discord",
+        "class": "s-discord",
         "icon": "fab fa-discord"
     },
     {
         "title": "GitHub Profile",
         "url": "https://github.com/purehurr",
-        "class": "btn-github",
+        "class": "s-github",
         "icon": "fab fa-github"
     },
     {
         "title": "Twitter Profile",
         "url": "https://twitter.com/purehurr",
-        "class": "link-twitter",
+        "class": "s-twitter",
         "icon": "fab fa-twitter"
     },
     {
         "title": "Telegram Channel",
         "url": "https://t.me/purehurr",
-        "class": "link-telegram",
+        "class": "s-telegram",
         "icon": "fab fa-telegram-plane"
     }
 ]
