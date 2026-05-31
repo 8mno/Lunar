@@ -789,11 +789,7 @@ footer {
             <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique style and workflow.</p>
         </div>
 
-        <div class="feat-card">
-            <div class="feat-icon"><i class="fa-solid fa-chart-line"></i></div>
-            <h3>Live Admin Dashboard</h3>
-            <p>Monitor real-time stats, manage server subscriptions, look up any server, grant or revoke premium — all from within Discord.</p>
-        </div>
+
 
     </div>
 </section>
@@ -1149,7 +1145,7 @@ function renderTabs(cats) {
     cats.forEach((cat, i) => {
         const b = document.createElement('button');
         b.className = 'cmd-tab' + (activeCategory === i ? ' active' : '');
-        b.innerHTML = `<i class="${cat.icon}"></i> ${cat.name}`;
+        b.innerHTML = `<i class="${escHtml(cat.icon)}"></i> ${escHtml(cat.category)}`; // ← FIXED: cat.name → cat.category
         b.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(i); };
         el.appendChild(b);
     });
@@ -1211,7 +1207,8 @@ async function loadCommands() {
     try {
         const res = await fetch('./commands.json');
         if (!res.ok) throw new Error();
-        commandsData = await res.json();
+        const parsed = await res.json();
+        commandsData = parsed.categories ? parsed : { categories: parsed }; // ← FIXED: support both formats
         if (!commandsData.categories?.length) throw new Error();
         activeCategory = 0;
 
