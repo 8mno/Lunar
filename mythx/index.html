@@ -320,7 +320,6 @@ section { position:relative; z-index:1; }
     position:relative; overflow:hidden;
     transition:transform .3s, border-color .3s, box-shadow .3s;
 }
-/* shimmer line on top */
 .feat-card::before {
     content:''; position:absolute; top:0; left:0; right:0; height:1px;
     background:linear-gradient(90deg, transparent, var(--accent2), transparent);
@@ -346,7 +345,6 @@ section { position:relative; z-index:1; }
 .commands { padding:0 7% 100px; }
 .cmd-header { text-align:center; margin-bottom:44px; }
 
-/* search */
 .search-wrap { display:flex; justify-content:center; margin-bottom:28px; }
 .search-inner { position:relative; width:100%; max-width:400px; }
 .search-inner i {
@@ -363,7 +361,6 @@ section { position:relative; z-index:1; }
 .cmd-search::placeholder { color:var(--muted); }
 .cmd-search:focus { border-color:var(--border-h); box-shadow:0 0 0 3px rgba(88,101,242,0.13); }
 
-/* tabs */
 .cmd-tabs {
     display:flex; gap:9px; flex-wrap:wrap;
     justify-content:center; margin-bottom:36px;
@@ -380,10 +377,8 @@ section { position:relative; z-index:1; }
 .cmd-tab:hover { color:var(--text); border-color:var(--border-h); }
 .cmd-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 4px 18px rgba(88,101,242,0.35); }
 
-/* grid */
 .cmd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
 
-/* card */
 .cmd-card {
     background:var(--card); border:1px solid var(--border);
     border-radius:var(--r-xl); padding:22px 24px;
@@ -419,7 +414,6 @@ section { position:relative; z-index:1; }
 .cmd-name { font-family:'Rubik',sans-serif; font-size:.92rem; font-weight:700; color:#cdd5ff; margin-bottom:5px; }
 .cmd-desc { color:var(--muted2); font-size:.85rem; line-height:1.65; }
 
-/* states */
 .cmd-state {
     text-align:center; color:var(--muted);
     padding:80px 0; font-size:.92rem;
@@ -482,46 +476,27 @@ footer {
     .cmd-tab { padding:7px 13px; font-size:.8rem; }
 }
 
-
-/* ═══════════════════════ MOBILE PERFORMANCE ═══════════════════════ */
 @media (max-width: 768px) {
-
-    /* kill heavy backdrop-blur on mobile */
     header, .mob-menu {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         background: rgba(6,7,14,0.97) !important;
     }
-
-    /* disable orb blurs — biggest perf killer on mobile */
     .orb { display: none; }
-
-    /* lighter dot grid */
     body::before { background-size: 48px 48px; }
-
-    /* disable glow animation — saves battery */
     .mythx { animation: none; }
     .hero-pill i { animation: none; }
-
-    /* reduce card hover effects */
     .feat-card:hover,
     .stat-card:hover,
     .cmd-card:hover { transform: none; box-shadow: none; }
-
-    /* no shimmer line */
     .feat-card::before { display: none; }
-
-    /* stats wrap nicely */
     .stats { gap: 10px; }
     .stat-card { padding: 20px 18px; min-width: 140px; }
     .stat-num { font-size: 1.6rem; }
-
-    /* tighter hero */
     .hero { padding: 110px 18px 60px; }
     .hero-desc { font-size: .97rem; }
 }
 
-/* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
@@ -579,8 +554,8 @@ footer {
     </div>
 
     <h1 class="syne">
-    <span class="mythx">Mythx</span> The Ultimate Bot<br>For Servers
-</h1>
+        <span class="mythx">Mythx</span> The Ultimate Bot<br>For Servers
+    </h1>
 
     <p class="hero-desc">
         Automate, protect, and elevate your Discord server with intelligent moderation,
@@ -623,6 +598,13 @@ footer {
             <div class="stat-icon-box"><i class="fa-solid fa-note-sticky"></i></div>
             <div class="stat-num" id="stickerCount"><span class="skel"></span></div>
             <div class="stat-lbl">Stickers Created</div>
+        </div>
+
+        <!-- ✅ Giveaways stat card مضاف هنا -->
+        <div class="stat-card">
+            <div class="stat-icon-box"><i class="fa-solid fa-gift"></i></div>
+            <div class="stat-num" id="giveawayCount"><span class="skel"></span></div>
+            <div class="stat-lbl">Giveaways Hosted</div>
         </div>
 
         <div class="stat-card featured">
@@ -807,13 +789,14 @@ async function loadStats() {
         const file = Object.keys(data.files)[0];
         const s    = JSON.parse(data.files[file].content);
 
-        animateValue('serverCount',  s.servers  || 0);
-        animateValue('userCount',    s.users     || 0);
-        animateValue('emojiCount',   s.emojis    || 0);
-        animateValue('stickerCount', s.stickers  || 0);
-        animateValue('totalCount',  (s.emojis || 0) + (s.stickers || 0));
+        animateValue('serverCount',   s.servers   || 0);
+        animateValue('userCount',     s.users      || 0);
+        animateValue('emojiCount',    s.emojis     || 0);
+        animateValue('stickerCount',  s.stickers   || 0);
+        animateValue('giveawayCount', s.giveaways  || 0); // ✅ giveaways
+        animateValue('totalCount',   (s.emojis || 0) + (s.stickers || 0));
     } catch {
-        ['serverCount','userCount','emojiCount','stickerCount','totalCount']
+        ['serverCount','userCount','emojiCount','stickerCount','giveawayCount','totalCount']
             .forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = '—';
