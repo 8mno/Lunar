@@ -1,9 +1,14 @@
 {
   "categories": [
     {
-      "name": "General",
+      "category": "General",
       "icon": "fa-solid fa-house",
       "commands": [
+        {
+          "name": "help",
+          "description": "Shows all bot commands grouped by category.",
+          "icon": "fa-solid fa-circle-question"
+        },
         {
           "name": "invite",
           "description": "Get the bot invite link and support server link.",
@@ -11,28 +16,28 @@
         },
         {
           "name": "user",
-          "description": "View detailed info about any user: join dates, badges, avatar, banner, and emoji/sticker contributions.",
+          "description": "View detailed info about any user: ID, join dates, Discord badges, avatar, banner, and emoji/sticker contributions. Defaults to yourself if no user is specified.",
           "icon": "fa-solid fa-user"
-        }     
+        }
       ]
     },
     {
-      "name": "Giveaway",
+      "category": "Giveaway",
       "icon": "fa-solid fa-gift",
       "commands": [
         {
           "name": "giveaway create",
-          "description": "Start a new giveaway. Set a prize, duration (e.g. 2d, 40m, 1mo), winner count, and optional required server.",
+          "description": "Start a new giveaway. Set a prize, duration (e.g. 2d, 40m, 1mo, 5w, 3h), winner count (1–20), optional description, optional image, and an optional required server members must join to enter.",
           "icon": "fa-solid fa-circle-plus"
         },
         {
           "name": "giveaway edit",
-          "description": "Edit an active giveaway by message ID. Change the prize, winner count, or add/remove time.",
+          "description": "Edit an active giveaway by its message ID. You can change the prize, winner count, description, image, or add/remove time from the duration.",
           "icon": "fa-solid fa-pen-to-square"
         },
         {
           "name": "giveaway end",
-          "description": "End a giveaway early and immediately pick winners.",
+          "description": "End a giveaway early by its message ID and immediately pick winners.",
           "icon": "fa-solid fa-stop"
         },
         {
@@ -43,22 +48,22 @@
       ]
     },
     {
-      "name": "Admin",
+      "category": "Admin",
       "icon": "fa-solid fa-shield-halved",
       "commands": [
         {
           "name": "premium",
-          "description": "Open the premium panel to view and manage your premium subscription.",
+          "description": "Open the premium panel to view and manage your server's premium subscription.",
           "icon": "fa-solid fa-crown"
         },
         {
           "name": "setchannel",
-          "description": "Set the bot's main channel for announcements and activity. Requires Manage Server permission.",
+          "description": "Set the bot's main channel. The bot will send a welcome message to that channel. Requires Manage Server permission.",
           "icon": "fa-solid fa-hashtag"
         },
         {
           "name": "removechannel",
-          "description": "Remove the current bot main channel. Requires Manage Server permission.",
+          "description": "Remove the currently set bot channel. The bot will stop responding until a new channel is set. Requires Manage Server permission.",
           "icon": "fa-solid fa-trash"
         }
       ]
