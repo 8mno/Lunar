@@ -3,13 +3,13 @@
     "name": "Mythx",
     "type": "discord_bot",
     "status": "Active",
-    "description": "Mythx is a powerful Discord bot designed to enhance and automate your server experience.",
-    "detailed_description": "It provides advanced tools for emoji and sticker management, smart duplication prevention, and seamless server integration. Built for performance and reliability, Mythx ensures your community stays organized, optimized, and fully customizable with ease.",
+    "description": "A precision-built Discord bot that automates server management — from emoji & sticker handling to smart duplicate prevention.",
+    "detailed_description": "Mythx handles the tedious side of server ops so you don't have to. It detects and blocks duplicate emojis and stickers before they clutter your server, integrates seamlessly with existing roles and permissions, and runs silently in the background with near-zero overhead. Built for communities that care about staying clean and organized at scale.",
     "link": "https://mythxdb.vercel.app/",
     "support_link": "https://discord.gg/sfdRGj7Gqr",
     "features": [
-      { "type": "speed", "text": "Fast" },
-      { "type": "shield", "text": "Secure" },
+      { "type": "speed", "text": "High Performance" },
+      { "type": "shield", "text": "Duplicate Prevention" },
       { "type": "cog", "text": "Fully Automated" }
     ]
   },
@@ -17,11 +17,12 @@
     "name": "Hurr Purger Engine",
     "type": "github_tool",
     "status": "Stable",
-    "description": "Cross-platform Advanced Discord Cleanup Utility",
-    "detailed_description": "Hurr Purger Engine is a lightweight and high-performance Discord cleanup utility designed for advanced message management, intelligent rate-limit handling, and smooth execution across Termux, Linux, and Windows environments.",
+    "description": "A cross-platform Discord cleanup utility with intelligent rate-limit handling and bulk message management.",
+    "detailed_description": "Hurr Purger Engine gives you surgical control over Discord message cleanup. It handles rate limits automatically, supports bulk deletion with smart batching, and runs natively on Termux, Linux, and Windows without any extra dependencies. Lightweight, fast, and built for power users who need results without babysitting the process.",
     "github_link": "https://github.com/purehurr/Hurr-Purger-Engine",
     "features": [
-      { "type": "speed", "text": "Optimized" },
+      { "type": "speed", "text": "Optimized Batching" },
+      { "type": "shield", "text": "Rate-Limit Safe" },
       { "type": "code", "text": "JavaScript" }
     ]
   }
