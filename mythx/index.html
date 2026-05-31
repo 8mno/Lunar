@@ -107,13 +107,23 @@ header.scrolled { background:rgba(6,7,14,0.93); }
     display:flex; align-items:center; gap:10px;
     text-decoration:none; color:var(--text);
 }
+
+/* ── UPDATED: Logo image box ── */
 .logo-box {
-    width:34px; height:34px;
-    background:linear-gradient(135deg, var(--accent), #7c5af5);
+    width:36px; height:36px;
     border-radius:9px;
     display:flex; align-items:center; justify-content:center;
-    font-size:15px; color:#fff;
-    box-shadow:0 4px 18px rgba(88,101,242,0.45);
+    overflow:hidden;
+}
+.logo-box img {
+    width:100%; height:100%;
+    object-fit:contain;
+    filter: drop-shadow(0 0 8px rgba(88,101,242,0.55));
+    transition: filter 0.3s, transform 0.3s;
+}
+.logo:hover .logo-box img {
+    filter: drop-shadow(0 0 14px rgba(88,101,242,0.9));
+    transform: scale(1.08);
 }
 
 nav ul { list-style:none; display:flex; gap:32px; align-items:center; }
@@ -633,7 +643,7 @@ footer {
 <!-- ══════════════ HEADER ══════════════ -->
 <header id="hdr">
     <a href="#" class="logo">
-        <div class="logo-box"><i class="fa-solid fa-robot"></i></div>
+        <div class="logo-box"><img src="logo.png" alt="Mythx Logo"></div>
         <span class="mythx">Mythx</span>
     </a>
 
@@ -788,8 +798,6 @@ footer {
             <h3>Deep Customization</h3>
             <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique style and workflow.</p>
         </div>
-
-
 
     </div>
 </section>
@@ -1145,7 +1153,7 @@ function renderTabs(cats) {
     cats.forEach((cat, i) => {
         const b = document.createElement('button');
         b.className = 'cmd-tab' + (activeCategory === i ? ' active' : '');
-        b.innerHTML = `<i class="${escHtml(cat.icon)}"></i> ${escHtml(cat.category)}`; // ← FIXED: cat.name → cat.category
+        b.innerHTML = `<i class="${escHtml(cat.icon)}"></i> ${escHtml(cat.category)}`;
         b.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(i); };
         el.appendChild(b);
     });
@@ -1208,7 +1216,7 @@ async function loadCommands() {
         const res = await fetch('./commands.json');
         if (!res.ok) throw new Error();
         const parsed = await res.json();
-        commandsData = parsed.categories ? parsed : { categories: parsed }; // ← FIXED: support both formats
+        commandsData = parsed.categories ? parsed : { categories: parsed };
         if (!commandsData.categories?.length) throw new Error();
         activeCategory = 0;
 
@@ -1234,3 +1242,4 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 </script>
 </body>
 </html>
+ 
