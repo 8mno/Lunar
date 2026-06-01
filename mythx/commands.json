@@ -18,6 +18,11 @@
           "name": "user",
           "description": "View detailed info about any user: ID, join dates, Discord badges, avatar, banner, and emoji/sticker contributions. Defaults to yourself if no user is specified.",
           "icon": "fa-solid fa-user"
+        },
+        {
+          "name": "rate",
+          "description": "Rate any user as Good or Bad with a reason. Each rating is public, updates the user's satisfaction stats, notifies them via DM, and has a 24-hour cooldown per target. You cannot rate yourself or bots.",
+          "icon": "fa-solid fa-star"
         }
       ]
     },
