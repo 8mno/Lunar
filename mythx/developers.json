@@ -4,6 +4,11 @@
     "role": "Founder & Lead Developer",
     "bio": "Architects the core. Loves clean code and pushing bots to the limit.",
     "avatar": "mythx/devs/moon.png",
+    "banner": "mythx/devs/moon_banner.png",
+    "colors": {
+      "primary": "#380000",
+      "accent": "#350000"
+    },
     "links": {
       "discord": "",
       "github": "",
@@ -13,8 +18,13 @@
   {
     "name": "",
     "role": "",
-    "bio": ".",
+    "bio": "",
     "avatar": "",
+    "banner": "",
+    "colors": {
+      "primary": "",
+      "accent": ""
+    },
     "links": {
       "discord": "",
       "github": "",
