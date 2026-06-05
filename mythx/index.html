@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mythx — The Ultimate Discord Bot</title>
@@ -14,7 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-
 /* ═══════════════════════ DESIGN TOKENS ═══════════════════════ */
 :root {
     --bg:       #07080f;
@@ -60,223 +58,611 @@ body { background: var(--bg); color: var(--text); font-family: 'Rubik', sans-ser
 .skip-link { position: absolute; top: -100%; left: 16px; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: var(--r-sm); font-weight: 600; font-size: .9rem; text-decoration: none; z-index: 9999; transition: top var(--dur-fast); }
 .skip-link:focus { top: 16px; }
 
-.orb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(140px); }
-.orb-wrap { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.orb-1 { width: 1200px; height: 700px; background: radial-gradient(ellipse, rgba(123,92,240,0.18) 0%, rgba(61,111,232,0.08) 55%, transparent 75%); top: -320px; left: 50%; transform: translateX(-50%); }
-.orb-2 { width: 540px; height: 540px; background: radial-gradient(circle, rgba(78,170,255,0.11) 0%, transparent 70%); bottom: 4%; right: -160px; }
-.orb-3 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(232,185,74,0.07) 0%, transparent 70%); top: 45%; left: -120px; }
-.orb-4 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(61,111,232,0.09) 0%, transparent 70%); bottom: 20%; left: 35%; }
+/* Background mesh */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(123,92,240,0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+.bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(123,92,240,0.22) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 100% 80%, rgba(78,170,255,0.09) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 0% 60%, rgba(61,111,232,0.07) 0%, transparent 60%);
+}
 
-body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(rgba(123,92,240,0.065) 1px, transparent 1px); background-size: 32px 32px; }
+/* Wave bottom */
+.wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin-top: -2px;
+}
+.wave-divider svg { display: block; width: 100%; height: 80px; }
 
-.mythx { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; will-change: filter; animation: glow-breathe 3.5s ease-in-out infinite; }
-@keyframes glow-breathe { 0%, 100% { filter: drop-shadow(0 0 12px rgba(123,92,240,0.45)); } 50% { filter: drop-shadow(0 0 28px rgba(78,170,255,0.65)); } }
-.syne { font-weight: 800; letter-spacing: -1px; }
+/* Brand gradient text */
+.mythx {
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow-breathe 3.5s ease-in-out infinite;
+}
+@keyframes glow-breathe {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(123,92,240,0.45)); }
+    50% { filter: drop-shadow(0 0 28px rgba(78,170,255,0.65)); }
+}
 
-/* ═══════════════════════ HEADER ═══════════════════════ */
-header { position: fixed; top: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 0 7%; height: 70px; background: rgba(7,8,15,0.7); border-bottom: 1px solid var(--border); transition: background var(--dur-med); }
-@supports (backdrop-filter: blur(1px)) { header { backdrop-filter: blur(24px) saturate(1.4); } }
-header.scrolled { background: rgba(7,8,15,0.94); }
-.logo { font-weight: 800; font-size: 22px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.logo-box { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.logo-box img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 7px rgba(123,92,240,0.6)); transition: filter var(--dur-med), transform var(--dur-med); }
+/* ═══════════════════════ NAV ═══════════════════════ */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 6%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7,8,15,0.6);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--dur-med);
+}
+@supports (backdrop-filter: blur(1px)) {
+    header { backdrop-filter: blur(20px) saturate(1.4); }
+}
+header.scrolled { background: rgba(7,8,15,0.92); }
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+.logo-box {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
+.logo-box img {
+    width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(0 0 7px rgba(123,92,240,0.6));
+    transition: filter var(--dur-med), transform var(--dur-med);
+}
 .logo:hover .logo-box img { filter: drop-shadow(0 0 14px rgba(78,170,255,0.9)); transform: scale(1.08); }
-nav ul { list-style: none; display: flex; gap: 32px; align-items: center; }
-nav a { text-decoration: none; color: var(--muted2); font-size: .9rem; font-weight: 500; transition: color var(--dur-fast); position: relative; padding-bottom: 2px; }
-nav a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--grad-brand); border-radius: 2px; transition: width var(--dur-med) var(--ease-out); }
-nav a:hover { color: var(--text); }
-nav a:hover::after { width: 100%; }
-.nav-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; background: var(--grad-brand); color: #fff !important; border-radius: var(--r-md); font-size: .86rem !important; font-weight: 600 !important; box-shadow: 0 4px 18px rgba(123,92,240,0.38); transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) !important; }
-.nav-btn::after { display: none !important; }
-.nav-btn:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 26px rgba(78,170,255,0.45) !important; }
-.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; background: none; border: none; }
+
+nav { display: flex; align-items: center; gap: 6px; }
+nav a {
+    padding: 7px 15px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--muted2);
+    font-size: .88rem;
+    font-weight: 500;
+    transition: color var(--dur-fast), background var(--dur-fast);
+}
+nav a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+nav a.nav-active { color: var(--text); background: rgba(255,255,255,0.08); }
+
+.nav-invite {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 20px;
+    background: var(--text);
+    color: var(--bg) !important;
+    border-radius: 999px;
+    font-size: .86rem !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+    margin-left: 8px;
+    transition: opacity var(--dur-fast), transform var(--dur-fast) !important;
+}
+.nav-invite:hover { opacity: .88; transform: translateY(-1px) !important; background: var(--text) !important; }
+
+/* Theme toggle btn */
+.theme-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-h);
+    background: rgba(255,255,255,0.05);
+    color: var(--muted2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: .85rem;
+    margin-left: 4px;
+    transition: color var(--dur-fast), background var(--dur-fast);
+}
+.theme-btn:hover { color: var(--text); background: rgba(255,255,255,0.1); }
+
+/* Burger */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+    background: none;
+    border: none;
+}
 .burger span { display: block; width: 21px; height: 1.8px; background: var(--text); border-radius: 2px; transition: transform var(--dur-med), opacity var(--dur-med); }
 .burger.open span:nth-child(1) { transform: translateY(6.8px) rotate(45deg); }
 .burger.open span:nth-child(2) { opacity: 0; }
 .burger.open span:nth-child(3) { transform: translateY(-6.8px) rotate(-45deg); }
-.mob-menu { display: none; position: fixed; top: 70px; left: 0; width: 100%; background: rgba(7,8,15,0.97); border-bottom: 1px solid var(--border); z-index: 999; flex-direction: column; padding: 22px 7%; gap: 18px; }
+
+.mob-menu {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0;
+    width: 100%;
+    background: rgba(7,8,15,0.97);
+    border-bottom: 1px solid var(--border);
+    z-index: 999;
+    flex-direction: column;
+    padding: 22px 7%;
+    gap: 6px;
+}
 @supports (backdrop-filter: blur(1px)) { .mob-menu { backdrop-filter: blur(20px); } }
 .mob-menu.open { display: flex; }
-.mob-menu a { color: var(--muted2); text-decoration: none; font-weight: 500; font-size: .97rem; transition: color var(--dur-fast); }
-.mob-menu a:hover { color: var(--text); }
+.mob-menu a {
+    color: var(--muted2);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: .97rem;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    transition: color var(--dur-fast), background var(--dur-fast);
+}
+.mob-menu a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
 
 /* ═══════════════════════ HERO ═══════════════════════ */
-.hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 130px 24px 80px; }
-.hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(123,92,240,0.09); border: 1px solid rgba(123,92,240,0.28); color: var(--accent3); padding: 7px 16px; border-radius: 999px; font-size: .8rem; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 28px; }
-.hero-pill i { font-size: .75rem; animation: float 2.2s ease-in-out infinite; }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.hero h1 { font-size: clamp(2.8rem, 7.5vw, 5.8rem); line-height: 1.04; max-width: 920px; margin-bottom: 26px; }
-.hero-desc { max-width: 600px; color: var(--muted2); font-size: 1.05rem; line-height: 1.85; margin-bottom: 44px; }
-.btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 72px; }
-.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 26px; border-radius: var(--r-lg); font-weight: 600; font-size: .93rem; text-decoration: none; cursor: pointer; border: none; transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med); position: relative; overflow: hidden; }
-.btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.07); opacity: 0; transition: opacity var(--dur-fast); }
-.btn:hover::after { opacity: 1; }
-.btn-primary { background: var(--grad-brand); color: #fff; box-shadow: 0 6px 28px rgba(123,92,240,0.42); }
-.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(78,170,255,0.48); }
-.btn-outline { background: rgba(255,255,255,0.03); border: 1px solid var(--border-h); color: var(--text); }
-.btn-outline:hover { transform: translateY(-4px); background: rgba(123,92,240,0.07); border-color: rgba(78,170,255,0.4); }
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 24px 100px;
+    gap: 0;
+}
 
-/* Stats */
-.stats { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 26px 32px; min-width: 175px; text-align: center; position: relative; overflow: hidden; transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med); }
-.stat-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% -10%, rgba(123,92,240,0.1), transparent 65%); pointer-events: none; }
-.stat-card:hover { transform: translateY(-8px); border-color: var(--border-h); box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-.stat-icon-box { width: 42px; height: 42px; margin: 0 auto 14px; background: rgba(123,92,240,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-.stat-icon-box i { color: var(--accent2); font-size: 17px; }
-.stat-num { font-size: 1.9rem; font-weight: 800; min-height: 2.3rem; margin-bottom: 4px; }
-.stat-lbl { color: var(--muted); font-size: .83rem; font-weight: 500; }
-.stat-card.featured { border-color: rgba(123,92,240,0.3); background: linear-gradient(140deg, var(--card), rgba(123,92,240,0.09)); }
-.stat-card.featured .stat-icon-box { background: rgba(123,92,240,0.22); }
-.stat-card.featured .stat-num { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.skel { display: inline-block; width: 75px; height: 1.75rem; vertical-align: middle; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; border-radius: 6px; }
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-.stat-error { color: var(--muted); font-size: 1rem; cursor: pointer; transition: color var(--dur-fast); }
-.stat-error:hover { color: var(--accent2); }
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted2);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 500;
+    margin-bottom: 36px;
+}
+.hero-pill i { color: var(--accent2); font-size: .72rem; }
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.02;
+    font-weight: 900;
+    max-width: 1000px;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+}
+.hero h1 span { display: block; }
+
+.hero-desc {
+    max-width: 520px;
+    color: var(--muted2);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 44px;
+}
+
+.btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 80px;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .93rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med), opacity var(--dur-fast);
+}
+.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: .88; }
+.btn-outline {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: var(--text);
+}
+.btn-outline:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
+
+/* Bot preview card */
+.hero-preview {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto 80px;
+}
+.preview-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--r-xl);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+}
+.preview-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(123,92,240,0.15), transparent 65%);
+    pointer-events: none;
+}
+.preview-logo {
+    width: 80px; height: 80px;
+    border-radius: 20px;
+    background: var(--grad-brand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    color: #fff;
+    margin: 0 auto 16px;
+    box-shadow: 0 12px 40px rgba(123,92,240,0.4);
+}
+.preview-logo img { width: 60px; height: 60px; object-fit: contain; filter: brightness(10); }
+.preview-name { font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 4px; }
+.preview-status { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted2); font-size: .82rem; }
+.preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.6); }
+
+/* Floating stats around preview */
+.float-badge {
+    position: absolute;
+    background: var(--card2);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+.float-badge.latency {
+    top: -16px; right: -24px;
+    animation: float-y 3s ease-in-out infinite;
+}
+.float-badge.commands {
+    bottom: -16px; left: -24px;
+    animation: float-y 3s ease-in-out infinite 1.5s;
+}
+@keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.float-badge i { color: var(--accent2); }
+.float-val { font-size: 1rem; font-weight: 800; }
+
+/* Stats row */
+.stats-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 12px;
+}
+.stat-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 140px;
+    flex: 1;
+    max-width: 180px;
+    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
+}
+.stat-chip:hover { transform: translateY(-4px); border-color: var(--border-h); }
+.stat-chip-num {
+    font-size: 1.7rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+    min-height: 2rem;
+}
+.stat-chip-lbl { color: var(--muted); font-size: .78rem; font-weight: 500; }
+.stat-chip.feat .stat-chip-num { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
 /* ═══════════════════════ SECTION SHARED ═══════════════════════ */
 section { position: relative; z-index: 1; }
-.sec-eyebrow { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .75rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.sec-eyebrow::before, .sec-eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--accent); opacity: .5; }
-.sec-title { text-align: center; margin-bottom: 56px; font-size: clamp(1.9rem, 4vw, 2.9rem); }
+.section-wrap { padding: 100px 7%; }
+.section-label {
+    display: block;
+    text-align: center;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+.section-title {
+    text-align: center;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+.section-sub {
+    text-align: center;
+    color: var(--muted2);
+    font-size: .95rem;
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto 64px;
+}
 
 /* ═══════════════════════ FEATURES ═══════════════════════ */
-.features { padding: 100px 7%; }
-.feat-header { text-align: center; margin-bottom: 56px; }
-.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-.feat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 34px; position: relative; overflow: hidden; transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med); }
-.feat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--grad-brand); opacity: 0; transition: opacity var(--dur-med); }
-.feat-card:hover { transform: translateY(-8px); border-color: rgba(78,170,255,0.35); box-shadow: 0 22px 52px rgba(0,0,0,0.38); }
-.feat-card:hover::before { opacity: 1; }
-.feat-icon { width: 54px; height: 54px; border-radius: 15px; background: rgba(123,92,240,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; transition: background var(--dur-med); }
-.feat-icon i { color: var(--accent2); font-size: 21px; transition: transform var(--dur-med), color var(--dur-med); }
-.feat-card:hover .feat-icon { background: rgba(78,170,255,0.15); }
-.feat-card:hover .feat-icon i { transform: scale(1.18); color: var(--sky); }
-.feat-card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 11px; }
-.feat-card p { color: var(--muted2); line-height: 1.75; font-size: .92rem; }
-.feat-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-bottom: 12px; }
+.feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.feat-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--r-xl);
+    padding: 36px 32px;
+    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med);
+    position: relative;
+    overflow: hidden;
+}
+.feat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--grad-brand);
+    opacity: 0;
+    transition: opacity var(--dur-med);
+}
+.feat-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+.feat-card:hover::after { opacity: 1; }
+
+.feat-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+    font-size: 1.3rem;
+    transition: background var(--dur-med), transform var(--dur-med);
+}
+.feat-card:hover .feat-icon-wrap { background: rgba(123,92,240,0.14); transform: scale(1.06); }
+.feat-icon-wrap i { color: var(--muted2); transition: color var(--dur-med); }
+.feat-card:hover .feat-icon-wrap i { color: var(--text); }
+
+.feat-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
+.feat-card p { color: var(--muted2); font-size: .88rem; line-height: 1.75; }
+
+.feat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
 .feat-badge-premium { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,185,74,0.3); }
 .feat-badge-new { background: rgba(78,170,255,0.1); color: var(--sky); border: 1px solid rgba(78,170,255,0.25); }
 
 /* ═══════════════════════ HOW IT WORKS ═══════════════════════ */
-.howitworks { padding: 0 7% 100px; }
-.hiw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
-.hiw-step { position: relative; padding: 36px 32px; text-align: center; border: 1px solid var(--border); background: var(--card); transition: background var(--dur-med); }
-.hiw-step:first-child { border-radius: var(--r-xl) 0 0 var(--r-xl); }
-.hiw-step:last-child { border-radius: 0 var(--r-xl) var(--r-xl) 0; }
-.hiw-step + .hiw-step { border-left: none; }
-.hiw-step:not(:last-child)::after { content: ''; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 14px solid rgba(123,92,240,0.4); z-index: 2; }
-.hiw-step:hover { background: var(--card2); }
-.hiw-num { font-size: 2.6rem; font-weight: 900; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: .25; line-height: 1; margin-bottom: 14px; transition: opacity var(--dur-med); }
-.hiw-step:hover .hiw-num { opacity: .6; }
-.hiw-step i { font-size: 1.4rem; color: var(--sky); margin-bottom: 12px; display: block; }
-.hiw-step h4 { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
-.hiw-step p { color: var(--muted2); font-size: .85rem; line-height: 1.65; }
+.hiw-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.hiw-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--r-xl);
+    padding: 36px 28px;
+    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
+}
+.hiw-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); }
+.hiw-num {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.hiw-ico {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    color: var(--muted2);
+    margin-bottom: 16px;
+}
+.hiw-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
+.hiw-card p { color: var(--muted2); font-size: .85rem; line-height: 1.7; }
 
-/* ═══════════════════════ LIMITS / PRICING ═══════════════════════ */
-.limits { padding: 0 7% 100px; }
-.limits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 860px; margin: 0 auto; }
-.limit-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 36px; position: relative; overflow: hidden; }
-.limit-card.premium-card { border-color: rgba(232,185,74,0.35); background: linear-gradient(140deg, var(--card), rgba(232,185,74,0.05)); }
-.limit-card.premium-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--grad-gold); }
-.limit-tier { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
-.limit-tier-icon { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-.free-icon { background: rgba(123,92,240,0.13); color: var(--accent2); }
-.prem-icon { background: var(--gold-dim); color: var(--gold); }
-.limit-tier-name { font-weight: 800; font-size: 1.15rem; }
-.free-name { color: var(--text); }
-.prem-name { color: var(--gold); }
-.limit-rows { display: flex; flex-direction: column; gap: 12px; }
-.limit-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.limit-row:last-child { border-bottom: none; }
-.limit-row-label { display: flex; align-items: center; gap: 8px; color: var(--muted2); font-size: .88rem; font-weight: 500; }
-.limit-row-label i { color: var(--accent); font-size: .8rem; width: 14px; text-align: center; }
-.limit-row-value { font-weight: 700; font-size: .9rem; }
+/* ═══════════════════════ GIVEAWAY ═══════════════════════ */
+.gw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.gw-text h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+    line-height: 1.15;
+}
+.gw-text p { color: var(--muted2); line-height: 1.8; margin-bottom: 32px; font-size: .95rem; }
+.gw-feats { display: flex; flex-direction: column; gap: 12px; }
+.gw-feat { display: flex; align-items: center; gap: 12px; color: var(--muted2); font-size: .88rem; }
+.gw-feat i { color: var(--text); font-size: .8rem; width: 16px; opacity: .7; }
+
+/* Discord-style embed mock */
+.gw-mock {
+    background: #1e1f22;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.gw-mock-top {
+    background: #2b2d31;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.gw-mock-top .dot { width: 10px; height: 10px; border-radius: 50%; }
+.gw-mock-top .dot-r { background: #ff5f57; }
+.gw-mock-top .dot-y { background: #febc2e; }
+.gw-mock-top .dot-g { background: #28c840; }
+.gw-mock-channel { color: var(--muted); font-size: .82rem; margin-left: 6px; font-family: monospace; }
+
+.gw-mock-body { padding: 20px 20px 20px 16px; display: flex; gap: 12px; }
+.gw-mock-av { width: 38px; height: 38px; border-radius: 50%; background: var(--grad-brand); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.gw-mock-content { flex: 1; }
+.gw-mock-header-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.gw-mock-bot { font-weight: 700; font-size: .9rem; }
+.gw-mock-botbadge { background: var(--accent); color: #fff; font-size: .6rem; padding: 1px 5px; border-radius: 3px; font-weight: 700; }
+.gw-mock-ts { color: var(--muted); font-size: .72rem; }
+.gw-embed {
+    background: #2b2d31;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    overflow: hidden;
+    margin-top: 4px;
+}
+.gw-embed-inner { padding: 14px 16px; }
+.gw-embed-title { font-weight: 800; font-size: .92rem; margin-bottom: 8px; }
+.gw-embed-field { color: #b5bac1; font-size: .83rem; line-height: 1.7; }
+.gw-embed-field span { color: var(--text); font-weight: 600; }
+.gw-embed-footer { background: rgba(0,0,0,0.2); padding: 8px 16px; font-size: .75rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+.gw-enter-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--grad-brand);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform var(--dur-fast), opacity var(--dur-fast);
+}
+.gw-enter-btn:hover { transform: translateY(-1px); opacity: .9; }
+
+/* ═══════════════════════ PRICING ═══════════════════════ */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 780px;
+    margin: 0 auto;
+}
+.price-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--r-xl);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+}
+.price-card.premium {
+    border-color: rgba(232,185,74,0.3);
+    background: linear-gradient(140deg, var(--card), rgba(232,185,74,0.05));
+}
+.price-card.premium::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--grad-gold);
+}
+.price-tier { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.price-tier-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+.tier-free { background: rgba(255,255,255,0.06); color: var(--muted2); }
+.tier-prem { background: var(--gold-dim); color: var(--gold); }
+.price-tier-name { font-weight: 800; font-size: 1.1rem; }
+.name-free { color: var(--text); }
+.name-prem { color: var(--gold); }
+.price-rows { display: flex; flex-direction: column; gap: 10px; }
+.price-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.price-row:last-child { border-bottom: none; }
+.price-row-lbl { color: var(--muted2); font-size: .86rem; display: flex; align-items: center; gap: 8px; }
+.price-row-lbl i { color: var(--muted); font-size: .75rem; width: 12px; }
+.price-row-val { font-weight: 700; font-size: .88rem; }
 .val-free { color: var(--text); }
-.val-prem { color: var(--gold); }
 .val-inf { color: var(--sky); }
-.limit-cta { margin-top: 24px; display: flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: var(--r-lg); font-weight: 600; font-size: .88rem; width: 100%; justify-content: center; cursor: pointer; text-decoration: none; background: var(--grad-gold); color: #0a0800; border: none; transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast); box-shadow: 0 4px 20px rgba(232,185,74,0.32); }
-.limit-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(232,185,74,0.48); }
-
-/* ═══════════════════════ COMMANDS ═══════════════════════ */
-.commands { padding: 0 7% 100px; }
-.cmd-header { text-align: center; margin-bottom: 44px; }
-.search-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
-.search-inner { position: relative; width: 100%; max-width: 400px; }
-.search-inner i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
-.cmd-search { width: 100%; padding: 11px 16px 11px 40px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; color: var(--text); font-family: 'Rubik', sans-serif; font-size: .9rem; outline: none; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
-.cmd-search::placeholder { color: var(--muted); }
-.cmd-search:focus { border-color: var(--border-h); box-shadow: 0 0 0 3px rgba(123,92,240,0.15); }
-.cmd-tabs { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
-.cmd-tab { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted2); font-family: 'Rubik', sans-serif; font-size: .85rem; font-weight: 600; cursor: pointer; transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast); }
-.cmd-tab i { font-size: .76rem; }
-.cmd-tab:hover { color: var(--text); border-color: var(--border-h); }
-.cmd-tab.active { background: var(--grad-brand); border-color: transparent; color: #fff; box-shadow: 0 4px 20px rgba(123,92,240,0.4); }
-.cmd-count-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(123,92,240,0.1); border: 1px solid var(--border-h); color: var(--accent2); padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; margin-bottom: 10px; }
-.cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.cmd-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 22px 24px; display: flex; align-items: flex-start; gap: 15px; opacity: 0; transform: translateY(14px); animation: card-in .38s var(--ease-out) forwards; transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med); }
-@keyframes card-in { to { opacity: 1; transform: translateY(0); } }
-.cmd-card:hover { transform: translateY(-6px); border-color: rgba(78,170,255,0.3); box-shadow: 0 14px 40px rgba(0,0,0,0.35); }
-.cmd-ico { flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; background: rgba(123,92,240,0.11); display: flex; align-items: center; justify-content: center; transition: background var(--dur-med); }
-.cmd-ico i { color: var(--accent2); font-size: 16px; transition: transform var(--dur-med), color var(--dur-med); }
-.cmd-card:hover .cmd-ico { background: rgba(78,170,255,0.15); }
-.cmd-card:hover .cmd-ico i { transform: scale(1.12); color: var(--sky); }
-.cmd-body { flex: 1; }
-.cmd-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; margin-bottom: 7px; }
-.badge-admin { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
-.badge-manage { background: rgba(232,185,74,0.1); color: var(--gold); border: 1px solid rgba(232,185,74,0.25); }
-.badge-premium { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,185,74,0.25); }
-.cmd-name { font-size: .92rem; font-weight: 700; color: var(--accent3); margin-bottom: 5px; }
-.cmd-desc { color: var(--muted2); font-size: .85rem; line-height: 1.65; }
-.cmd-subs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
-.cmd-sub { display: inline-block; background: rgba(78,170,255,0.07); border: 1px solid rgba(78,170,255,0.18); border-radius: 5px; padding: 2px 8px; font-size: .72rem; color: var(--sky); font-weight: 600; font-family: monospace; }
-.cmd-state { text-align: center; color: var(--muted); padding: 80px 0; font-size: .92rem; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.cmd-state.loading i { color: var(--accent); font-size: 1.5rem; animation: spin .8s linear infinite; }
-.cmd-state.error i { color: #f87171; font-size: 1.8rem; }
-.cmd-retry { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 999px; background: rgba(123,92,240,0.12); border: 1px solid var(--border-h); color: var(--accent2); font-family: 'Rubik', sans-serif; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background var(--dur-fast), transform var(--dur-fast); }
-.cmd-retry:hover { background: rgba(123,92,240,0.22); transform: translateY(-2px); }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ═══════════════════════ GIVEAWAY SECTION ═══════════════════════ */
-.giveaway-section { padding: 0 7% 100px; }
-.giveaway-showcase { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; position: relative; overflow: hidden; }
-.giveaway-showcase::before { content: ''; position: absolute; top: 0; right: 0; width: 420px; height: 420px; background: radial-gradient(circle, rgba(78,170,255,0.07) 0%, rgba(123,92,240,0.05) 50%, transparent 70%); pointer-events: none; }
-.giveaway-text h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 16px; line-height: 1.2; }
-.giveaway-text p { color: var(--muted2); line-height: 1.8; margin-bottom: 28px; font-size: .95rem; }
-.giveaway-features { display: flex; flex-direction: column; gap: 13px; }
-.gw-feat { display: flex; align-items: center; gap: 12px; color: var(--muted2); font-size: .9rem; }
-.gw-feat i { color: var(--sky); font-size: .9rem; width: 18px; text-align: center; flex-shrink: 0; }
-.giveaway-preview { background: rgba(123,92,240,0.06); border: 1px solid rgba(123,92,240,0.28); border-radius: var(--r-lg); padding: 24px; font-family: monospace; font-size: .85rem; position: relative; z-index: 1; }
-.gw-mock-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.gw-mock-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--grad-brand); display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; }
-.gw-mock-name { font-weight: 700; font-size: .9rem; color: var(--text); }
-.gw-mock-tag { color: var(--muted); font-size: .75rem; }
-.gw-mock-time { color: var(--muted); font-size: .72rem; margin-left: auto; }
-.gw-mock-prize { font-size: 1.2rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
-.gw-mock-info { color: var(--muted2); font-size: .82rem; line-height: 1.8; margin-bottom: 14px; }
-.gw-mock-info span { color: var(--sky); font-weight: 600; }
-.gw-mock-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--grad-brand); color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: .85rem; font-weight: 600; cursor: pointer; box-shadow: 0 3px 14px rgba(123,92,240,0.35); transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast); }
-.gw-mock-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(123,92,240,0.45); }
-.gw-mock-btn.left { background: rgba(255,255,255,0.08); box-shadow: none; }
+.val-gold { color: var(--gold); }
+.price-cta {
+    margin-top: 24px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--r-lg);
+    font-weight: 700;
+    font-size: .88rem;
+    width: 100%; justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    background: var(--grad-gold);
+    color: #0a0800;
+    border: none;
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+    box-shadow: 0 4px 20px rgba(232,185,74,0.3);
+}
+.price-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(232,185,74,0.45); }
 
 /* ═══════════════════════ SERVERS MARQUEE ═══════════════════════ */
-.servers-section { padding: 0 7% 100px; }
-
-.servers-label {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(123,92,240,0.08);
-    border: 1px solid var(--border-h);
-    color: var(--accent2);
-    padding: 5px 14px; border-radius: 999px;
-    font-size: .78rem; font-weight: 600;
-    margin-bottom: 32px;
-}
-.servers-label i { font-size: .72rem; }
-
-/* Marquee wrapper */
+.servers-wrap { padding: 0 0 100px; }
 .marquee-outer {
     overflow: hidden;
-    position: relative;
-    /* fade edges */
     mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
 }
@@ -286,532 +672,755 @@ section { position: relative; z-index: 1; }
     width: max-content;
     animation: marquee-scroll 40s linear infinite;
 }
-/* pause on hover */
-.marquee-outer:hover .marquee-track {
-    animation-play-state: paused;
-}
-@keyframes marquee-scroll {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
+.marquee-outer:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-/* Individual server card */
 .msrv-card {
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1px solid rgba(255,255,255,0.07);
     border-radius: 18px;
     padding: 12px 18px 12px 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-    min-width: 190px;
-    cursor: default;
-    position: relative;
-    overflow: hidden;
-    transition: border-color var(--dur-med), transform var(--dur-med), box-shadow var(--dur-med);
+    display: flex; align-items: center; gap: 12px;
+    flex-shrink: 0; min-width: 190px;
+    transition: border-color var(--dur-med), transform var(--dur-med);
 }
-.msrv-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% -10%, rgba(123,92,240,0.12), transparent 65%);
-    opacity: 0;
-    transition: opacity var(--dur-med);
-    pointer-events: none;
-}
-.msrv-card:hover {
-    border-color: rgba(78,170,255,0.42);
-    transform: translateY(-4px);
-    box-shadow: 0 14px 36px rgba(0,0,0,0.38);
-}
-.msrv-card:hover::before { opacity: 1; }
+.msrv-card:hover { border-color: rgba(123,92,240,0.35); transform: translateY(-3px); }
+.msrv-icon-wrap { position: relative; flex-shrink: 0; width: 44px; height: 44px; }
+.msrv-icon { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.1); background: var(--card2); display: block; }
+.msrv-icon-fallback { width: 44px; height: 44px; border-radius: 13px; background: var(--grad-brand); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 900; color: #fff; }
+.msrv-dot { position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; background: #22c55e; border: 2px solid var(--card); box-shadow: 0 0 6px rgba(34,197,94,0.55); }
+.msrv-name { font-weight: 700; font-size: .87rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; margin-bottom: 3px; display: block; }
+.msrv-members { display: flex; align-items: center; gap: 5px; color: var(--muted2); font-size: .74rem; }
+.msrv-members i { color: var(--accent2); font-size: .66rem; }
+.msrv-skel { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 12px 18px 12px 12px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 190px; }
+.msrv-skel-icon { width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
+.msrv-skel-text { display: flex; flex-direction: column; gap: 7px; }
+.msrv-skel-name { width: 100px; height: 11px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
+.msrv-skel-mem { width: 65px; height: 9px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
 
-.msrv-icon-wrap {
-    position: relative;
-    flex-shrink: 0;
-    width: 44px; height: 44px;
+/* ═══════════════════════ COMMANDS ═══════════════════════ */
+.cmd-section { padding: 0 7% 100px; }
+.search-box-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
+.search-inner { position: relative; width: 100%; max-width: 400px; }
+.search-inner i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
+.cmd-search { width: 100%; padding: 11px 16px 11px 40px; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; color: var(--text); font-family: 'Rubik', sans-serif; font-size: .9rem; outline: none; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.cmd-search::placeholder { color: var(--muted); }
+.cmd-search:focus { border-color: rgba(123,92,240,0.4); box-shadow: 0 0 0 3px rgba(123,92,240,0.12); }
+
+.cmd-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+.cmd-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); background: transparent; color: var(--muted2); font-family: 'Rubik', sans-serif; font-size: .83rem; font-weight: 600; cursor: pointer; transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast); }
+.cmd-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); }
+.cmd-tab.active { background: var(--text); border-color: transparent; color: var(--bg); }
+
+.cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cmd-card { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--r-xl); padding: 22px 24px; display: flex; align-items: flex-start; gap: 15px; opacity: 0; transform: translateY(14px); animation: card-in .38s var(--ease-out) forwards; transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med); }
+@keyframes card-in { to { opacity: 1; transform: translateY(0); } }
+.cmd-card:hover { transform: translateY(-4px); border-color: rgba(123,92,240,0.25); }
+.cmd-ico { flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; }
+.cmd-ico i { color: var(--muted2); font-size: 16px; }
+.cmd-card:hover .cmd-ico { background: rgba(123,92,240,0.12); }
+.cmd-card:hover .cmd-ico i { color: var(--text); }
+.cmd-body { flex: 1; }
+.cmd-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; margin-bottom: 7px; }
+.badge-admin { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+.badge-manage { background: rgba(232,185,74,0.1); color: var(--gold); border: 1px solid rgba(232,185,74,0.25); }
+.badge-premium { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,185,74,0.25); }
+.cmd-name { font-size: .92rem; font-weight: 700; margin-bottom: 5px; }
+.cmd-desc { color: var(--muted2); font-size: .85rem; line-height: 1.65; }
+.cmd-subs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+.cmd-sub { display: inline-block; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 2px 8px; font-size: .72rem; color: var(--muted2); font-weight: 600; font-family: monospace; }
+.cmd-state { text-align: center; color: var(--muted); padding: 80px 0; font-size: .92rem; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cmd-state.loading i { color: var(--accent); font-size: 1.5rem; animation: spin .8s linear infinite; }
+.cmd-state.error i { color: #f87171; font-size: 1.8rem; }
+.cmd-retry { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 999px; background: rgba(123,92,240,0.12); border: 1px solid var(--border-h); color: var(--accent2); font-family: 'Rubik', sans-serif; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background var(--dur-fast), transform var(--dur-fast); }
+.cmd-retry:hover { background: rgba(123,92,240,0.22); transform: translateY(-2px); }
+.cmd-count-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--muted2); padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; margin-bottom: 10px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ═══════════════════════ TEAM ═══════════════════════ */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
 }
-.msrv-icon {
-    width: 44px; height: 44px;
-    border-radius: 13px;
-    object-fit: cover;
-    border: 1.5px solid var(--border);
-    background: var(--card2);
-    display: block;
-    transition: border-color var(--dur-med);
+/* 1 dev → centered single card */
+.team-grid.count-1 { grid-template-columns: minmax(240px, 340px); justify-content: center; }
+/* 2 devs → side by side */
+.team-grid.count-2 { grid-template-columns: repeat(2, minmax(240px, 380px)); justify-content: center; }
+/* 3+ → auto fit */
+.team-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--r-xl);
+    padding: 36px;
+    text-align: center;
+    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
 }
-.msrv-card:hover .msrv-icon { border-color: rgba(78,170,255,0.5); }
-.msrv-icon-fallback {
-    width: 44px; height: 44px;
-    border-radius: 13px;
+.team-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); }
+.team-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
     background: var(--grad-brand);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; font-weight: 900; color: #fff;
-    border: 1.5px solid var(--border);
-    flex-shrink: 0;
-    transition: border-color var(--dur-med);
+    font-size: 2rem;
+    margin: 0 auto 16px;
+    border: 2px solid rgba(255,255,255,0.1);
 }
-.msrv-card:hover .msrv-icon-fallback { border-color: rgba(78,170,255,0.5); }
-.msrv-dot {
-    position: absolute;
-    bottom: 0px; right: 0px;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: #22c55e;
-    border: 2px solid var(--card);
-    box-shadow: 0 0 6px rgba(34,197,94,0.55);
-}
-.msrv-info { overflow: hidden; min-width: 0; }
-.msrv-name {
-    font-weight: 700;
-    font-size: .87rem;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 130px;
-    margin-bottom: 3px;
-    display: block;
-}
-.msrv-members {
-    display: flex; align-items: center; gap: 5px;
-    color: var(--muted2);
-    font-size: .74rem;
-    font-weight: 500;
-}
-.msrv-members i { color: var(--accent2); font-size: .66rem; }
+.team-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.team-name { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
+.team-role { color: var(--muted2); font-size: .82rem; margin-bottom: 12px; font-weight: 600; }
+.team-bio { color: var(--muted); font-size: .83rem; line-height: 1.65; margin-bottom: 20px; }
+.team-links { display: flex; justify-content: center; gap: 10px; }
+.team-link { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; color: var(--muted2); text-decoration: none; font-size: .85rem; transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
+.team-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
 
-/* Skeleton */
-.msrv-skel {
+/* Team skeleton */
+.team-skel-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 12px 18px 12px 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--r-xl);
+    padding: 36px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 12px;
-    flex-shrink: 0;
-    min-width: 190px;
 }
-.msrv-skel-icon {
-    width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+.team-skel-av {
+    width: 80px; height: 80px;
+    border-radius: 50%;
     background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%; animation: shimmer 1.6s infinite;
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+    margin-bottom: 4px;
 }
-.msrv-skel-text { display: flex; flex-direction: column; gap: 7px; }
-.msrv-skel-name {
-    width: 100px; height: 11px; border-radius: 6px;
+.team-skel-line {
+    height: 10px;
+    border-radius: 6px;
+    width: 100%;
     background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%; animation: shimmer 1.6s infinite;
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
 }
-.msrv-skel-mem {
-    width: 65px; height: 9px; border-radius: 6px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%; animation: shimmer 1.6s infinite;
-}
+.team-skel-line.w80 { width: 80%; }
+.team-skel-line.w55 { width: 55%; }
+.team-skel-line.w95 { width: 95%; }
+.team-skel-line.w70 { width: 70%; }
 
-/* Error state */
-.servers-error {
-    text-align: center; padding: 60px 0; color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: .9rem;
-}
-.servers-error i { color: #f87171; font-size: 1.8rem; }
+/* ═══════════════════════ FAQ ═══════════════════════ */
+.faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--r-lg); overflow: hidden; }
+.faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; background: none; border: none; color: var(--text); font-family: 'Rubik', sans-serif; font-size: .93rem; font-weight: 700; text-align: left; cursor: pointer; transition: background var(--dur-fast); }
+.faq-q:hover { background: rgba(255,255,255,0.03); }
+.faq-q i { color: var(--muted2); font-size: .8rem; transition: transform var(--dur-med); flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s var(--ease-out); }
+.faq-a-inner { padding: 0 24px 20px; color: var(--muted2); font-size: .88rem; line-height: 1.75; }
 
 /* ═══════════════════════ FOOTER ═══════════════════════ */
-footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center; border-top: 1px solid var(--border); }
-.footer-brand { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; display: inline-block; }
-.footer-tagline { color: var(--muted2); font-size: .88rem; margin-bottom: 32px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.footer-tagline i { color: #f87171; font-size: .8rem; }
-.footer-links { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-.footer-links a { color: var(--muted2); text-decoration: none; display: flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 500; transition: color var(--dur-fast), transform var(--dur-fast); }
-.footer-links a i { color: var(--accent); font-size: .82rem; }
-.footer-links a:hover { color: var(--text); transform: translateY(-2px); }
-.footer-sep { width: 100%; max-width: 480px; height: 1px; margin: 0 auto 26px; background: linear-gradient(90deg, transparent, var(--accent), var(--sky), transparent); opacity: .4; }
-.footer-copy { color: rgba(107,111,153,0.55); font-size: .78rem; }
+footer {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--r-xl);
+    margin: 0 7% 40px;
+    padding: 52px 60px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 60px;
+    align-items: start;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 12px; }
+.footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.15rem; }
+.footer-logo-box { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; }
+.footer-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+.footer-desc { color: var(--muted2); font-size: .85rem; line-height: 1.7; max-width: 280px; }
+.footer-social { display: flex; gap: 8px; margin-top: 4px; }
+.footer-social-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; color: var(--muted2); text-decoration: none; font-size: .85rem; transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
+.footer-social-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.footer-col h5 { font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a { color: var(--muted2); text-decoration: none; font-size: .86rem; font-weight: 500; transition: color var(--dur-fast); }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { grid-column: 1 / -1; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; }
+.footer-copy { color: var(--muted); font-size: .78rem; }
 .footer-copy a { color: var(--accent2); text-decoration: none; font-weight: 600; }
+.footer-version { color: var(--muted); font-size: .78rem; }
 
 /* ═══════════════════════ TOAST ═══════════════════════ */
 #toast { position: fixed; bottom: 28px; right: 28px; z-index: 9999; background: var(--card2); border: 1px solid var(--border-h); border-radius: var(--r-md); padding: 14px 18px; display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 500; box-shadow: 0 16px 40px rgba(0,0,0,0.4); transform: translateY(80px); opacity: 0; transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .35s; pointer-events: none; }
 #toast.show { transform: translateY(0); opacity: 1; }
 #toast i { color: var(--sky); font-size: 1rem; }
 
-/* ═══════════════════════ REDUCED MOTION ═══════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-    .mythx { animation: none; filter: none; }
-    .hero-pill i { animation: none; }
-    .marquee-track { animation: none !important; }
-}
+/* Skeletons */
+.skel { display: inline-block; width: 70px; height: 1.6rem; vertical-align: middle; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; border-radius: 6px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
-@media (max-width: 900px) {
-    .limits-grid { grid-template-columns: 1fr; max-width: 480px; }
-    .giveaway-showcase { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
-    .hiw-step:first-child { border-radius: var(--r-xl) var(--r-xl) 0 0; }
-    .hiw-step:last-child { border-radius: 0 0 var(--r-xl) var(--r-xl); }
-    .hiw-grid { grid-template-columns: 1fr; }
-    .hiw-step + .hiw-step { border-left: 1px solid var(--border); border-top: none; }
-    .hiw-step:not(:last-child)::after { display: none; }
+
+/* ── Tablet 1024px ── */
+@media (max-width: 1024px) {
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .hiw-steps { grid-template-columns: repeat(2, 1fr); }
+    .gw-grid   { grid-template-columns: 1fr; gap: 36px; }
+    .pricing-grid { max-width: 580px; }
+
+    footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+    .footer-brand  { grid-column: 1 / -1; }
+    .footer-bottom { grid-column: 1 / -1; flex-direction: column; gap: 8px; text-align: center; }
+
+    /* Give preview card room – float badges stay inside viewport */
+    .hero-preview { max-width: 320px; margin-left: auto; margin-right: auto; }
+    .float-badge.latency  { right: 8px;  top: -10px; }
+    .float-badge.commands { left: 8px; bottom: -10px; }
 }
+
+/* ── Mobile 768px ── */
 @media (max-width: 768px) {
-    nav ul { display: none; }
+
+    /* NAV */
+    nav { display: none; }
     .burger { display: flex; }
-    .btns { flex-direction: column; width: 100%; max-width: 290px; }
-    .btn { width: 100%; justify-content: center; }
-    .stat-card { min-width: 150px; flex: 1; }
-    .hero h1 { font-size: 2.5rem; }
-    .sec-title { font-size: 1.9rem; }
-    .cmd-tab { padding: 7px 13px; font-size: .8rem; }
-    .orb { display: none; }
-    body::before { background-size: 48px 48px; }
-    .feat-card:hover, .stat-card:hover, .cmd-card:hover { transform: none; box-shadow: none; }
-    .feat-card::before { display: none; }
-    .stats { gap: 10px; }
-    .stat-card { padding: 20px 18px; min-width: 140px; }
-    .stat-num { font-size: 1.6rem; }
-    .hero { padding: 110px 18px 60px; }
-    .hero-desc { font-size: .97rem; }
-    .giveaway-preview { display: none; }
-    .msrv-card { min-width: 160px; }
+    header { padding: 0 20px; }
+    .mob-menu { padding: 20px; gap: 4px; }
+
+    /* HERO — give enough top padding for the fixed header */
+    .hero {
+        padding: 88px 20px 52px;
+        min-height: auto;
+    }
+    .hero-pill {
+        font-size: .73rem;
+        padding: 5px 13px;
+        margin-bottom: 24px;
+    }
+    .hero h1 {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+        letter-spacing: -.5px;
+        line-height: 1.08;
+        margin-bottom: 16px;
+    }
+    .hero-desc {
+        font-size: .9rem;
+        line-height: 1.75;
+        margin-bottom: 28px;
+        max-width: 100%;
+    }
+
+    /* Buttons — stack vertically, full width */
+    .btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+    .btn { width: 100%; justify-content: center; padding: 12px 20px; }
+
+    /* Preview card — hide floating badges on mobile so nothing overflows */
+    .hero-preview {
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto 40px;
+        /* add horizontal padding so badges (if shown) don't clip */
+        padding: 0 8px;
+    }
+    /* Keep badges but tuck them fully inside the padded area */
+    .float-badge {
+        position: static;
+        display: inline-flex;
+        animation: none;
+        margin: 0;
+        font-size: .75rem;
+        padding: 6px 10px;
+    }
+    /* Show badges as a small row below the card on mobile */
+    .hero-preview-badges {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    /* Revert absolute positioning for both badges */
+    .float-badge.latency,
+    .float-badge.commands {
+        top: auto; right: auto;
+        bottom: auto; left: auto;
+    }
+
+    /* Stats — 2 columns grid, no flex wrap overflow */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        width: 100%;
+        padding: 0;
+    }
+    .stat-chip {
+        min-width: 0;
+        max-width: 100%;
+        flex: none;
+        padding: 16px 12px;
+    }
+    .stat-chip-num { font-size: 1.3rem; min-height: 1.6rem; }
+    .stat-chip-lbl { font-size: .71rem; }
+
+    /* SECTIONS */
+    .section-wrap { padding: 56px 20px; }
+    .section-title {
+        font-size: clamp(1.65rem, 7vw, 2.1rem);
+        letter-spacing: -.5px;
+        margin-bottom: 12px;
+    }
+    .section-sub { font-size: .87rem; margin-bottom: 36px; }
+
+    /* FEATURES */
+    .feat-grid { grid-template-columns: 1fr; gap: 12px; }
+    .feat-card  { padding: 24px 20px; border-radius: var(--r-lg); }
+
+    /* HOW IT WORKS */
+    .hiw-steps { grid-template-columns: 1fr; gap: 12px; }
+    .hiw-card  { padding: 24px 20px; border-radius: var(--r-lg); }
+
+    /* GIVEAWAY */
+    .gw-grid { grid-template-columns: 1fr; gap: 28px; }
+    .gw-mock { display: none; }
+    .gw-text h2 {
+        font-size: clamp(1.55rem, 6vw, 1.9rem);
+        letter-spacing: -.5px;
+    }
+    .gw-feats { gap: 10px; }
+    .gw-feat  { font-size: .85rem; }
+
+    /* PRICING */
+    .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
+    .price-card   { padding: 24px 20px; border-radius: var(--r-lg); }
+
+    /* SERVERS MARQUEE */
+    .servers-wrap { padding: 0 0 60px; }
+    .servers-wrap > div { padding: 0 20px; }
+    .msrv-card { min-width: 155px; }
+
+    /* COMMANDS */
+    .cmd-section { padding: 0 20px 60px; }
+    .cmd-tabs { gap: 6px; }
+    .cmd-tab  { padding: 6px 11px; font-size: .77rem; }
+    .cmd-grid { grid-template-columns: 1fr; gap: 10px; }
+    .cmd-card { padding: 16px; border-radius: var(--r-lg); }
+
+    /* TEAM */
+    .team-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 360px;
+    }
+    .team-card { padding: 28px 20px; }
+
+    /* FAQ */
+    .faq-list { gap: 8px; }
+    .faq-q    { padding: 15px 18px; font-size: .87rem; }
+    .faq-a-inner { padding: 0 18px 15px; font-size: .84rem; }
+
+    /* FOOTER */
+    footer {
+        margin: 0 16px 20px;
+        padding: 28px 20px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        border-radius: var(--r-lg);
+    }
+    .footer-brand  { grid-column: auto; }
+    .footer-desc   { max-width: 100%; }
+    .footer-bottom {
+        grid-column: auto;
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+    /* Disable all hover lifts (touch has no hover) */
+    .feat-card:hover,
+    .hiw-card:hover,
+    .cmd-card:hover,
+    .stat-chip:hover,
+    .price-card:hover,
+    .team-card:hover,
+    .msrv-card:hover,
+    .btn-primary:hover,
+    .btn-outline:hover { transform: none !important; box-shadow: none !important; }
+}
+
+/* ── Small phones 390px ── */
+@media (max-width: 390px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-preview { max-width: 100%; padding: 0; }
+    .hero-preview-badges { justify-content: center; }
+    .stats-row { gap: 8px; }
+    .stat-chip { padding: 13px 8px; }
+    .stat-chip-num { font-size: 1.15rem; }
+    .stat-chip-lbl { font-size: .67rem; }
+    .section-title { font-size: 1.6rem; }
+    .cmd-tab { padding: 5px 9px; font-size: .73rem; }
+    footer { margin: 0 12px 16px; padding: 24px 16px; }
+    #toast { bottom: 16px; right: 12px; left: 12px; font-size: .82rem; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    .marquee-track { animation: none !important; }
+    .mythx { animation: none; }
 }
 </style>
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to main content</a>
-
-<div class="orb-wrap" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-</div>
+<div class="bg-gradient" aria-hidden="true"></div>
 
 <!-- ══════════════ HEADER ══════════════ -->
 <header id="hdr" role="banner">
-    <a href="#" class="logo" aria-label="Mythx - Home">
-        <div class="logo-box"><img src="logo.png" alt="Mythx Logo" width="36" height="36"></div>
-        <span class="mythx" aria-hidden="true">Mythx</span>
+    <a href="#" class="logo" aria-label="Mythx Home">
+        <div class="logo-box"><img src="logo.png" alt="Mythx Logo" width="34" height="34"></div>
+        <span class="mythx">Mythx</span>
     </a>
     <nav aria-label="Main navigation">
-        <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#howitworks">How it Works</a></li>
-            <li><a href="#commands">Commands</a></li>
-            <li><a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener noreferrer">Support</a></li>
-            <li>
-                <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
-                   target="_blank" rel="noopener noreferrer" class="nav-btn">
-                    <i class="fa-brands fa-discord" aria-hidden="true"></i> Add Bot
-                </a>
-            </li>
-        </ul>
+        <a href="#" class="nav-active">Home</a>
+        <a href="#commands">Commands</a>
+        <a href="#about">About</a>
+        <a href="https://purehurr.github.io/Mythx-Legal/privacy-policy" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
+           target="_blank" rel="noopener noreferrer" class="nav-invite">
+            <i class="fa-brands fa-discord" aria-hidden="true"></i> Invite
+        </a>
     </nav>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobMenu" aria-label="Toggle navigation menu">
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Toggle menu">
         <span></span><span></span><span></span>
     </button>
 </header>
 
-<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Mobile navigation">
+<div class="mob-menu" id="mobMenu">
+    <a href="#" onclick="closeMenu()">Home</a>
     <a href="#features" onclick="closeMenu()">Features</a>
-    <a href="#howitworks" onclick="closeMenu()">How it Works</a>
     <a href="#commands" onclick="closeMenu()">Commands</a>
-    <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener noreferrer">Support</a>
-    <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
-       target="_blank" rel="noopener noreferrer"
-       style="background:var(--grad-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
-        <i class="fa-brands fa-discord" style="-webkit-text-fill-color:var(--sky)" aria-hidden="true"></i> Add Bot
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener">Support</a>
+    <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i> Invite Bot
     </a>
 </div>
 
-<!-- ══════════════ MAIN ══════════════ -->
 <main id="main">
 
 <!-- ══════════════ HERO ══════════════ -->
 <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero-pill" aria-hidden="true">
-        <i class="fa-solid fa-handshake"></i>
-        Trusted by Hundreds of Servers
+    <div class="hero-pill">
+        <i class="fa-solid fa-star" aria-hidden="true"></i>
+        Trusted by hundreds of servers
     </div>
-    <h1 id="hero-heading" class="syne">
-        <span class="mythx">Mythx</span> — The Ultimate Bot<br>For Your Server
+    <h1 id="hero-heading">
+        <span>Meet <span class="mythx">Mythx</span></span>
+        <span>The ultimate</span>
+        <span>Discord bot</span>
     </h1>
     <p class="hero-desc">
-        Copy emojis &amp; stickers, run giveaways, protect your community, and unlock
-        unlimited power with Premium — all from one intelligent Discord bot.
+        Mythx is a powerful Discord bot for modern communities. Copy emojis &amp; stickers, run giveaways, protect your server — beautifully designed and always online.
     </p>
     <div class="btns">
         <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
            target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <i class="fa-brands fa-discord" aria-hidden="true"></i>
-            Add to Discord
+            <i class="fa-brands fa-discord" aria-hidden="true"></i> Add to Discord
         </a>
         <a href="#features" class="btn btn-outline">
-            <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
-            Explore Features
+            <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Explore Features
         </a>
     </div>
 
-    <div class="stats" role="list" aria-label="Bot statistics">
-        <div class="stat-card" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-server"></i></div>
-            <div class="stat-num" id="serverCount"><span class="skel" aria-label="Loading..."></span></div>
-            <div class="stat-lbl">Servers</div>
+    <!-- Bot preview card -->
+    <div class="hero-preview">
+        <div class="float-badge latency">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            <div>
+                <div style="font-size:.68rem;color:var(--muted);font-weight:500;">Latency</div>
+                <div class="float-val">42ms</div>
+            </div>
         </div>
-        <div class="stat-card" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
-            <div class="stat-num" id="userCount"><span class="skel" aria-label="Loading..."></span></div>
-            <div class="stat-lbl">Total Users</div>
+        <div class="preview-card">
+            <div class="preview-logo">
+                <img src="logo.png" alt="Mythx" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-brands fa-discord\'></i>'">
+            </div>
+            <div class="preview-name"><span class="mythx">Mythx</span></div>
+            <div class="preview-status">
+                <div class="preview-dot"></div>
+                Online &amp; Ready
+            </div>
         </div>
-        <div class="stat-card" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-face-smile"></i></div>
-            <div class="stat-num" id="emojiCount"><span class="skel" aria-label="Loading..."></span></div>
-            <div class="stat-lbl">Emojis Created</div>
+        <div class="float-badge commands">
+            <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+            <div>
+                <div style="font-size:.68rem;color:var(--muted);font-weight:500;">Commands</div>
+                <div class="float-val" id="cmdFloatCount">20+</div>
+            </div>
         </div>
-        <div class="stat-card" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-note-sticky"></i></div>
-            <div class="stat-num" id="stickerCount"><span class="skel" aria-label="Loading..."></span></div>
-            <div class="stat-lbl">Stickers Created</div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row" role="list" aria-label="Bot statistics">
+        <div class="stat-chip" role="listitem">
+            <div class="stat-chip-num" id="serverCount"><span class="skel"></span></div>
+            <div class="stat-chip-lbl">Servers</div>
         </div>
-        <div class="stat-card" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-gift"></i></div>
-            <div class="stat-num" id="giveawayCount"><span class="skel" aria-label="Loading..."></span></div>
-            <div class="stat-lbl">Giveaways Hosted</div>
+        <div class="stat-chip" role="listitem">
+            <div class="stat-chip-num" id="userCount"><span class="skel"></span></div>
+            <div class="stat-chip-lbl">Total Users</div>
         </div>
-        <div class="stat-card featured" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
-            <div class="stat-num" id="totalCount"><span class="skel" aria-label="Loading..."></span></div>
-            <div class="stat-lbl">Total Contributions</div>
+        <div class="stat-chip feat" role="listitem">
+            <div class="stat-chip-num" id="emojiCount"><span class="skel"></span></div>
+            <div class="stat-chip-lbl">Emojis Created</div>
         </div>
-        <div class="stat-card" role="listitem">
-            <div class="stat-icon-box" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></div>
-            <div class="stat-num">99.9%</div>
-            <div class="stat-lbl">Uptime</div>
+        <div class="stat-chip" role="listitem">
+            <div class="stat-chip-num" id="stickerCount"><span class="skel"></span></div>
+            <div class="stat-chip-lbl">Stickers Created</div>
+        </div>
+        <div class="stat-chip" role="listitem">
+            <div class="stat-chip-num" id="giveawayCount"><span class="skel"></span></div>
+            <div class="stat-chip-lbl">Giveaways Hosted</div>
+        </div>
+        <div class="stat-chip" role="listitem">
+            <div class="stat-chip-num">99.9%</div>
+            <div class="stat-chip-lbl">Uptime</div>
         </div>
     </div>
 </section>
 
 <!-- ══════════════ FEATURES ══════════════ -->
-<section class="features" id="features" aria-labelledby="features-heading">
-    <div class="feat-header">
-        <div class="sec-eyebrow" aria-hidden="true">Why Choose Us?</div>
-        <h2 id="features-heading" class="sec-title syne">Everything Your Server <span class="mythx">Needs</span></h2>
-    </div>
+<section class="section-wrap" id="features" aria-labelledby="feat-heading">
+    <div class="section-label">Features</div>
+    <h2 id="feat-heading" class="section-title">Everything your server needs</h2>
+    <p class="section-sub">Carefully crafted modules that work together seamlessly. Every command, every interaction — refined.</p>
     <div class="feat-grid">
         <div class="feat-card">
-            <div class="feat-icon" aria-hidden="true"><i class="fa-solid fa-face-smile"></i></div>
+            <div class="feat-icon-wrap"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
             <h3>Emoji &amp; Sticker Management</h3>
-            <p>Copy emojis and stickers from any server with automatic compression, name transliteration for Arabic, and smart size optimization for Discord limits.</p>
+            <p>Copy emojis and stickers from any server with automatic compression, Arabic name transliteration, and smart size optimization.</p>
         </div>
         <div class="feat-card">
-            <div class="feat-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="feat-icon-wrap"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
             <h3>Smart Protection System</h3>
-            <p>Automatically detect spam, duplicate content, and abuse with intelligent moderation that keeps your community safe around the clock.</p>
+            <p>Auto-detect spam, duplicate content, and abuse. Intelligent moderation keeps your community safe around the clock.</p>
         </div>
         <div class="feat-card">
-            <div class="feat-icon" aria-hidden="true"><i class="fa-solid fa-gift"></i></div>
-            <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Feature</div>
+            <div class="feat-icon-wrap"><i class="fa-solid fa-gift" aria-hidden="true"></i></div>
+            <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> Feature</div>
             <h3>Advanced Giveaway System</h3>
-            <p>Run professional giveaways with custom duration, winner count, images, descriptions, and required-server entry conditions. Edit or reroll at any time.</p>
+            <p>Run professional giveaways with custom duration, winner count, images, and required-server conditions. Edit or reroll anytime.</p>
         </div>
         <div class="feat-card">
-            <div class="feat-icon" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
-            <div class="feat-badge feat-badge-premium"><i class="fa-solid fa-crown" aria-hidden="true"></i> Premium</div>
+            <div class="feat-icon-wrap"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
+            <div class="feat-badge feat-badge-premium"><i class="fa-solid fa-crown"></i> Premium</div>
             <h3>Unlimited Premium Features</h3>
-            <p>Unlock unlimited emoji, sticker, and image copies per week. Activate with a license key directly through the bot's intuitive panel.</p>
+            <p>Unlock unlimited emoji, sticker, and image copies. Activate instantly with a license key through the bot's panel.</p>
         </div>
         <div class="feat-card">
-            <div class="feat-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></div>
+            <div class="feat-icon-wrap"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h3>Deep Customization</h3>
-            <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique style and workflow.</p>
+            <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique workflow.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
+            <h3>99.9% Uptime</h3>
+            <p>Hosted on reliable infrastructure. Mythx stays online so your server never misses a beat, day or night.</p>
         </div>
     </div>
 </section>
 
 <!-- ══════════════ HOW IT WORKS ══════════════ -->
-<section class="howitworks" id="howitworks" aria-labelledby="hiw-heading">
-    <div style="text-align:center;margin-bottom:56px;">
-        <div class="sec-eyebrow" aria-hidden="true">Simple Setup</div>
-        <h2 id="hiw-heading" class="sec-title syne">Get Started in <span class="mythx">Minutes</span></h2>
-    </div>
-    <ol class="hiw-grid" aria-label="Setup steps">
-        <li class="hiw-step">
-            <div class="hiw-num" aria-hidden="true">01</div>
-            <i class="fa-brands fa-discord" aria-hidden="true"></i>
+<section class="section-wrap" id="howitworks" aria-labelledby="hiw-heading">
+    <div class="section-label">Simple Setup</div>
+    <h2 id="hiw-heading" class="section-title">Get started in <span class="mythx">minutes</span></h2>
+    <p class="section-sub">Four simple steps to take your Discord server to the next level.</p>
+    <div class="hiw-steps">
+        <div class="hiw-card">
+            <div class="hiw-num">Step 01</div>
+            <div class="hiw-ico"><i class="fa-brands fa-discord" aria-hidden="true"></i></div>
             <h4>Add the Bot</h4>
-            <p>Click "Add to Discord" and authorize Mythx to your server with the required permissions.</p>
-        </li>
-        <li class="hiw-step">
-            <div class="hiw-num" aria-hidden="true">02</div>
-            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <p>Click "Add to Discord" and authorize Mythx with the required permissions.</p>
+        </div>
+        <div class="hiw-card">
+            <div class="hiw-num">Step 02</div>
+            <div class="hiw-ico"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h4>Set Your Channel</h4>
             <p>Use <code>/setchannel</code> to pick where the bot listens and posts.</p>
-        </li>
-        <li class="hiw-step">
-            <div class="hiw-num" aria-hidden="true">03</div>
-            <i class="fa-solid fa-face-smile" aria-hidden="true"></i>
+        </div>
+        <div class="hiw-card">
+            <div class="hiw-num">Step 03</div>
+            <div class="hiw-ico"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
             <h4>Start Copying</h4>
-            <p>Send any emoji, sticker, or image in the channel — buttons appear to add them instantly.</p>
-        </li>
-        <li class="hiw-step">
-            <div class="hiw-num" aria-hidden="true">04</div>
-            <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+            <p>Send any emoji, sticker, or image — buttons appear to add them instantly.</p>
+        </div>
+        <div class="hiw-card">
+            <div class="hiw-num">Step 04</div>
+            <div class="hiw-ico"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
             <h4>Go Premium (Optional)</h4>
             <p>Activate a license key via <code>/premium</code> to remove all limits.</p>
-        </li>
-    </ol>
-</section>
-
-<!-- ══════════════ GIVEAWAY SECTION ══════════════ -->
-<section class="giveaway-section" id="giveaways" aria-labelledby="gw-heading">
-    <div style="text-align:center;margin-bottom:48px;">
-        <div class="sec-eyebrow" aria-hidden="true">Built-In System</div>
-        <h2 id="gw-heading" class="sec-title syne">Powerful <span class="mythx">Giveaways</span></h2>
-    </div>
-    <div class="giveaway-showcase">
-        <div class="giveaway-text">
-            <h2>Run <span class="mythx">Fair &amp; Exciting</span> Giveaways</h2>
-            <p>Mythx has a full-featured giveaway engine built in. Create, edit, end, and reroll giveaways — with optional images, descriptions, server-join requirements, and live entry tracking.</p>
-            <div class="giveaway-features" role="list">
-                <div class="gw-feat" role="listitem"><i class="fa-solid fa-clock" aria-hidden="true"></i> Flexible duration: seconds, minutes, hours, days, weeks, months</div>
-                <div class="gw-feat" role="listitem"><i class="fa-solid fa-users" aria-hidden="true"></i> Up to 20 winners per giveaway</div>
-                <div class="gw-feat" role="listitem"><i class="fa-solid fa-lock" aria-hidden="true"></i> Required-server membership gate</div>
-                <div class="gw-feat" role="listitem"><i class="fa-solid fa-image" aria-hidden="true"></i> Attach images via URL or file upload</div>
-                <div class="gw-feat" role="listitem"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit prize, duration, winners any time</div>
-                <div class="gw-feat" role="listitem"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Instant reroll for ended giveaways</div>
-            </div>
-        </div>
-        <div class="giveaway-preview" aria-label="Giveaway demo preview" role="region">
-            <div class="gw-mock-header">
-                <div class="gw-mock-avatar" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
-                <div>
-                    <div class="gw-mock-name">Mythx <span style="background:var(--accent);color:#fff;font-size:.65rem;padding:1px 5px;border-radius:4px;font-family:sans-serif;">BOT</span></div>
-                    <div class="gw-mock-tag">Today at 3:00 PM</div>
-                </div>
-                <div class="gw-mock-time">🎉 Giveaway</div>
-            </div>
-            <div class="gw-mock-prize">🎁 Nitro Classic (1 Month)</div>
-            <div class="gw-mock-info">
-                A special giveaway for our community!<br><br>
-                Winners: <span>1</span><br>
-                Entries: <span id="mockEntries">0</span><br>
-                Ends <span id="mockTimer">in 2 days</span>
-            </div>
-            <button class="gw-mock-btn" id="gwMockBtn" onclick="mockJoin()" aria-label="Enter giveaway demo">
-                <i class="fa-solid fa-ticket" aria-hidden="true"></i> Enter
-            </button>
         </div>
     </div>
 </section>
 
-<!-- ══════════════ LIMITS / PRICING ══════════════ -->
-<section class="limits" id="premium" aria-labelledby="pricing-heading">
-    <div style="text-align:center;margin-bottom:56px;">
-        <div class="sec-eyebrow" aria-hidden="true">Plans</div>
-        <h2 id="pricing-heading" class="sec-title syne">Free vs <span class="mythx">Premium</span></h2>
-    </div>
-    <div class="limits-grid">
-        <div class="limit-card" aria-labelledby="free-plan-name">
-            <div class="limit-tier">
-                <div class="limit-tier-icon free-icon" aria-hidden="true"><i class="fa-solid fa-ghost"></i></div>
-                <div class="limit-tier-name free-name" id="free-plan-name">Free</div>
+<!-- ══════════════ GIVEAWAYS ══════════════ -->
+<section class="section-wrap" id="giveaways" aria-labelledby="gw-heading">
+    <div class="gw-grid">
+        <div class="gw-text">
+            <div class="section-label" style="text-align:left;">Built-In System</div>
+            <h2 id="gw-heading">Run <span class="mythx">fair &amp; exciting</span> giveaways</h2>
+            <p>Mythx has a full-featured giveaway engine built in. Create, edit, end, and reroll with optional images, server-join requirements, and live entry tracking.</p>
+            <div class="gw-feats">
+                <div class="gw-feat"><i class="fa-solid fa-clock" aria-hidden="true"></i> Flexible duration: seconds to months</div>
+                <div class="gw-feat"><i class="fa-solid fa-users" aria-hidden="true"></i> Up to 20 winners per giveaway</div>
+                <div class="gw-feat"><i class="fa-solid fa-lock" aria-hidden="true"></i> Required-server membership gate</div>
+                <div class="gw-feat"><i class="fa-solid fa-image" aria-hidden="true"></i> Attach images via URL or file upload</div>
+                <div class="gw-feat"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit prize, duration, winners any time</div>
+                <div class="gw-feat"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Instant reroll for ended giveaways</div>
             </div>
-            <dl class="limit-rows">
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Emojis / week</dt>
-                    <dd class="limit-row-value val-free">30</dd>
+        </div>
+        <div class="gw-mock" aria-label="Giveaway preview" role="region">
+            <div class="gw-mock-top">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+                <span class="gw-mock-channel">#giveaways</span>
+            </div>
+            <div class="gw-mock-body">
+                <div class="gw-mock-av">🤖</div>
+                <div class="gw-mock-content">
+                    <div class="gw-mock-header-row">
+                        <span class="gw-mock-bot">Mythx</span>
+                        <span class="gw-mock-botbadge">BOT</span>
+                        <span class="gw-mock-ts">Today at 3:00 PM</span>
+                    </div>
+                    <div class="gw-embed">
+                        <div class="gw-embed-inner">
+                            <div class="gw-embed-title">🎁 Nitro Classic (1 Month)</div>
+                            <div class="gw-embed-field">
+                                A special giveaway for our community!<br><br>
+                                Winners: <span>1</span><br>
+                                Entries: <span id="mockEntries">0</span><br>
+                                Ends <span>in 2 days</span>
+                            </div>
+                            <button class="gw-enter-btn" id="gwMockBtn" onclick="mockJoin()">
+                                <i class="fa-solid fa-ticket" aria-hidden="true"></i> Enter Giveaway
+                            </button>
+                        </div>
+                        <div class="gw-embed-footer">
+                            <span>Powered by Mythx</span>
+                            <span>🎉 Giveaway</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Stickers / 14 days</dt>
-                    <dd class="limit-row-value val-free">3</dd>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ PRICING ══════════════ -->
+<section class="section-wrap" id="premium" aria-labelledby="pricing-heading">
+    <div class="section-label">Plans</div>
+    <h2 id="pricing-heading" class="section-title">Free vs <span class="mythx">Premium</span></h2>
+    <p class="section-sub">Start free, upgrade when you need more power.</p>
+    <div class="pricing-grid">
+        <div class="price-card" aria-labelledby="free-name">
+            <div class="price-tier">
+                <div class="price-tier-icon tier-free"><i class="fa-solid fa-ghost" aria-hidden="true"></i></div>
+                <div class="price-tier-name name-free" id="free-name">Free</div>
+            </div>
+            <dl class="price-rows">
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Emojis / week</dt>
+                    <dd class="price-row-val val-free">30</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-image" aria-hidden="true"></i> Images / 14 days</dt>
-                    <dd class="limit-row-value val-free">5</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Stickers / 14 days</dt>
+                    <dd class="price-row-val val-free">3</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-gift" aria-hidden="true"></i> Giveaways</dt>
-                    <dd class="limit-row-value val-inf">Unlimited</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-image" aria-hidden="true"></i> Images / 14 days</dt>
+                    <dd class="price-row-val val-free">5</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Live dashboard</dt>
-                    <dd class="limit-row-value val-free">✓</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-gift" aria-hidden="true"></i> Giveaways</dt>
+                    <dd class="price-row-val val-inf">Unlimited</dd>
+                </div>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Live dashboard</dt>
+                    <dd class="price-row-val val-free">✓</dd>
                 </div>
             </dl>
         </div>
-        <div class="limit-card premium-card" aria-labelledby="prem-plan-name">
-            <div class="limit-tier">
-                <div class="limit-tier-icon prem-icon" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
-                <div class="limit-tier-name prem-name" id="prem-plan-name">Premium</div>
+        <div class="price-card premium" aria-labelledby="prem-name">
+            <div class="price-tier">
+                <div class="price-tier-icon tier-prem"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
+                <div class="price-tier-name name-prem" id="prem-name">Premium</div>
             </div>
-            <dl class="limit-rows">
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Emojis</dt>
-                    <dd class="limit-row-value val-inf">Unlimited ∞</dd>
+            <dl class="price-rows">
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Emojis</dt>
+                    <dd class="price-row-val val-gold">Unlimited ∞</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Stickers</dt>
-                    <dd class="limit-row-value val-inf">Unlimited ∞</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Stickers</dt>
+                    <dd class="price-row-val val-gold">Unlimited ∞</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-image" aria-hidden="true"></i> Images</dt>
-                    <dd class="limit-row-value val-inf">Unlimited ∞</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-image" aria-hidden="true"></i> Images</dt>
+                    <dd class="price-row-val val-gold">Unlimited ∞</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-gift" aria-hidden="true"></i> Giveaways</dt>
-                    <dd class="limit-row-value val-inf">Unlimited ∞</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-gift" aria-hidden="true"></i> Giveaways</dt>
+                    <dd class="price-row-val val-gold">Unlimited ∞</dd>
                 </div>
-                <div class="limit-row">
-                    <dt class="limit-row-label"><i class="fa-solid fa-key" aria-hidden="true"></i> License key activation</dt>
-                    <dd class="limit-row-value val-prem">✓</dd>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-key" aria-hidden="true"></i> License key activation</dt>
+                    <dd class="price-row-val val-gold">✓</dd>
                 </div>
             </dl>
-            <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener noreferrer" class="limit-cta">
+            <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener noreferrer" class="price-cta">
                 <i class="fa-brands fa-discord" aria-hidden="true"></i> Get Premium via Support
             </a>
         </div>
     </div>
 </section>
 
-<!-- ══════════════ SERVERS — SINGLE ROW MARQUEE ══════════════ -->
-<section class="servers-section" id="servers" aria-labelledby="servers-heading">
-    <div style="text-align:center;margin-bottom:48px;">
-        <div class="sec-eyebrow" aria-hidden="true">Our Community</div>
-        <h2 id="servers-heading" class="sec-title syne">Servers Using <span class="mythx">Mythx</span></h2>
-        <div style="display:flex;justify-content:center;margin-top:-28px;">
-            <span class="servers-label" id="serversCountLabel" style="display:none;">
-                <i class="fa-solid fa-server" aria-hidden="true"></i>
-                <span id="serversCountText">0 servers</span>
-            </span>
-        </div>
+<!-- ══════════════ SERVERS MARQUEE ══════════════ -->
+<section class="servers-wrap" id="servers" aria-labelledby="servers-heading">
+    <div style="text-align:center;margin-bottom:48px;padding:0 7%;">
+        <div class="section-label">Our Community</div>
+        <h2 id="servers-heading" class="section-title">Servers using <span class="mythx">Mythx</span></h2>
     </div>
-
-    <!-- Single marquee row filled by JS -->
-    <div class="marquee-outer" id="serversMarquee" aria-label="Servers using Mythx" role="region">
-        <!-- skeletons shown while loading -->
-    </div>
+    <div class="marquee-outer" id="serversMarquee" aria-label="Servers using Mythx" role="region"></div>
 </section>
 
 <!-- ══════════════ COMMANDS ══════════════ -->
-<section class="commands" id="commands" aria-labelledby="commands-heading">
-    <div class="cmd-header">
-        <div class="sec-eyebrow" aria-hidden="true">Slash Commands</div>
-        <h2 id="commands-heading" class="sec-title syne">Bot <span class="mythx">Commands</span></h2>
-        <div style="text-align:center;">
-            <span class="cmd-count-badge" id="totalCmdBadge" style="display:none;" aria-live="polite">
-                <i class="fa-solid fa-terminal" aria-hidden="true"></i>
-                <span id="totalCmdCount">0</span> commands available
-            </span>
-        </div>
+<section class="cmd-section" id="commands" aria-labelledby="commands-heading">
+    <div class="section-label">Slash Commands</div>
+    <h2 id="commands-heading" class="section-title">Bot <span class="mythx">commands</span></h2>
+    <div style="text-align:center;margin-bottom:32px;">
+        <span class="cmd-count-badge" id="totalCmdBadge" style="display:none;" aria-live="polite">
+            <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+            <span id="totalCmdCount">0</span> commands available
+        </span>
     </div>
-    <div class="search-wrap">
+    <div class="search-box-wrap">
         <div class="search-inner">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" class="cmd-search" id="cmdSearch"
-                   placeholder="Search commands…"
-                   aria-label="Search commands"
-                   oninput="onSearch(this.value)" autocomplete="off">
+            <input type="search" class="cmd-search" id="cmdSearch" placeholder="Search commands…" aria-label="Search commands" oninput="onSearch(this.value)" autocomplete="off">
         </div>
     </div>
     <div class="cmd-tabs" id="cmdTabs" role="tablist" aria-label="Command categories"></div>
@@ -823,36 +1432,99 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
     </div>
 </section>
 
+<!-- ══════════════ ABOUT / TEAM ══════════════ -->
+<section class="section-wrap" id="about" aria-labelledby="about-heading">
+    <div class="section-label">About</div>
+    <h2 id="about-heading" class="section-title">The team behind <span class="mythx">Mythx</span></h2>
+    <p class="section-sub">Built with care by developers who love Discord communities.</p>
+    <div class="team-grid" id="teamGrid">
+        <!-- Loaded from developers.json -->
+        <div class="team-skel-card"><div class="team-skel-av"></div><div class="team-skel-line w80"></div><div class="team-skel-line w55"></div><div class="team-skel-line w95"></div><div class="team-skel-line w70"></div></div>
+        <div class="team-skel-card"><div class="team-skel-av"></div><div class="team-skel-line w80"></div><div class="team-skel-line w55"></div><div class="team-skel-line w95"></div><div class="team-skel-line w70"></div></div>
+    </div>
+</section>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section class="section-wrap" id="faq" aria-labelledby="faq-heading">
+    <div class="section-label">FAQ</div>
+    <h2 id="faq-heading" class="section-title">Questions answered</h2>
+    <p class="section-sub">Everything you need to know about Mythx.</p>
+    <div class="faq-list">
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+                Is Mythx free to use?
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Yes! Mythx is completely free to use with generous limits. You can upgrade to Premium for unlimited features via our support server.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+                How do I get Premium?
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Join our support server at discord.gg/sfdRGj7Gqr and ask about Premium. You'll receive a license key to activate via the <code>/premium</code> command.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+                Can I copy emojis from any server?
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Yes, Mythx can copy emojis and stickers from any server where you can see them. The bot handles compression and formatting automatically.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+                What permissions does Mythx need?
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Mythx needs Manage Emojis &amp; Stickers, Send Messages, Embed Links, and Read Message History permissions to function correctly.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+                How do giveaways work?
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Use <code>/giveaway start</code> to create a giveaway. Set the prize, duration, and number of winners. Users react to enter, and Mythx picks winners automatically when time's up.</div></div>
+        </div>
+    </div>
+</section>
+
 </main>
 
 <!-- ══════════════ FOOTER ══════════════ -->
 <footer role="contentinfo">
-    <div class="footer-brand"><span class="mythx">Mythx</span></div>
-    <div class="footer-tagline">
-        <i class="fa-solid fa-heart" aria-hidden="true"></i>
-        Built with care by the
-        <a href="https://lunar-team.vercel.app/" target="_blank" rel="noopener noreferrer"
-           style="color:var(--accent2);text-decoration:none;font-weight:600;">Lunar Team</a>
+    <div class="footer-brand">
+        <a href="#" class="footer-logo">
+            <div class="footer-logo-box"><img src="logo.png" alt="Mythx" width="30" height="30"></div>
+            <span class="mythx">Mythx</span>
+        </a>
+        <p class="footer-desc">Mythx is a powerful Discord bot for modern communities. Emojis, stickers, giveaways — all in one.</p>
+        <div class="footer-social">
+            <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Discord">
+                <i class="fa-brands fa-discord" aria-hidden="true"></i>
+            </a>
+        </div>
     </div>
-    <nav class="footer-links" aria-label="Footer links">
-        <a href="https://purehurr.github.io/Mythx-Legal/terms-of-service" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-file-contract" aria-hidden="true"></i> Terms of Service
-        </a>
-        <a href="https://purehurr.github.io/Mythx-Legal/privacy-policy" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy Policy
-        </a>
-        <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-discord" aria-hidden="true"></i> Support Server
-        </a>
-        <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-robot" aria-hidden="true"></i> Invite Bot
-        </a>
-    </nav>
-    <div class="footer-sep" role="separator"></div>
-    <p class="footer-copy">
-        &copy; 2025 <a href="https://lunar-team.vercel.app/" target="_blank" rel="noopener noreferrer">Mythx</a>.
-        All rights reserved.
-    </p>
+    <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#commands">Commands</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="https://purehurr.github.io/Mythx-Legal/privacy-policy" target="_blank" rel="noopener">Privacy</a></li>
+        </ul>
+    </div>
+    <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+            <li><a href="https://discord.com/oauth2/authorize?client_id=968927186490884116" target="_blank" rel="noopener">Invite Bot</a></li>
+            <li><a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener">Support Server</a></li>
+            <li><a href="https://purehurr.github.io/Mythx-Legal/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></li>
+        </ul>
+    </div>
+    <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2025 <a href="https://lunar-team.vercel.app/" target="_blank" rel="noopener">Mythx</a>. All rights reserved.</p>
+        <span class="footer-version">v1.0 · 99.9% uptime</span>
+    </div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite" aria-atomic="true">
@@ -861,18 +1533,18 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
 </div>
 
 <script>
-/* ════════════ HEADER SCROLL ════════════ */
+/* ═══ HEADER SCROLL ═══ */
 window.addEventListener('scroll', () => {
     document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
 }, { passive: true });
 
-/* ════════════ MOBILE MENU ════════════ */
+/* ═══ MOBILE MENU ═══ */
 function toggleMenu() {
-    const burger  = document.getElementById('burger');
-    const mobMenu = document.getElementById('mobMenu');
-    const isOpen  = burger.classList.toggle('open');
-    mobMenu.classList.toggle('open', isOpen);
-    burger.setAttribute('aria-expanded', isOpen);
+    const b = document.getElementById('burger');
+    const m = document.getElementById('mobMenu');
+    const open = b.classList.toggle('open');
+    m.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open);
 }
 function closeMenu() {
     document.getElementById('burger').classList.remove('open');
@@ -882,7 +1554,7 @@ function closeMenu() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 document.getElementById('burger').addEventListener('click', toggleMenu);
 
-/* ════════════ TOAST ════════════ */
+/* ═══ TOAST ═══ */
 let toastTimer;
 function showToast(msg) {
     const el = document.getElementById('toast');
@@ -892,29 +1564,37 @@ function showToast(msg) {
     toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-/* ════════════ MOCK GIVEAWAY ════════════ */
+/* ═══ MOCK GIVEAWAY ═══ */
 let mockCount = 0;
 function mockJoin() {
     mockCount++;
-    const btn = document.getElementById('gwMockBtn');
     const joined = mockCount % 2 === 1;
     document.getElementById('mockEntries').textContent = mockCount;
-    btn.classList.toggle('left', joined);
+    const btn = document.getElementById('gwMockBtn');
     btn.innerHTML = joined
-        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i> Leave'
-        : '<i class="fa-solid fa-ticket" aria-hidden="true"></i> Enter';
-    btn.setAttribute('aria-label', joined ? 'Leave giveaway demo' : 'Enter giveaway demo');
-    showToast(joined ? 'Entered giveaway!' : 'Left giveaway.');
+        ? '<i class="fa-solid fa-xmark"></i> Leave Giveaway'
+        : '<i class="fa-solid fa-ticket"></i> Enter Giveaway';
+    showToast(joined ? '🎉 Entered giveaway!' : 'Left giveaway.');
 }
 
-/* ════════════ ANIMATE VALUE ════════════ */
+/* ═══ FAQ ACCORDION ═══ */
+document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+        const ans = item.querySelector('.faq-a');
+        ans.style.maxHeight = isOpen ? ans.scrollHeight + 'px' : '0';
+    });
+});
+
+/* ═══ ANIMATE VALUE ═══ */
 const numFmt = new Intl.NumberFormat();
 function animateValue(id, end) {
     const el = document.getElementById(id);
     if (!el) return;
     if (end === 0) { el.textContent = '0+'; return; }
-    const frames = 120;
-    const inc    = end / frames;
+    const frames = 120, inc = end / frames;
     let cur = 0, fid;
     function step() {
         cur += inc;
@@ -922,67 +1602,34 @@ function animateValue(id, end) {
         el.textContent = numFmt.format(Math.floor(cur)) + '+';
         fid = requestAnimationFrame(step);
     }
-    fid = requestAnimationFrame(step);
+    requestAnimationFrame(step);
 }
 
-/* ════════════ ESCAPE HTML ════════════ */
+/* ═══ ESC HTML ═══ */
 const _esc = document.createElement('div');
-function escHtml(str) { _esc.textContent = str; return _esc.innerHTML; }
+function escHtml(s) { _esc.textContent = s; return _esc.innerHTML; }
 
-/* ════════════════════════════════════════
-   SERVERS — SINGLE ROW INFINITE MARQUEE
-════════════════════════════════════════ */
+/* ═══ SERVERS MARQUEE ═══ */
 function buildIconUrl(id, icon) {
-    if (!icon) return null;
-    return `https://cdn.discordapp.com/icons/${id}/${icon}.webp?size=128`;
+    return icon ? `https://cdn.discordapp.com/icons/${id}/${icon}.webp?size=128` : null;
 }
-
 function buildMarqueeCard(srv) {
-    const card    = document.createElement('div');
+    const card = document.createElement('div');
     card.className = 'msrv-card';
-
     const iconUrl = buildIconUrl(srv.id, srv.icon);
-    const letter  = (srv.name || '?').trim()[0].toUpperCase();
-
+    const letter = (srv.name || '?').trim()[0].toUpperCase();
     const iconHtml = iconUrl
-        ? `<div class="msrv-icon-wrap">
-               <img class="msrv-icon"
-                    src="${iconUrl}"
-                    alt="${escHtml(srv.name)}"
-                    loading="lazy"
-                    width="44" height="44"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-               <div class="msrv-icon-fallback" style="display:none">${escHtml(letter)}</div>
-               <div class="msrv-dot" aria-hidden="true"></div>
-           </div>`
-        : `<div class="msrv-icon-wrap">
-               <div class="msrv-icon-fallback">${escHtml(letter)}</div>
-               <div class="msrv-dot" aria-hidden="true"></div>
-           </div>`;
-
-    card.innerHTML = `
-        ${iconHtml}
-        <div class="msrv-info">
-            <span class="msrv-name" title="${escHtml(srv.name)}">${escHtml(srv.name)}</span>
-            <div class="msrv-members">
-                <i class="fa-solid fa-users" aria-hidden="true"></i>
-                ${numFmt.format(srv.members || 0)}
-            </div>
-        </div>`;
+        ? `<div class="msrv-icon-wrap"><img class="msrv-icon" src="${iconUrl}" alt="${escHtml(srv.name)}" loading="lazy" width="44" height="44" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="msrv-icon-fallback" style="display:none">${escHtml(letter)}</div><div class="msrv-dot"></div></div>`
+        : `<div class="msrv-icon-wrap"><div class="msrv-icon-fallback">${escHtml(letter)}</div><div class="msrv-dot"></div></div>`;
+    card.innerHTML = `${iconHtml}<div class="msrv-info"><span class="msrv-name" title="${escHtml(srv.name)}">${escHtml(srv.name)}</span><div class="msrv-members"><i class="fa-solid fa-users"></i>${numFmt.format(srv.members || 0)}</div></div>`;
     return card;
 }
-
 function buildSkelCard() {
     const c = document.createElement('div');
     c.className = 'msrv-skel';
-    c.innerHTML = `<div class="msrv-skel-icon"></div>
-                   <div class="msrv-skel-text">
-                       <div class="msrv-skel-name"></div>
-                       <div class="msrv-skel-mem"></div>
-                   </div>`;
+    c.innerHTML = '<div class="msrv-skel-icon"></div><div class="msrv-skel-text"><div class="msrv-skel-name"></div><div class="msrv-skel-mem"></div></div>';
     return c;
 }
-
 function showServerSkeletons() {
     const wrap = document.getElementById('serversMarquee');
     if (!wrap) return;
@@ -992,149 +1639,82 @@ function showServerSkeletons() {
     for (let i = 0; i < 10; i++) track.appendChild(buildSkelCard());
     wrap.appendChild(track);
 }
-
 function renderServers(list) {
-    const section = document.getElementById('servers');
-    const wrap    = document.getElementById('serversMarquee');
-    if (!wrap) return;
-
-    if (!list || !list.length) {
-        section.style.display = 'none';
-        return;
-    }
-
-    /* update label badge */
-    const labelEl = document.getElementById('serversCountLabel');
-    const textEl  = document.getElementById('serversCountText');
-    if (labelEl && textEl) {
-        textEl.textContent = `${numFmt.format(list.length)} servers`;
-        labelEl.style.display = 'inline-flex';
-    }
-
+    const wrap = document.getElementById('serversMarquee');
+    if (!wrap || !list?.length) { document.getElementById('servers').style.display = 'none'; return; }
     wrap.innerHTML = '';
-
-    /*
-     * Build ONE marquee-track that contains the list DUPLICATED.
-     * The animation moves exactly -50% → the second copy seamlessly
-     * replaces the first, creating an infinite loop.
-     */
     const track = document.createElement('div');
     track.className = 'marquee-track';
-
-    /* Make sure there are enough cards to fill the screen at minimum */
-    const minRepeat = Math.ceil(20 / list.length) + 1; // at least ~20 visible
-    const totalCopies = Math.max(2, minRepeat * 2);     // always even for the -50% trick
-
-    for (let copy = 0; copy < totalCopies; copy++) {
-        list.forEach(srv => track.appendChild(buildMarqueeCard(srv)));
-    }
-
-    wrap.appendChild(track);
-
-    /*
-     * Adjust speed based on number of cards so the ticker never
-     * feels too fast (few servers) or too slow (many servers).
-     * Base: 40s for 10 cards → scale linearly.
-     */
-    const baseCards = 10;
-    const baseSpeed = 40; // seconds
-    const speed     = Math.max(20, (list.length / baseCards) * baseSpeed);
+    const copies = Math.max(2, Math.ceil(20 / list.length) * 2);
+    for (let i = 0; i < copies; i++) list.forEach(srv => track.appendChild(buildMarqueeCard(srv)));
+    const speed = Math.max(20, (list.length / 10) * 40);
     track.style.animationDuration = `${speed}s`;
+    wrap.appendChild(track);
 }
 
-/* ════════════ LOAD STATS ════════════ */
-const STAT_IDS = ['serverCount','userCount','emojiCount','stickerCount','giveawayCount','totalCount'];
-
+/* ═══ LOAD STATS ═══ */
+const STAT_IDS = ['serverCount','userCount','emojiCount','stickerCount','giveawayCount'];
 function showStatError() {
-    STAT_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = '<span class="stat-error" title="Click to retry" role="button" tabindex="0">—</span>';
-    });
-    document.querySelectorAll('.stat-error').forEach(el => {
-        el.addEventListener('click', loadStats);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter') loadStats(); });
-    });
+    STAT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
 }
-
 async function loadStats() {
-    STAT_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = '<span class="skel" aria-label="Loading..."></span>';
-    });
+    STAT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = '<span class="skel"></span>'; });
     showServerSkeletons();
-
-    const ctrl    = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 8000);
-
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
     try {
-        const res  = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29', { signal: ctrl.signal });
-        clearTimeout(timeout);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29', { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error();
         const data = await res.json();
         const file = Object.keys(data.files)[0];
-        const s    = JSON.parse(data.files[file].content);
-
-        animateValue('serverCount',   s.servers   ?? 0);
-        animateValue('userCount',     s.users      ?? 0);
-        animateValue('emojiCount',    s.emojis     ?? 0);
-        animateValue('stickerCount',  s.stickers   ?? 0);
-        animateValue('giveawayCount', s.giveaways  ?? 0);
-        animateValue('totalCount',   (s.emojis ?? 0) + (s.stickers ?? 0));
-
+        const s = JSON.parse(data.files[file].content);
+        animateValue('serverCount', s.servers ?? 0);
+        animateValue('userCount', s.users ?? 0);
+        animateValue('emojiCount', s.emojis ?? 0);
+        animateValue('stickerCount', s.stickers ?? 0);
+        animateValue('giveawayCount', s.giveaways ?? 0);
         renderServers(s.serverList ?? null);
-    } catch {
-        clearTimeout(timeout);
-        showStatError();
-        document.getElementById('servers').style.display = 'none';
-    }
+    } catch { clearTimeout(t); showStatError(); document.getElementById('servers').style.display = 'none'; }
 }
 loadStats();
 
-/* ════════════ COMMANDS ════════════ */
-let commandsData   = null;
-let activeCategory = 0;
-
+/* ═══ COMMANDS ═══ */
+let commandsData = null, activeCategory = 0;
 function badge(cmd) {
-    if (cmd.adminOnly)   return `<span class="cmd-badge badge-admin"><i class="fa-solid fa-lock" aria-hidden="true"></i> Admin Only</span>`;
-    if (cmd.manageGuild) return `<span class="cmd-badge badge-manage"><i class="fa-solid fa-gear" aria-hidden="true"></i> Manage Server</span>`;
-    if (cmd.premium)     return `<span class="cmd-badge badge-premium"><i class="fa-solid fa-crown" aria-hidden="true"></i> Premium</span>`;
+    if (cmd.adminOnly)   return '<span class="cmd-badge badge-admin"><i class="fa-solid fa-lock"></i> Admin Only</span>';
+    if (cmd.manageGuild) return '<span class="cmd-badge badge-manage"><i class="fa-solid fa-gear"></i> Manage Server</span>';
+    if (cmd.premium)     return '<span class="cmd-badge badge-premium"><i class="fa-solid fa-crown"></i> Premium</span>';
     return '';
 }
 function subcommandPills(cmd) {
     if (!cmd.subcommands?.length) return '';
     return `<div class="cmd-subs">${cmd.subcommands.map(s => `<span class="cmd-sub">${escHtml(s)}</span>`).join('')}</div>`;
 }
-
 function renderTabs(cats) {
-    const el   = document.getElementById('cmdTabs');
+    const el = document.getElementById('cmdTabs');
     const frag = document.createDocumentFragment();
-    const all  = document.createElement('button');
+    const all = document.createElement('button');
     all.className = 'cmd-tab' + (activeCategory === -1 ? ' active' : '');
     all.setAttribute('role', 'tab');
     all.setAttribute('aria-selected', activeCategory === -1);
-    all.innerHTML = '<i class="fa-solid fa-border-all" aria-hidden="true"></i> All';
-    all.onclick   = () => { document.getElementById('cmdSearch').value = ''; selectCat(-1); };
+    all.innerHTML = '<i class="fa-solid fa-border-all"></i> All';
+    all.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(-1); };
     frag.appendChild(all);
     cats.forEach((cat, i) => {
         const b = document.createElement('button');
         b.className = 'cmd-tab' + (activeCategory === i ? ' active' : '');
         b.setAttribute('role', 'tab');
         b.setAttribute('aria-selected', activeCategory === i);
-        b.innerHTML = `<i class="${escHtml(cat.icon)}" aria-hidden="true"></i> ${escHtml(cat.category)}`;
-        b.onclick   = () => { document.getElementById('cmdSearch').value = ''; selectCat(i); };
+        b.innerHTML = `<i class="${escHtml(cat.icon)}"></i> ${escHtml(cat.category)}`;
+        b.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(i); };
         frag.appendChild(b);
     });
-    el.innerHTML = '';
-    el.appendChild(frag);
+    el.innerHTML = ''; el.appendChild(frag);
 }
-
 function renderCommands(cmds) {
     const el = document.getElementById('cmdContent');
-    if (!cmds.length) {
-        el.innerHTML = `<div class="cmd-state empty"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>No commands found.</span></div>`;
-        return;
-    }
-    const frag = document.createDocumentFragment();
+    if (!cmds.length) { el.innerHTML = '<div class="cmd-state"><i class="fa-solid fa-inbox"></i><span>No commands found.</span></div>'; return; }
     const grid = document.createElement('div');
     grid.className = 'cmd-grid';
     cmds.forEach((cmd, i) => {
@@ -1142,77 +1722,112 @@ function renderCommands(cmds) {
         c.className = 'cmd-card';
         c.style.animationDelay = `${i * 38}ms`;
         c.setAttribute('aria-label', `/${cmd.name} command`);
-        c.innerHTML = `
-            <div class="cmd-ico" aria-hidden="true"><i class="${escHtml(cmd.icon)}"></i></div>
-            <div class="cmd-body">
-                ${badge(cmd)}
-                <div class="cmd-name">/${escHtml(cmd.name)}</div>
-                <div class="cmd-desc">${escHtml(cmd.description)}</div>
-                ${subcommandPills(cmd)}
-            </div>`;
+        c.innerHTML = `<div class="cmd-ico"><i class="${escHtml(cmd.icon)}"></i></div><div class="cmd-body">${badge(cmd)}<div class="cmd-name">/${escHtml(cmd.name)}</div><div class="cmd-desc">${escHtml(cmd.description)}</div>${subcommandPills(cmd)}</div>`;
         grid.appendChild(c);
     });
-    frag.appendChild(grid);
-    el.innerHTML = '';
-    el.appendChild(frag);
+    el.innerHTML = ''; el.appendChild(grid);
 }
-
 function selectCat(idx) {
     activeCategory = idx;
     renderTabs(commandsData.categories);
-    const pool = idx === -1
-        ? commandsData.categories.flatMap(c => c.commands)
-        : commandsData.categories[idx].commands;
+    const pool = idx === -1 ? commandsData.categories.flatMap(c => c.commands) : commandsData.categories[idx].commands;
     renderCommands(pool);
 }
-
 function onSearch(val) {
     if (!commandsData) return;
     const q = val.trim().toLowerCase();
     if (!q) { selectCat(activeCategory === -1 ? 0 : activeCategory); return; }
     activeCategory = -1;
     renderTabs(commandsData.categories);
-    const all = commandsData.categories.flatMap(c => c.commands);
-    renderCommands(all.filter(cmd =>
+    renderCommands(commandsData.categories.flatMap(c => c.commands).filter(cmd =>
         cmd.name.toLowerCase().includes(q) || cmd.description.toLowerCase().includes(q)
     ));
 }
-
 async function loadCommands() {
-    const ctrl    = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 8000);
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
     try {
         const res = await fetch('./commands.json', { signal: ctrl.signal });
-        clearTimeout(timeout);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        clearTimeout(t);
+        if (!res.ok) throw new Error();
         const parsed = await res.json();
-        commandsData  = parsed.categories ? parsed : { categories: parsed };
-        if (!commandsData.categories?.length) throw new Error('Empty');
+        commandsData = parsed.categories ? parsed : { categories: parsed };
+        if (!commandsData.categories?.length) throw new Error();
         activeCategory = 0;
         const total = commandsData.categories.reduce((n, c) => n + c.commands.length, 0);
         document.getElementById('totalCmdCount').textContent = total;
         document.getElementById('totalCmdBadge').style.display = 'inline-flex';
+        document.getElementById('cmdFloatCount').textContent = total + '+';
         renderTabs(commandsData.categories);
         renderCommands(commandsData.categories[0].commands);
     } catch {
-        clearTimeout(timeout);
+        clearTimeout(t);
         document.getElementById('cmdTabs').innerHTML = '';
-        document.getElementById('cmdContent').innerHTML = `
-            <div class="cmd-state error">
-                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-                <span>Could not load <code>commands.json</code>.</span>
-                <button class="cmd-retry" onclick="loadCommands()">
-                    <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retry
-                </button>
-            </div>`;
+        document.getElementById('cmdContent').innerHTML = `<div class="cmd-state error"><i class="fa-solid fa-triangle-exclamation"></i><span>Could not load <code>commands.json</code>.</span><button class="cmd-retry" onclick="loadCommands()"><i class="fa-solid fa-rotate-right"></i> Retry</button></div>`;
     }
 }
+/* ═══ TEAM / DEVELOPERS ═══ */
+async function loadTeam() {
+    try {
+        const res = await fetch('./developers.json');
+        if (!res.ok) throw new Error();
+        const devs = await res.json();
+        if (!Array.isArray(devs) || !devs.length) throw new Error();
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadCommands);
-} else {
-    loadCommands();
+        const grid = document.getElementById('teamGrid');
+        grid.innerHTML = '';
+
+        // Set class for layout based on count
+        grid.className = 'team-grid count-' + Math.min(devs.length, 3);
+
+        devs.forEach(dev => {
+            const card = document.createElement('div');
+            card.className = 'team-card';
+            card.setAttribute('aria-label', dev.name + ', ' + (dev.role || ''));
+
+            // Avatar: image from devs/ folder, fallback to emoji/initials
+            const initials = (dev.name || '?')[0].toUpperCase();
+            const avatarHtml = dev.avatar
+                ? `<div class="team-avatar" aria-hidden="true">
+                       <img src="${escHtml(dev.avatar)}"
+                            alt="${escHtml(dev.name)}"
+                            onerror="this.parentElement.innerHTML='${initials}'">
+                   </div>`
+                : `<div class="team-avatar" aria-hidden="true">${initials}</div>`;
+
+            // Social links
+            const linkDefs = [
+                { key: 'discord',  icon: 'fa-brands fa-discord',  label: 'Discord' },
+                { key: 'github',   icon: 'fa-brands fa-github',   label: 'GitHub'  },
+                { key: 'twitter',  icon: 'fa-brands fa-x-twitter', label: 'Twitter' },
+                { key: 'website',  icon: 'fa-solid fa-globe',     label: 'Website' },
+            ];
+            const linksHtml = linkDefs
+                .filter(l => dev.links?.[l.key])
+                .map(l => `<a href="${escHtml(dev.links[l.key])}" target="_blank" rel="noopener" class="team-link" aria-label="${l.label}">
+                               <i class="${l.icon}" aria-hidden="true"></i>
+                           </a>`)
+                .join('');
+
+            card.innerHTML = `
+                ${avatarHtml}
+                <div class="team-name">${escHtml(dev.name)}</div>
+                ${dev.role ? `<div class="team-role">${escHtml(dev.role)}</div>` : ''}
+                ${dev.bio  ? `<div class="team-bio">${escHtml(dev.bio)}</div>`   : ''}
+                ${linksHtml ? `<div class="team-links">${linksHtml}</div>`       : ''}
+            `;
+            grid.appendChild(card);
+        });
+    } catch {
+        // Silently hide team section if file missing or broken
+        const section = document.getElementById('about');
+        if (section) section.style.display = 'none';
+    }
 }
+loadTeam();
+
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadCommands); }
+else { loadCommands(); }
 </script>
 </body>
 </html>
