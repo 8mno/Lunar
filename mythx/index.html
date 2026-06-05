@@ -709,28 +709,28 @@ section { position: relative; z-index: 1; }
 /* ═══════════════════════ TEAM ═══════════════════════ */
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    max-width: 900px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 960px;
     margin: 0 auto;
 }
-.team-grid.count-1 { grid-template-columns: minmax(240px, 340px); justify-content: center; }
-.team-grid.count-2 { grid-template-columns: repeat(2, minmax(240px, 380px)); justify-content: center; }
+.team-grid.count-1 { grid-template-columns: minmax(260px, 380px); justify-content: center; }
+.team-grid.count-2 { grid-template-columns: repeat(2, minmax(260px, 420px)); justify-content: center; }
 
 .team-card {
-    /* Per-card color vars injected via JS — fallback to site defaults */
-    --card-primary: #7B5CF0;
-    --card-accent:  #4EAAFF;
+    --card-primary:     #7B5CF0;
+    --card-accent:      #4EAAFF;
     --card-primary-rgb: 123, 92, 240;
     --card-accent-rgb:  78, 170, 255;
 
+    position: relative;
     background: linear-gradient(
         160deg,
-        rgba(var(--card-primary-rgb), 0.07) 0%,
-        var(--card) 40%,
-        rgba(var(--card-accent-rgb),  0.04) 100%
+        rgba(var(--card-primary-rgb), 0.18) 0%,
+        rgba(var(--card-primary-rgb), 0.08) 35%,
+        rgba(var(--card-accent-rgb),  0.06) 100%
     );
-    border: 1px solid rgba(var(--card-primary-rgb), 0.22);
+    border: 1px solid rgba(var(--card-primary-rgb), 0.35);
     border-radius: var(--r-xl);
     overflow: hidden;
     transition: transform var(--dur-med) var(--ease-out),
@@ -739,16 +739,30 @@ section { position: relative; z-index: 1; }
 }
 .team-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(var(--card-primary-rgb), 0.55);
-    box-shadow: 0 20px 50px rgba(var(--card-primary-rgb), 0.18),
-                0  4px 16px rgba(var(--card-accent-rgb),  0.10);
+    border-color: rgba(var(--card-primary-rgb), 0.65);
+    box-shadow: 0 24px 60px rgba(var(--card-primary-rgb), 0.22),
+                0  4px 20px rgba(var(--card-accent-rgb),  0.12);
+}
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+        rgba(var(--card-primary-rgb), 0.0) 0%,
+        rgba(var(--card-primary-rgb), 0.8) 40%,
+        rgba(var(--card-accent-rgb),  0.8) 60%,
+        rgba(var(--card-accent-rgb),  0.0) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* ─── Developer Banner ─── */
 .dev-banner {
     position: relative;
     width: 100%;
-    height: 100px;
+    height: 110px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -758,49 +772,77 @@ section { position: relative; z-index: 1; }
     object-fit: cover;
     display: block;
 }
-/* Fallback gradient banner when no image */
 .dev-banner-gradient {
     width: 100%;
     height: 100%;
-    background: var(--grad-brand);
 }
-/* Noise texture overlay for depth */
 .dev-banner::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.35) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%);
     pointer-events: none;
 }
 
 .team-card-body {
     padding: 0 28px 28px;
     text-align: center;
+    background: radial-gradient(
+        ellipse 70% 50% at 50% 0%,
+        rgba(var(--card-accent-rgb), 0.07) 0%,
+        transparent 70%
+    );
 }
 
 .team-avatar {
-    width: 72px; height: 72px;
+    width: 76px; height: 76px;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.8rem;
-    margin: -36px auto 12px;
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: -38px auto 14px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
     border: 3px solid var(--card);
-    /* Avatar background uses the card's own primary→accent gradient */
-    background: linear-gradient(135deg, var(--card-primary, #7B5CF0) 0%, var(--card-accent, #4EAAFF) 100%);
+    background: linear-gradient(135deg,
+        var(--card-primary, #7B5CF0) 0%,
+        var(--card-accent,  #4EAAFF) 100%
+    );
     overflow: hidden;
     flex-shrink: 0;
-    box-shadow: 0 0 0 2px rgba(var(--card-primary-rgb, 123,92,240), 0.35);
+    box-shadow:
+        0 0 0 2px rgba(var(--card-primary-rgb, 123,92,240), 0.45),
+        0 8px 24px rgba(var(--card-primary-rgb, 123,92,240), 0.30);
 }
-.team-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.team-avatar img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
 
-.team-name { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
-.team-role { color: var(--muted2); font-size: .82rem; margin-bottom: 12px; font-weight: 600; }
-.team-bio { color: var(--muted); font-size: .83rem; line-height: 1.65; margin-bottom: 20px; }
+.team-name  { font-weight: 800; font-size: 1.08rem; margin-bottom: 5px; }
+.team-role  { color: rgba(var(--card-accent-rgb), 1); font-size: .82rem; margin-bottom: 12px; font-weight: 600; }
+.team-bio   { color: var(--muted2); font-size: .83rem; line-height: 1.65; margin-bottom: 20px; }
 .team-links { display: flex; justify-content: center; gap: 10px; }
-.team-link { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; color: var(--muted2); text-decoration: none; font-size: .85rem; transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
-.team-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.team-link  {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--card-primary-rgb), 0.3);
+    background: rgba(var(--card-primary-rgb), 0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(var(--card-accent-rgb), 0.9);
+    text-decoration: none;
+    font-size: .85rem;
+    transition: color var(--dur-fast), border-color var(--dur-fast),
+                background var(--dur-fast), transform var(--dur-fast);
+}
+.team-link:hover {
+    color: #fff;
+    border-color: rgba(var(--card-primary-rgb), 0.7);
+    background: rgba(var(--card-primary-rgb), 0.22);
+    transform: translateY(-2px);
+}
 
 .team-skel-card {
     background: var(--card);
@@ -811,7 +853,7 @@ section { position: relative; z-index: 1; }
     flex-direction: column;
 }
 .team-skel-banner {
-    width: 100%; height: 100px;
+    width: 100%; height: 110px;
     background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.6s infinite;
@@ -821,19 +863,17 @@ section { position: relative; z-index: 1; }
     display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .team-skel-av {
-    width: 72px; height: 72px;
+    width: 76px; height: 76px;
     border-radius: 50%;
     background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.6s infinite;
-    margin-top: -36px;
+    margin-top: -38px;
     border: 3px solid var(--card);
     flex-shrink: 0;
 }
 .team-skel-line {
-    height: 10px;
-    border-radius: 6px;
-    width: 100%;
+    height: 10px; border-radius: 6px; width: 100%;
     background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.6s infinite;
@@ -879,8 +919,6 @@ footer {
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .footer-col a { color: var(--muted2); text-decoration: none; font-size: .86rem; font-weight: 500; transition: color var(--dur-fast); }
 .footer-col a:hover { color: var(--text); }
-
-/* ── Footer bottom: simplified ── */
 .footer-bottom {
     grid-column: 1 / -1;
     padding-top: 32px;
@@ -901,6 +939,22 @@ footer {
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+
+/* Large desktop (1280+) */
+@media (min-width: 1280px) {
+    .feat-grid { grid-template-columns: repeat(3, 1fr); }
+    .hiw-steps { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Laptop / small desktop (1025–1279) */
+@media (max-width: 1279px) and (min-width: 1025px) {
+    .feat-grid { grid-template-columns: repeat(3, 1fr); }
+    .hiw-steps { grid-template-columns: repeat(4, 1fr); }
+    .pricing-grid { max-width: 680px; }
+    footer { padding: 40px 48px; gap: 48px; }
+}
+
+/* iPad landscape / small laptop (769–1024) */
 @media (max-width: 1024px) {
     .feat-grid { grid-template-columns: repeat(2, 1fr); }
     .hiw-steps { grid-template-columns: repeat(2, 1fr); }
@@ -909,65 +963,97 @@ footer {
     footer { grid-template-columns: 1fr 1fr; gap: 36px; }
     .footer-brand  { grid-column: 1 / -1; }
     .footer-bottom { grid-column: 1 / -1; }
-    .hero-preview { max-width: 320px; margin-left: auto; margin-right: auto; }
+    .hero-preview { max-width: 320px; }
     .float-badge.latency  { right: 8px;  top: -10px; }
     .float-badge.commands { left: 8px; bottom: -10px; }
+    .team-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
+    .dev-banner { height: 95px; }
 }
 
+/* iPad portrait (600–768) */
 @media (max-width: 768px) {
     nav { display: none; }
     .burger { display: flex; }
     header { padding: 0 20px; }
     .mob-menu { padding: 20px; gap: 4px; }
+
     .hero { padding: 88px 20px 52px; min-height: auto; }
     .hero-pill { font-size: .73rem; padding: 5px 13px; margin-bottom: 24px; }
     .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); letter-spacing: -.5px; line-height: 1.08; margin-bottom: 16px; }
     .hero-desc { font-size: .9rem; line-height: 1.75; margin-bottom: 28px; max-width: 100%; }
     .btns { flex-direction: column; width: 100%; max-width: 280px; gap: 10px; margin-bottom: 40px; }
     .btn { width: 100%; justify-content: center; padding: 12px 20px; }
+
     .hero-preview { width: 100%; max-width: 260px; margin: 0 auto 40px; padding: 0 8px; }
     .float-badge { position: static; display: inline-flex; animation: none; margin: 0; font-size: .75rem; padding: 6px 10px; }
     .hero-preview-badges { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
     .float-badge.latency, .float-badge.commands { top: auto; right: auto; bottom: auto; left: auto; }
+
     .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; padding: 0; }
     .stat-chip { min-width: 0; max-width: 100%; flex: none; padding: 16px 12px; }
     .stat-chip-num { font-size: 1.3rem; min-height: 1.6rem; }
     .stat-chip-lbl { font-size: .71rem; }
+
     .section-wrap { padding: 56px 20px; }
     .section-title { font-size: clamp(1.65rem, 7vw, 2.1rem); letter-spacing: -.5px; margin-bottom: 12px; }
     .section-sub { font-size: .87rem; margin-bottom: 36px; }
+
     .feat-grid { grid-template-columns: 1fr; gap: 12px; }
     .feat-card  { padding: 24px 20px; border-radius: var(--r-lg); }
+
     .hiw-steps { grid-template-columns: 1fr; gap: 12px; }
     .hiw-card  { padding: 24px 20px; border-radius: var(--r-lg); }
+
     .gw-grid { grid-template-columns: 1fr; gap: 28px; }
     .gw-mock { display: none; }
     .gw-text h2 { font-size: clamp(1.55rem, 6vw, 1.9rem); letter-spacing: -.5px; }
     .gw-feats { gap: 10px; }
     .gw-feat  { font-size: .85rem; }
+
     .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
     .price-card   { padding: 24px 20px; border-radius: var(--r-lg); }
+
     .servers-wrap { padding: 0 0 60px; }
     .servers-wrap > div { padding: 0 20px; }
     .msrv-card { min-width: 155px; }
+
     .cmd-section { padding: 0 20px 60px; }
     .cmd-tabs { gap: 6px; }
     .cmd-tab  { padding: 6px 11px; font-size: .77rem; }
     .cmd-grid { grid-template-columns: 1fr; gap: 10px; }
     .cmd-card { padding: 16px; border-radius: var(--r-lg); }
-    .team-grid { grid-template-columns: 1fr !important; max-width: 360px; }
+
+    /* Team — single column on phone */
+    .team-grid,
+    .team-grid.count-1,
+    .team-grid.count-2 {
+        grid-template-columns: 1fr !important;
+        max-width: 400px;
+        margin: 0 auto;
+    }
     .team-card-body { padding: 0 20px 24px; }
-    .dev-banner { height: 80px; }
+    .dev-banner { height: 85px; }
+    .team-avatar { width: 68px; height: 68px; margin-top: -34px; font-size: 1.6rem; }
+
     .faq-list { gap: 8px; }
     .faq-q    { padding: 15px 18px; font-size: .87rem; }
     .faq-a-inner { padding: 0 18px 15px; font-size: .84rem; }
+
     footer { margin: 0 16px 20px; padding: 28px 20px; grid-template-columns: 1fr; gap: 24px; border-radius: var(--r-lg); }
     .footer-brand  { grid-column: auto; }
     .footer-desc   { max-width: 100%; }
     .footer-bottom { grid-column: auto; }
-    .feat-card:hover, .hiw-card:hover, .cmd-card:hover, .stat-chip:hover, .price-card:hover, .team-card:hover, .msrv-card:hover, .btn-primary:hover, .btn-outline:hover { transform: none !important; box-shadow: none !important; }
+
+    /* Disable hover lift on touch screens to prevent sticky hover */
+    .feat-card:hover, .hiw-card:hover, .cmd-card:hover,
+    .stat-chip:hover, .price-card:hover, .team-card:hover,
+    .msrv-card:hover, .btn-primary:hover, .btn-outline:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
 }
 
+/* Small phone (≤390) */
 @media (max-width: 390px) {
     .hero h1 { font-size: 2rem; }
     .hero-preview { max-width: 100%; padding: 0; }
@@ -1675,7 +1761,7 @@ async function loadCommands() {
 
 /* ═══ TEAM / DEVELOPERS ═══ */
 
-// Convert #RRGGBB or #RGB to "r, g, b" string for CSS rgba()
+/* Convert #RRGGBB or #RGB → "r, g, b" for CSS rgba() */
 function hexToRgb(hex) {
     if (!hex) return null;
     hex = hex.trim().replace(/^#/, '');
@@ -1689,19 +1775,17 @@ function hexToRgb(hex) {
 async function loadTeam() {
     try {
         const res = await fetch('./developers.json');
-        if (!res.ok) throw new Error();
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const devs = await res.json();
-        if (!Array.isArray(devs)) throw new Error();
+        if (!Array.isArray(devs)) throw new Error('Not an array');
 
-        // Filter out entries with empty names
         const validDevs = devs.filter(dev => dev.name && dev.name.trim() !== '');
-        if (!validDevs.length) throw new Error();
+        if (!validDevs.length) throw new Error('No valid devs');
 
         const grid = document.getElementById('teamGrid');
         grid.innerHTML = '';
         grid.className = 'team-grid count-' + Math.min(validDevs.length, 3);
 
-        // Default palette per position when no custom colors are given
         const defColors = [
             { primary: '#7B5CF0', accent: '#4EAAFF' },
             { primary: '#3D6FE8', accent: '#9D82F5' },
@@ -1714,72 +1798,120 @@ async function loadTeam() {
             card.className = 'team-card';
             card.setAttribute('aria-label', dev.name + (dev.role ? ', ' + dev.role : ''));
 
-            // ── Resolve colors ──
+            /* ── Colors ── */
             const def = defColors[devIdx % defColors.length];
-            const primary = (dev.colors?.primary || '').trim() || def.primary;
-            const accent  = (dev.colors?.accent  || '').trim() || def.accent;
+            const primary    = (dev.colors?.primary || '').trim() || def.primary;
+            const accent     = (dev.colors?.accent  || '').trim() || def.accent;
             const primaryRgb = hexToRgb(primary) || '123, 92, 240';
             const accentRgb  = hexToRgb(accent)  || '78, 170, 255';
 
-            // Inject as CSS custom properties so all CSS rules pick them up
             card.style.setProperty('--card-primary',     primary);
             card.style.setProperty('--card-accent',      accent);
             card.style.setProperty('--card-primary-rgb', primaryRgb);
             card.style.setProperty('--card-accent-rgb',  accentRgb);
 
-            // ── Banner ──
-            const gradStyle = `linear-gradient(180deg, ${primary} 0%, ${accent} 100%)`;
-            let bannerHtml;
+            /* ── Banner ── */
+            const bannerDiv  = document.createElement('div');
+            bannerDiv.className = 'dev-banner';
+
+            const gradDiv = document.createElement('div');
+            gradDiv.className = 'dev-banner-gradient';
+            gradDiv.style.background = `linear-gradient(180deg, ${primary} 0%, ${accent} 100%)`;
+
             if (dev.banner && dev.banner.trim()) {
-                bannerHtml = `<div class="dev-banner">
-                    <img class="dev-banner-bg" src="${escHtml(dev.banner)}" alt="" loading="lazy"
-                         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                    <div class="dev-banner-gradient" style="display:none;background:${gradStyle};"></div>
-                </div>`;
+                const bannerImg = document.createElement('img');
+                bannerImg.className  = 'dev-banner-bg';
+                bannerImg.src        = dev.banner.trim();
+                bannerImg.alt        = '';
+                bannerImg.loading    = 'lazy';
+                bannerImg.onerror    = function () {
+                    /* swap broken image for the gradient fallback */
+                    if (bannerDiv.contains(bannerImg)) {
+                        bannerDiv.replaceChild(gradDiv, bannerImg);
+                    }
+                };
+                bannerDiv.appendChild(bannerImg);
             } else {
-                bannerHtml = `<div class="dev-banner">
-                    <div class="dev-banner-gradient" style="background:${gradStyle};"></div>
-                </div>`;
+                bannerDiv.appendChild(gradDiv);
+            }
+            card.appendChild(bannerDiv);
+
+            /* ── Card body ── */
+            const body = document.createElement('div');
+            body.className = 'team-card-body';
+
+            /* Avatar */
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'team-avatar';
+            avatarDiv.setAttribute('aria-hidden', 'true');
+
+            if (dev.avatar && dev.avatar.trim()) {
+                const avImg  = document.createElement('img');
+                avImg.src    = dev.avatar.trim();
+                avImg.alt    = dev.name;
+                avImg.onerror = function () {
+                    /* show initials on broken avatar */
+                    avatarDiv.removeChild(avImg);
+                    avatarDiv.textContent = (dev.name || '?')[0].toUpperCase();
+                };
+                avatarDiv.appendChild(avImg);
+            } else {
+                avatarDiv.textContent = (dev.name || '?')[0].toUpperCase();
+            }
+            body.appendChild(avatarDiv);
+
+            /* Name */
+            const nameEl = document.createElement('div');
+            nameEl.className   = 'team-name';
+            nameEl.textContent = dev.name;
+            body.appendChild(nameEl);
+
+            /* Role */
+            if (dev.role && dev.role.trim()) {
+                const roleEl = document.createElement('div');
+                roleEl.className   = 'team-role';
+                roleEl.textContent = dev.role;
+                body.appendChild(roleEl);
             }
 
-            // ── Avatar ──
-            const initials = (dev.name || '?')[0].toUpperCase();
-            const avatarHtml = dev.avatar && dev.avatar.trim()
-                ? `<div class="team-avatar" aria-hidden="true">
-                       <img src="${escHtml(dev.avatar)}" alt="${escHtml(dev.name)}"
-                            onerror="this.style.display='none'">
-                   </div>`
-                : `<div class="team-avatar" aria-hidden="true">${escHtml(initials)}</div>`;
+            /* Bio */
+            if (dev.bio && dev.bio.trim() && dev.bio.trim() !== '.') {
+                const bioEl = document.createElement('div');
+                bioEl.className   = 'team-bio';
+                bioEl.textContent = dev.bio;
+                body.appendChild(bioEl);
+            }
 
-            // ── Social links ──
+            /* Links */
             const linkDefs = [
-                { key: 'discord',  icon: 'fa-brands fa-discord',   label: 'Discord' },
-                { key: 'github',   icon: 'fa-brands fa-github',    label: 'GitHub'  },
-                { key: 'twitter',  icon: 'fa-brands fa-x-twitter', label: 'Twitter' },
-                { key: 'website',  icon: 'fa-solid fa-globe',      label: 'Website' },
+                { key: 'discord', icon: 'fa-brands fa-discord',   label: 'Discord' },
+                { key: 'github',  icon: 'fa-brands fa-github',    label: 'GitHub'  },
+                { key: 'twitter', icon: 'fa-brands fa-x-twitter', label: 'Twitter' },
+                { key: 'website', icon: 'fa-solid fa-globe',      label: 'Website' },
             ];
-            const linksHtml = linkDefs
-                .filter(l => dev.links?.[l.key] && dev.links[l.key].trim() !== '')
-                .map(l => `<a href="${escHtml(dev.links[l.key])}" target="_blank" rel="noopener"
-                              class="team-link" aria-label="${l.label}"
-                              style="border-color:rgba(${primaryRgb},0.25);">
-                               <i class="${l.icon}" aria-hidden="true"></i>
-                           </a>`)
-                .join('');
+            const activeLinks = linkDefs.filter(l => dev.links?.[l.key]?.trim());
+            if (activeLinks.length) {
+                const linksDiv = document.createElement('div');
+                linksDiv.className = 'team-links';
+                activeLinks.forEach(l => {
+                    const a = document.createElement('a');
+                    a.href      = dev.links[l.key];
+                    a.target    = '_blank';
+                    a.rel       = 'noopener';
+                    a.className = 'team-link';
+                    a.setAttribute('aria-label', l.label);
+                    a.innerHTML = `<i class="${l.icon}" aria-hidden="true"></i>`;
+                    linksDiv.appendChild(a);
+                });
+                body.appendChild(linksDiv);
+            }
 
-            card.innerHTML = `
-                ${bannerHtml}
-                <div class="team-card-body">
-                    ${avatarHtml}
-                    <div class="team-name">${escHtml(dev.name)}</div>
-                    ${dev.role && dev.role.trim() ? `<div class="team-role">${escHtml(dev.role)}</div>` : ''}
-                    ${dev.bio && dev.bio.trim() && dev.bio.trim() !== '.' ? `<div class="team-bio">${escHtml(dev.bio)}</div>` : ''}
-                    ${linksHtml ? `<div class="team-links">${linksHtml}</div>` : ''}
-                </div>
-            `;
+            card.appendChild(body);
             grid.appendChild(card);
         });
-    } catch {
+
+    } catch (err) {
+        console.warn('[Mythx] loadTeam failed:', err);
         const section = document.getElementById('about');
         if (section) section.style.display = 'none';
     }
