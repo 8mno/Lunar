@@ -718,13 +718,31 @@ section { position: relative; z-index: 1; }
 .team-grid.count-2 { grid-template-columns: repeat(2, minmax(240px, 380px)); justify-content: center; }
 
 .team-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
+    /* Per-card color vars injected via JS — fallback to site defaults */
+    --card-primary: #7B5CF0;
+    --card-accent:  #4EAAFF;
+    --card-primary-rgb: 123, 92, 240;
+    --card-accent-rgb:  78, 170, 255;
+
+    background: linear-gradient(
+        160deg,
+        rgba(var(--card-primary-rgb), 0.07) 0%,
+        var(--card) 40%,
+        rgba(var(--card-accent-rgb),  0.04) 100%
+    );
+    border: 1px solid rgba(var(--card-primary-rgb), 0.22);
     border-radius: var(--r-xl);
     overflow: hidden;
-    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
+    transition: transform var(--dur-med) var(--ease-out),
+                border-color var(--dur-med),
+                box-shadow var(--dur-med);
 }
-.team-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); }
+.team-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(var(--card-primary-rgb), 0.55);
+    box-shadow: 0 20px 50px rgba(var(--card-primary-rgb), 0.18),
+                0  4px 16px rgba(var(--card-accent-rgb),  0.10);
+}
 
 /* ─── Developer Banner ─── */
 .dev-banner {
@@ -769,9 +787,11 @@ section { position: relative; z-index: 1; }
     position: relative;
     z-index: 1;
     border: 3px solid var(--card);
-    background: var(--grad-brand);
+    /* Avatar background uses the card's own primary→accent gradient */
+    background: linear-gradient(135deg, var(--card-primary, #7B5CF0) 0%, var(--card-accent, #4EAAFF) 100%);
     overflow: hidden;
     flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(var(--card-primary-rgb, 123,92,240), 0.35);
 }
 .team-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 
@@ -1654,6 +1674,18 @@ async function loadCommands() {
 }
 
 /* ═══ TEAM / DEVELOPERS ═══ */
+
+// Convert #RRGGBB or #RGB to "r, g, b" string for CSS rgba()
+function hexToRgb(hex) {
+    if (!hex) return null;
+    hex = hex.trim().replace(/^#/, '');
+    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+    if (hex.length !== 6) return null;
+    const n = parseInt(hex, 16);
+    if (isNaN(n)) return null;
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+}
+
 async function loadTeam() {
     try {
         const res = await fetch('./developers.json');
@@ -1669,29 +1701,36 @@ async function loadTeam() {
         grid.innerHTML = '';
         grid.className = 'team-grid count-' + Math.min(validDevs.length, 3);
 
-        validDevs.forEach(dev => {
+        // Default palette per position when no custom colors are given
+        const defColors = [
+            { primary: '#7B5CF0', accent: '#4EAAFF' },
+            { primary: '#3D6FE8', accent: '#9D82F5' },
+            { primary: '#9D82F5', accent: '#3D6FE8' },
+            { primary: '#4EAAFF', accent: '#7B5CF0' },
+        ];
+
+        validDevs.forEach((dev, devIdx) => {
             const card = document.createElement('div');
             card.className = 'team-card';
             card.setAttribute('aria-label', dev.name + (dev.role ? ', ' + dev.role : ''));
 
+            // ── Resolve colors ──
+            const def = defColors[devIdx % defColors.length];
+            const primary = (dev.colors?.primary || '').trim() || def.primary;
+            const accent  = (dev.colors?.accent  || '').trim() || def.accent;
+            const primaryRgb = hexToRgb(primary) || '123, 92, 240';
+            const accentRgb  = hexToRgb(accent)  || '78, 170, 255';
+
+            // Inject as CSS custom properties so all CSS rules pick them up
+            card.style.setProperty('--card-primary',     primary);
+            card.style.setProperty('--card-accent',      accent);
+            card.style.setProperty('--card-primary-rgb', primaryRgb);
+            card.style.setProperty('--card-accent-rgb',  accentRgb);
+
             // ── Banner ──
-            // Priority: banner image → custom colors → default themed gradients
-            const defGradients = [
-                ['#7B5CF0','#4EAAFF'],
-                ['#3D6FE8','#9D82F5'],
-                ['#9D82F5','#3D6FE8'],
-                ['#4EAAFF','#7B5CF0'],
-            ];
-            const devIdx = validDevs.indexOf(dev);
-
-            // Build the gradient string — custom colors take priority over defaults
-            const primary = dev.colors?.primary?.trim() || defGradients[devIdx % defGradients.length][0];
-            const accent  = dev.colors?.accent?.trim()  || defGradients[devIdx % defGradients.length][1];
             const gradStyle = `linear-gradient(180deg, ${primary} 0%, ${accent} 100%)`;
-
             let bannerHtml;
-            if (dev.banner) {
-                // Image banner with color gradient as fallback
+            if (dev.banner && dev.banner.trim()) {
                 bannerHtml = `<div class="dev-banner">
                     <img class="dev-banner-bg" src="${escHtml(dev.banner)}" alt="" loading="lazy"
                          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
@@ -1705,10 +1744,10 @@ async function loadTeam() {
 
             // ── Avatar ──
             const initials = (dev.name || '?')[0].toUpperCase();
-            const avatarHtml = dev.avatar
+            const avatarHtml = dev.avatar && dev.avatar.trim()
                 ? `<div class="team-avatar" aria-hidden="true">
                        <img src="${escHtml(dev.avatar)}" alt="${escHtml(dev.name)}"
-                            onerror="this.style.background='var(--grad-brand)';this.parentElement.textContent='${escHtml(initials)}'">
+                            onerror="this.style.display='none'">
                    </div>`
                 : `<div class="team-avatar" aria-hidden="true">${escHtml(initials)}</div>`;
 
@@ -1721,7 +1760,9 @@ async function loadTeam() {
             ];
             const linksHtml = linkDefs
                 .filter(l => dev.links?.[l.key] && dev.links[l.key].trim() !== '')
-                .map(l => `<a href="${escHtml(dev.links[l.key])}" target="_blank" rel="noopener" class="team-link" aria-label="${l.label}">
+                .map(l => `<a href="${escHtml(dev.links[l.key])}" target="_blank" rel="noopener"
+                              class="team-link" aria-label="${l.label}"
+                              style="border-color:rgba(${primaryRgb},0.25);">
                                <i class="${l.icon}" aria-hidden="true"></i>
                            </a>`)
                 .join('');
@@ -1732,7 +1773,7 @@ async function loadTeam() {
                     ${avatarHtml}
                     <div class="team-name">${escHtml(dev.name)}</div>
                     ${dev.role && dev.role.trim() ? `<div class="team-role">${escHtml(dev.role)}</div>` : ''}
-                    ${dev.bio  && dev.bio.trim() && dev.bio.trim() !== '.' ? `<div class="team-bio">${escHtml(dev.bio)}</div>` : ''}
+                    ${dev.bio && dev.bio.trim() && dev.bio.trim() !== '.' ? `<div class="team-bio">${escHtml(dev.bio)}</div>` : ''}
                     ${linksHtml ? `<div class="team-links">${linksHtml}</div>` : ''}
                 </div>
             `;
