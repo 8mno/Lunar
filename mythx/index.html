@@ -258,12 +258,9 @@ section { position: relative; z-index: 1; }
 .gw-mock-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(123,92,240,0.45); }
 .gw-mock-btn.left { background: rgba(255,255,255,0.08); box-shadow: none; }
 
-/* ═══════════════════════ SERVERS SECTION — VETOX STYLE ═══════════════════════ */
-.servers-section {
-    padding: 0 7% 100px;
-}
+/* ═══════════════════════ SERVERS MARQUEE ═══════════════════════ */
+.servers-section { padding: 0 7% 100px; }
 
-/* ── Label above grid ── */
 .servers-label {
     display: inline-flex; align-items: center; gap: 8px;
     background: rgba(123,92,240,0.08);
@@ -275,191 +272,149 @@ section { position: relative; z-index: 1; }
 }
 .servers-label i { font-size: .72rem; }
 
-/* ── Grid ── */
-.servers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+/* Marquee wrapper */
+.marquee-outer {
+    overflow: hidden;
+    position: relative;
+    /* fade edges */
+    mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+.marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: marquee-scroll 40s linear infinite;
+}
+/* pause on hover */
+.marquee-outer:hover .marquee-track {
+    animation-play-state: paused;
+}
+@keyframes marquee-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
-/* ── Each server card ── */
-.srv-card {
+/* Individual server card */
+.msrv-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: var(--r-xl);
-    padding: 26px 20px 22px;
+    border-radius: 18px;
+    padding: 12px 18px 12px 12px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0;
-    text-align: center;
+    gap: 12px;
+    flex-shrink: 0;
+    min-width: 190px;
+    cursor: default;
     position: relative;
     overflow: hidden;
-    cursor: default;
-    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med);
-    animation: card-in .4s var(--ease-out) both;
+    transition: border-color var(--dur-med), transform var(--dur-med), box-shadow var(--dur-med);
 }
-.srv-card::before {
+.msrv-card::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% -5%, rgba(123,92,240,0.1), transparent 60%);
-    pointer-events: none;
+    background: radial-gradient(ellipse at 50% -10%, rgba(123,92,240,0.12), transparent 65%);
     opacity: 0;
     transition: opacity var(--dur-med);
+    pointer-events: none;
 }
-.srv-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(78,170,255,0.4);
-    box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+.msrv-card:hover {
+    border-color: rgba(78,170,255,0.42);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.38);
 }
-.srv-card:hover::before { opacity: 1; }
+.msrv-card:hover::before { opacity: 1; }
 
-/* ── Icon wrapper with online dot ── */
-.srv-icon-wrap {
+.msrv-icon-wrap {
     position: relative;
-    width: 72px; height: 72px;
-    margin-bottom: 16px;
     flex-shrink: 0;
+    width: 44px; height: 44px;
 }
-.srv-icon {
-    width: 72px; height: 72px;
-    border-radius: 22px;
+.msrv-icon {
+    width: 44px; height: 44px;
+    border-radius: 13px;
     object-fit: cover;
-    border: 2px solid var(--border);
+    border: 1.5px solid var(--border);
     background: var(--card2);
     display: block;
     transition: border-color var(--dur-med);
 }
-.srv-card:hover .srv-icon { border-color: rgba(78,170,255,0.55); }
-
-.srv-icon-fallback {
-    width: 72px; height: 72px;
-    border-radius: 22px;
+.msrv-card:hover .msrv-icon { border-color: rgba(78,170,255,0.5); }
+.msrv-icon-fallback {
+    width: 44px; height: 44px;
+    border-radius: 13px;
     background: var(--grad-brand);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.7rem; font-weight: 900; color: #fff;
-    border: 2px solid var(--border);
+    font-size: 1rem; font-weight: 900; color: #fff;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
     transition: border-color var(--dur-med);
 }
-.srv-card:hover .srv-icon-fallback { border-color: rgba(78,170,255,0.55); }
-
-.srv-dot {
+.msrv-card:hover .msrv-icon-fallback { border-color: rgba(78,170,255,0.5); }
+.msrv-dot {
     position: absolute;
-    bottom: 3px; right: 3px;
-    width: 14px; height: 14px;
+    bottom: 0px; right: 0px;
+    width: 12px; height: 12px;
     border-radius: 50%;
     background: #22c55e;
-    border: 2.5px solid var(--card);
-    box-shadow: 0 0 6px rgba(34,197,94,0.5);
+    border: 2px solid var(--card);
+    box-shadow: 0 0 6px rgba(34,197,94,0.55);
 }
-
-/* ── Text ── */
-.srv-name {
+.msrv-info { overflow: hidden; min-width: 0; }
+.msrv-name {
     font-weight: 700;
-    font-size: .92rem;
+    font-size: .87rem;
     color: var(--text);
-    margin-bottom: 8px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    width: 100%;
-    max-width: 180px;
+    max-width: 130px;
+    margin-bottom: 3px;
+    display: block;
 }
-.srv-members {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(123,92,240,0.09);
-    border: 1px solid var(--border);
+.msrv-members {
+    display: flex; align-items: center; gap: 5px;
     color: var(--muted2);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: .78rem;
-    font-weight: 600;
-    transition: background var(--dur-fast), border-color var(--dur-fast);
-}
-.srv-members i { color: var(--accent2); font-size: .7rem; }
-.srv-card:hover .srv-members {
-    background: rgba(78,170,255,0.1);
-    border-color: rgba(78,170,255,0.25);
-}
-
-/* ── Verified badge ── */
-.srv-verified {
-    position: absolute;
-    top: 12px; right: 12px;
-    background: rgba(34,197,94,0.12);
-    border: 1px solid rgba(34,197,94,0.25);
-    border-radius: 6px;
-    padding: 2px 7px;
-    font-size: .62rem;
-    font-weight: 700;
-    color: #4ade80;
-    letter-spacing: .4px;
-    text-transform: uppercase;
-}
-
-/* ── Skeleton ── */
-.srv-card-skel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--r-xl);
-    padding: 26px 20px 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-}
-.srv-skel-icon {
-    width: 72px; height: 72px;
-    border-radius: 22px;
-    margin-bottom: 16px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s infinite;
-}
-.srv-skel-name {
-    height: 13px; border-radius: 6px;
-    width: 75%; margin-bottom: 10px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s infinite;
-}
-.srv-skel-mem {
-    height: 24px; border-radius: 999px;
-    width: 60%;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s infinite;
-}
-
-/* ── "And X more" footer ── */
-.servers-footer {
-    margin-top: 28px;
-    text-align: center;
-}
-.servers-more-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(123,92,240,0.07);
-    border: 1px solid var(--border-h);
-    color: var(--muted2);
-    padding: 10px 22px;
-    border-radius: 999px;
-    font-size: .85rem;
+    font-size: .74rem;
     font-weight: 500;
 }
-.servers-more-pill strong { color: var(--accent2); }
-.servers-more-pill i { color: var(--accent); font-size: .8rem; }
+.msrv-members i { color: var(--accent2); font-size: .66rem; }
 
-/* ── Error state ── */
-.servers-error {
-    text-align: center;
-    padding: 60px 0;
-    color: var(--muted);
+/* Skeleton */
+.msrv-skel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 18px 12px 12px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     gap: 12px;
-    font-size: .9rem;
+    flex-shrink: 0;
+    min-width: 190px;
+}
+.msrv-skel-icon {
+    width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%; animation: shimmer 1.6s infinite;
+}
+.msrv-skel-text { display: flex; flex-direction: column; gap: 7px; }
+.msrv-skel-name {
+    width: 100px; height: 11px; border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%; animation: shimmer 1.6s infinite;
+}
+.msrv-skel-mem {
+    width: 65px; height: 9px; border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%; animation: shimmer 1.6s infinite;
+}
+
+/* Error state */
+.servers-error {
+    text-align: center; padding: 60px 0; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: .9rem;
 }
 .servers-error i { color: #f87171; font-size: 1.8rem; }
 
@@ -486,6 +441,7 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
     .mythx { animation: none; filter: none; }
     .hero-pill i { animation: none; }
+    .marquee-track { animation: none !important; }
 }
 
 /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
@@ -497,7 +453,6 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
     .hiw-grid { grid-template-columns: 1fr; }
     .hiw-step + .hiw-step { border-left: 1px solid var(--border); border-top: none; }
     .hiw-step:not(:last-child)::after { display: none; }
-    .servers-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 }
 @media (max-width: 768px) {
     nav ul { display: none; }
@@ -518,9 +473,7 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
     .hero { padding: 110px 18px 60px; }
     .hero-desc { font-size: .97rem; }
     .giveaway-preview { display: none; }
-    .servers-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-    .srv-icon, .srv-icon-fallback { width: 56px; height: 56px; }
-    .srv-icon-wrap { width: 56px; height: 56px; }
+    .msrv-card { min-width: 160px; }
 }
 </style>
 </head>
@@ -821,7 +774,7 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
     </div>
 </section>
 
-<!-- ══════════════ SERVERS — VETOX STYLE ══════════════ -->
+<!-- ══════════════ SERVERS — SINGLE ROW MARQUEE ══════════════ -->
 <section class="servers-section" id="servers" aria-labelledby="servers-heading">
     <div style="text-align:center;margin-bottom:48px;">
         <div class="sec-eyebrow" aria-hidden="true">Our Community</div>
@@ -834,17 +787,9 @@ footer { position: relative; z-index: 1; padding: 64px 20px; text-align: center;
         </div>
     </div>
 
-    <!-- Grid filled by JS -->
-    <div class="servers-grid" id="serversGrid" aria-label="Servers using Mythx" role="list">
-        <!-- skeletons shown on load -->
-    </div>
-
-    <!-- "X more" pill shown when list is large -->
-    <div class="servers-footer" id="serversFooter" style="display:none;">
-        <div class="servers-more-pill">
-            <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
-            And <strong id="serversMoreCount">0</strong> more servers are using Mythx
-        </div>
+    <!-- Single marquee row filled by JS -->
+    <div class="marquee-outer" id="serversMarquee" aria-label="Servers using Mythx" role="region">
+        <!-- skeletons shown while loading -->
     </div>
 </section>
 
@@ -985,76 +930,80 @@ const _esc = document.createElement('div');
 function escHtml(str) { _esc.textContent = str; return _esc.innerHTML; }
 
 /* ════════════════════════════════════════
-   SERVERS SECTION — VETOX STYLE
-   Shows a grid of server cards with icon,
-   name, member count. Max 24 shown, rest
-   shown in "X more" pill.
+   SERVERS — SINGLE ROW INFINITE MARQUEE
 ════════════════════════════════════════ */
-const MAX_SHOWN = 24; // how many cards to render
-
 function buildIconUrl(id, icon) {
     if (!icon) return null;
     return `https://cdn.discordapp.com/icons/${id}/${icon}.webp?size=128`;
 }
 
-function buildServerCard(srv, index) {
-    const card = document.createElement('div');
-    card.className = 'srv-card';
-    card.setAttribute('role', 'listitem');
-    card.setAttribute('aria-label', `${srv.name}, ${numFmt.format(srv.members || 0)} members`);
-    card.style.animationDelay = `${index * 40}ms`;
+function buildMarqueeCard(srv) {
+    const card    = document.createElement('div');
+    card.className = 'msrv-card';
 
     const iconUrl = buildIconUrl(srv.id, srv.icon);
     const letter  = (srv.name || '?').trim()[0].toUpperCase();
 
     const iconHtml = iconUrl
-        ? `<img class="srv-icon"
-               src="${iconUrl}"
-               alt="${escHtml(srv.name)}"
-               loading="lazy"
-               width="72" height="72"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-           ><div class="srv-icon-fallback" style="display:none">${escHtml(letter)}</div>`
-        : `<div class="srv-icon-fallback">${escHtml(letter)}</div>`;
+        ? `<div class="msrv-icon-wrap">
+               <img class="msrv-icon"
+                    src="${iconUrl}"
+                    alt="${escHtml(srv.name)}"
+                    loading="lazy"
+                    width="44" height="44"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+               <div class="msrv-icon-fallback" style="display:none">${escHtml(letter)}</div>
+               <div class="msrv-dot" aria-hidden="true"></div>
+           </div>`
+        : `<div class="msrv-icon-wrap">
+               <div class="msrv-icon-fallback">${escHtml(letter)}</div>
+               <div class="msrv-dot" aria-hidden="true"></div>
+           </div>`;
 
     card.innerHTML = `
-        <div class="srv-icon-wrap">
-            ${iconHtml}
-            <div class="srv-dot" aria-hidden="true"></div>
-        </div>
-        <div class="srv-name" title="${escHtml(srv.name)}">${escHtml(srv.name)}</div>
-        <div class="srv-members">
-            <i class="fa-solid fa-users" aria-hidden="true"></i>
-            ${numFmt.format(srv.members || 0)}
+        ${iconHtml}
+        <div class="msrv-info">
+            <span class="msrv-name" title="${escHtml(srv.name)}">${escHtml(srv.name)}</span>
+            <div class="msrv-members">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                ${numFmt.format(srv.members || 0)}
+            </div>
         </div>`;
     return card;
 }
 
-function buildSkeleton() {
+function buildSkelCard() {
     const c = document.createElement('div');
-    c.className = 'srv-card-skel';
-    c.innerHTML = `<div class="srv-skel-icon"></div><div class="srv-skel-name"></div><div class="srv-skel-mem"></div>`;
+    c.className = 'msrv-skel';
+    c.innerHTML = `<div class="msrv-skel-icon"></div>
+                   <div class="msrv-skel-text">
+                       <div class="msrv-skel-name"></div>
+                       <div class="msrv-skel-mem"></div>
+                   </div>`;
     return c;
 }
 
 function showServerSkeletons() {
-    const grid = document.getElementById('serversGrid');
-    grid.innerHTML = '';
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 12; i++) frag.appendChild(buildSkeleton());
-    grid.appendChild(frag);
+    const wrap = document.getElementById('serversMarquee');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    const track = document.createElement('div');
+    track.className = 'marquee-track';
+    for (let i = 0; i < 10; i++) track.appendChild(buildSkelCard());
+    wrap.appendChild(track);
 }
 
 function renderServers(list) {
     const section = document.getElementById('servers');
-    const grid    = document.getElementById('serversGrid');
+    const wrap    = document.getElementById('serversMarquee');
+    if (!wrap) return;
 
     if (!list || !list.length) {
         section.style.display = 'none';
         return;
     }
 
-    // Update label badge
+    /* update label badge */
     const labelEl = document.getElementById('serversCountLabel');
     const textEl  = document.getElementById('serversCountText');
     if (labelEl && textEl) {
@@ -1062,19 +1011,35 @@ function renderServers(list) {
         labelEl.style.display = 'inline-flex';
     }
 
-    const toShow = list.slice(0, MAX_SHOWN);
-    const rest   = list.length - toShow.length;
+    wrap.innerHTML = '';
 
-    grid.innerHTML = '';
-    const frag = document.createDocumentFragment();
-    toShow.forEach((srv, i) => frag.appendChild(buildServerCard(srv, i)));
-    grid.appendChild(frag);
+    /*
+     * Build ONE marquee-track that contains the list DUPLICATED.
+     * The animation moves exactly -50% → the second copy seamlessly
+     * replaces the first, creating an infinite loop.
+     */
+    const track = document.createElement('div');
+    track.className = 'marquee-track';
 
-    // Show "X more" footer
-    if (rest > 0) {
-        document.getElementById('serversMoreCount').textContent = numFmt.format(rest);
-        document.getElementById('serversFooter').style.display = 'block';
+    /* Make sure there are enough cards to fill the screen at minimum */
+    const minRepeat = Math.ceil(20 / list.length) + 1; // at least ~20 visible
+    const totalCopies = Math.max(2, minRepeat * 2);     // always even for the -50% trick
+
+    for (let copy = 0; copy < totalCopies; copy++) {
+        list.forEach(srv => track.appendChild(buildMarqueeCard(srv)));
     }
+
+    wrap.appendChild(track);
+
+    /*
+     * Adjust speed based on number of cards so the ticker never
+     * feels too fast (few servers) or too slow (many servers).
+     * Base: 40s for 10 cards → scale linearly.
+     */
+    const baseCards = 10;
+    const baseSpeed = 40; // seconds
+    const speed     = Math.max(20, (list.length / baseCards) * baseSpeed);
+    track.style.animationDuration = `${speed}s`;
 }
 
 /* ════════════ LOAD STATS ════════════ */
