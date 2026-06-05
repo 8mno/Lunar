@@ -58,7 +58,6 @@ body { background: var(--bg); color: var(--text); font-family: 'Rubik', sans-ser
 .skip-link { position: absolute; top: -100%; left: 16px; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: var(--r-sm); font-weight: 600; font-size: .9rem; text-decoration: none; z-index: 9999; transition: top var(--dur-fast); }
 .skip-link:focus { top: 16px; }
 
-/* Background mesh */
 body::before {
     content: '';
     position: fixed;
@@ -78,16 +77,6 @@ body::before {
                 radial-gradient(ellipse 50% 40% at 0% 60%, rgba(61,111,232,0.07) 0%, transparent 60%);
 }
 
-/* Wave bottom */
-.wave-divider {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    margin-top: -2px;
-}
-.wave-divider svg { display: block; width: 100%; height: 80px; }
-
-/* Brand gradient text */
 .mythx {
     background: var(--grad-brand);
     -webkit-background-clip: text;
@@ -171,22 +160,6 @@ nav a.nav-active { color: var(--text); background: rgba(255,255,255,0.08); }
 }
 .nav-invite:hover { opacity: .88; transform: translateY(-1px) !important; background: var(--text) !important; }
 
-/* Theme toggle btn */
-.theme-btn {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--border-h);
-    background: rgba(255,255,255,0.05);
-    color: var(--muted2);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: .85rem;
-    margin-left: 4px;
-    transition: color var(--dur-fast), background var(--dur-fast);
-}
-.theme-btn:hover { color: var(--text); background: rgba(255,255,255,0.1); }
-
-/* Burger */
 .burger {
     display: none;
     flex-direction: column;
@@ -305,7 +278,6 @@ nav a.nav-active { color: var(--text); background: rgba(255,255,255,0.08); }
 }
 .btn-outline:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
 
-/* Bot preview card */
 .hero-preview {
     position: relative;
     max-width: 420px;
@@ -341,7 +313,6 @@ nav a.nav-active { color: var(--text); background: rgba(255,255,255,0.08); }
 .preview-status { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted2); font-size: .82rem; }
 .preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.6); }
 
-/* Floating stats around preview */
 .float-badge {
     position: absolute;
     background: var(--card2);
@@ -372,7 +343,6 @@ nav a.nav-active { color: var(--text); background: rgba(255,255,255,0.08); }
 .float-badge i { color: var(--accent2); }
 .float-val { font-size: 1rem; font-weight: 800; }
 
-/* Stats row */
 .stats-row {
     display: flex;
     gap: 12px;
@@ -542,7 +512,6 @@ section { position: relative; z-index: 1; }
 .gw-feat { display: flex; align-items: center; gap: 12px; color: var(--muted2); font-size: .88rem; }
 .gw-feat i { color: var(--text); font-size: .8rem; width: 16px; opacity: .7; }
 
-/* Discord-style embed mock */
 .gw-mock {
     background: #1e1f22;
     border-radius: var(--r-lg);
@@ -745,30 +714,67 @@ section { position: relative; z-index: 1; }
     max-width: 900px;
     margin: 0 auto;
 }
-/* 1 dev → centered single card */
 .team-grid.count-1 { grid-template-columns: minmax(240px, 340px); justify-content: center; }
-/* 2 devs → side by side */
 .team-grid.count-2 { grid-template-columns: repeat(2, minmax(240px, 380px)); justify-content: center; }
-/* 3+ → auto fit */
+
 .team-card {
     background: var(--card);
     border: 1px solid rgba(255,255,255,0.07);
     border-radius: var(--r-xl);
-    padding: 36px;
-    text-align: center;
+    overflow: hidden;
     transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
 }
 .team-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); }
-.team-avatar {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: var(--grad-brand);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2rem;
-    margin: 0 auto 16px;
-    border: 2px solid rgba(255,255,255,0.1);
+
+/* ─── Developer Banner ─── */
+.dev-banner {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+    flex-shrink: 0;
 }
-.team-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.dev-banner-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* Fallback gradient banner when no image */
+.dev-banner-gradient {
+    width: 100%;
+    height: 100%;
+    background: var(--grad-brand);
+}
+/* Noise texture overlay for depth */
+.dev-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.35) 100%);
+    pointer-events: none;
+}
+
+.team-card-body {
+    padding: 0 28px 28px;
+    text-align: center;
+}
+
+.team-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: -36px auto 12px;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--card);
+    background: var(--grad-brand);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.team-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
 .team-name { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
 .team-role { color: var(--muted2); font-size: .82rem; margin-bottom: 12px; font-weight: 600; }
 .team-bio { color: var(--muted); font-size: .83rem; line-height: 1.65; margin-bottom: 20px; }
@@ -776,24 +782,33 @@ section { position: relative; z-index: 1; }
 .team-link { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; color: var(--muted2); text-decoration: none; font-size: .85rem; transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
 .team-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
 
-/* Team skeleton */
 .team-skel-card {
     background: var(--card);
     border: 1px solid rgba(255,255,255,0.07);
     border-radius: var(--r-xl);
-    padding: 36px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 12px;
+}
+.team-skel-banner {
+    width: 100%; height: 100px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+}
+.team-skel-body {
+    padding: 0 28px 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .team-skel-av {
-    width: 80px; height: 80px;
+    width: 72px; height: 72px;
     border-radius: 50%;
     background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.6s infinite;
-    margin-bottom: 4px;
+    margin-top: -36px;
+    border: 3px solid var(--card);
+    flex-shrink: 0;
 }
 .team-skel-line {
     height: 10px;
@@ -844,217 +859,95 @@ footer {
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .footer-col a { color: var(--muted2); text-decoration: none; font-size: .86rem; font-weight: 500; transition: color var(--dur-fast); }
 .footer-col a:hover { color: var(--text); }
-.footer-bottom { grid-column: 1 / -1; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; }
-.footer-copy { color: var(--muted); font-size: .78rem; }
+
+/* ── Footer bottom: simplified ── */
+.footer-bottom {
+    grid-column: 1 / -1;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer-copy { color: var(--muted); font-size: .78rem; text-align: center; }
 .footer-copy a { color: var(--accent2); text-decoration: none; font-weight: 600; }
-.footer-version { color: var(--muted); font-size: .78rem; }
 
 /* ═══════════════════════ TOAST ═══════════════════════ */
 #toast { position: fixed; bottom: 28px; right: 28px; z-index: 9999; background: var(--card2); border: 1px solid var(--border-h); border-radius: var(--r-md); padding: 14px 18px; display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 500; box-shadow: 0 16px 40px rgba(0,0,0,0.4); transform: translateY(80px); opacity: 0; transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .35s; pointer-events: none; }
 #toast.show { transform: translateY(0); opacity: 1; }
 #toast i { color: var(--sky); font-size: 1rem; }
 
-/* Skeletons */
 .skel { display: inline-block; width: 70px; height: 1.6rem; vertical-align: middle; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; border-radius: 6px; }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
-
-/* ── Tablet 1024px ── */
 @media (max-width: 1024px) {
     .feat-grid { grid-template-columns: repeat(2, 1fr); }
     .hiw-steps { grid-template-columns: repeat(2, 1fr); }
     .gw-grid   { grid-template-columns: 1fr; gap: 36px; }
     .pricing-grid { max-width: 580px; }
-
-    footer {
-        grid-template-columns: 1fr 1fr;
-        gap: 36px;
-    }
+    footer { grid-template-columns: 1fr 1fr; gap: 36px; }
     .footer-brand  { grid-column: 1 / -1; }
-    .footer-bottom { grid-column: 1 / -1; flex-direction: column; gap: 8px; text-align: center; }
-
-    /* Give preview card room – float badges stay inside viewport */
+    .footer-bottom { grid-column: 1 / -1; }
     .hero-preview { max-width: 320px; margin-left: auto; margin-right: auto; }
     .float-badge.latency  { right: 8px;  top: -10px; }
     .float-badge.commands { left: 8px; bottom: -10px; }
 }
 
-/* ── Mobile 768px ── */
 @media (max-width: 768px) {
-
-    /* NAV */
     nav { display: none; }
     .burger { display: flex; }
     header { padding: 0 20px; }
     .mob-menu { padding: 20px; gap: 4px; }
-
-    /* HERO — give enough top padding for the fixed header */
-    .hero {
-        padding: 88px 20px 52px;
-        min-height: auto;
-    }
-    .hero-pill {
-        font-size: .73rem;
-        padding: 5px 13px;
-        margin-bottom: 24px;
-    }
-    .hero h1 {
-        font-size: clamp(2.2rem, 10vw, 3rem);
-        letter-spacing: -.5px;
-        line-height: 1.08;
-        margin-bottom: 16px;
-    }
-    .hero-desc {
-        font-size: .9rem;
-        line-height: 1.75;
-        margin-bottom: 28px;
-        max-width: 100%;
-    }
-
-    /* Buttons — stack vertically, full width */
-    .btns {
-        flex-direction: column;
-        width: 100%;
-        max-width: 280px;
-        gap: 10px;
-        margin-bottom: 40px;
-    }
+    .hero { padding: 88px 20px 52px; min-height: auto; }
+    .hero-pill { font-size: .73rem; padding: 5px 13px; margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); letter-spacing: -.5px; line-height: 1.08; margin-bottom: 16px; }
+    .hero-desc { font-size: .9rem; line-height: 1.75; margin-bottom: 28px; max-width: 100%; }
+    .btns { flex-direction: column; width: 100%; max-width: 280px; gap: 10px; margin-bottom: 40px; }
     .btn { width: 100%; justify-content: center; padding: 12px 20px; }
-
-    /* Preview card — hide floating badges on mobile so nothing overflows */
-    .hero-preview {
-        width: 100%;
-        max-width: 260px;
-        margin: 0 auto 40px;
-        /* add horizontal padding so badges (if shown) don't clip */
-        padding: 0 8px;
-    }
-    /* Keep badges but tuck them fully inside the padded area */
-    .float-badge {
-        position: static;
-        display: inline-flex;
-        animation: none;
-        margin: 0;
-        font-size: .75rem;
-        padding: 6px 10px;
-    }
-    /* Show badges as a small row below the card on mobile */
-    .hero-preview-badges {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 10px;
-    }
-    /* Revert absolute positioning for both badges */
-    .float-badge.latency,
-    .float-badge.commands {
-        top: auto; right: auto;
-        bottom: auto; left: auto;
-    }
-
-    /* Stats — 2 columns grid, no flex wrap overflow */
-    .stats-row {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        width: 100%;
-        padding: 0;
-    }
-    .stat-chip {
-        min-width: 0;
-        max-width: 100%;
-        flex: none;
-        padding: 16px 12px;
-    }
+    .hero-preview { width: 100%; max-width: 260px; margin: 0 auto 40px; padding: 0 8px; }
+    .float-badge { position: static; display: inline-flex; animation: none; margin: 0; font-size: .75rem; padding: 6px 10px; }
+    .hero-preview-badges { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .float-badge.latency, .float-badge.commands { top: auto; right: auto; bottom: auto; left: auto; }
+    .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; padding: 0; }
+    .stat-chip { min-width: 0; max-width: 100%; flex: none; padding: 16px 12px; }
     .stat-chip-num { font-size: 1.3rem; min-height: 1.6rem; }
     .stat-chip-lbl { font-size: .71rem; }
-
-    /* SECTIONS */
     .section-wrap { padding: 56px 20px; }
-    .section-title {
-        font-size: clamp(1.65rem, 7vw, 2.1rem);
-        letter-spacing: -.5px;
-        margin-bottom: 12px;
-    }
+    .section-title { font-size: clamp(1.65rem, 7vw, 2.1rem); letter-spacing: -.5px; margin-bottom: 12px; }
     .section-sub { font-size: .87rem; margin-bottom: 36px; }
-
-    /* FEATURES */
     .feat-grid { grid-template-columns: 1fr; gap: 12px; }
     .feat-card  { padding: 24px 20px; border-radius: var(--r-lg); }
-
-    /* HOW IT WORKS */
     .hiw-steps { grid-template-columns: 1fr; gap: 12px; }
     .hiw-card  { padding: 24px 20px; border-radius: var(--r-lg); }
-
-    /* GIVEAWAY */
     .gw-grid { grid-template-columns: 1fr; gap: 28px; }
     .gw-mock { display: none; }
-    .gw-text h2 {
-        font-size: clamp(1.55rem, 6vw, 1.9rem);
-        letter-spacing: -.5px;
-    }
+    .gw-text h2 { font-size: clamp(1.55rem, 6vw, 1.9rem); letter-spacing: -.5px; }
     .gw-feats { gap: 10px; }
     .gw-feat  { font-size: .85rem; }
-
-    /* PRICING */
     .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
     .price-card   { padding: 24px 20px; border-radius: var(--r-lg); }
-
-    /* SERVERS MARQUEE */
     .servers-wrap { padding: 0 0 60px; }
     .servers-wrap > div { padding: 0 20px; }
     .msrv-card { min-width: 155px; }
-
-    /* COMMANDS */
     .cmd-section { padding: 0 20px 60px; }
     .cmd-tabs { gap: 6px; }
     .cmd-tab  { padding: 6px 11px; font-size: .77rem; }
     .cmd-grid { grid-template-columns: 1fr; gap: 10px; }
     .cmd-card { padding: 16px; border-radius: var(--r-lg); }
-
-    /* TEAM */
-    .team-grid {
-        grid-template-columns: 1fr !important;
-        max-width: 360px;
-    }
-    .team-card { padding: 28px 20px; }
-
-    /* FAQ */
+    .team-grid { grid-template-columns: 1fr !important; max-width: 360px; }
+    .team-card-body { padding: 0 20px 24px; }
+    .dev-banner { height: 80px; }
     .faq-list { gap: 8px; }
     .faq-q    { padding: 15px 18px; font-size: .87rem; }
     .faq-a-inner { padding: 0 18px 15px; font-size: .84rem; }
-
-    /* FOOTER */
-    footer {
-        margin: 0 16px 20px;
-        padding: 28px 20px;
-        grid-template-columns: 1fr;
-        gap: 24px;
-        border-radius: var(--r-lg);
-    }
+    footer { margin: 0 16px 20px; padding: 28px 20px; grid-template-columns: 1fr; gap: 24px; border-radius: var(--r-lg); }
     .footer-brand  { grid-column: auto; }
     .footer-desc   { max-width: 100%; }
-    .footer-bottom {
-        grid-column: auto;
-        flex-direction: column;
-        gap: 6px;
-        text-align: center;
-    }
-
-    /* Disable all hover lifts (touch has no hover) */
-    .feat-card:hover,
-    .hiw-card:hover,
-    .cmd-card:hover,
-    .stat-chip:hover,
-    .price-card:hover,
-    .team-card:hover,
-    .msrv-card:hover,
-    .btn-primary:hover,
-    .btn-outline:hover { transform: none !important; box-shadow: none !important; }
+    .footer-bottom { grid-column: auto; }
+    .feat-card:hover, .hiw-card:hover, .cmd-card:hover, .stat-chip:hover, .price-card:hover, .team-card:hover, .msrv-card:hover, .btn-primary:hover, .btn-outline:hover { transform: none !important; box-shadow: none !important; }
 }
 
-/* ── Small phones 390px ── */
 @media (max-width: 390px) {
     .hero h1 { font-size: 2rem; }
     .hero-preview { max-width: 100%; padding: 0; }
@@ -1069,13 +962,8 @@ footer {
     #toast { bottom: 16px; right: 12px; left: 12px; font-size: .82rem; }
 }
 
-/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
     .marquee-track { animation: none !important; }
     .mythx { animation: none; }
 }
@@ -1086,7 +974,6 @@ footer {
 <a href="#main" class="skip-link">Skip to main content</a>
 <div class="bg-gradient" aria-hidden="true"></div>
 
-<!-- ══════════════ HEADER ══════════════ -->
 <header id="hdr" role="banner">
     <a href="#" class="logo" aria-label="Mythx Home">
         <div class="logo-box"><img src="logo.png" alt="Mythx Logo" width="34" height="34"></div>
@@ -1120,7 +1007,7 @@ footer {
 
 <main id="main">
 
-<!-- ══════════════ HERO ══════════════ -->
+<!-- HERO -->
 <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-pill">
         <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1144,7 +1031,6 @@ footer {
         </a>
     </div>
 
-    <!-- Bot preview card -->
     <div class="hero-preview">
         <div class="float-badge latency">
             <i class="fa-solid fa-bolt" aria-hidden="true"></i>
@@ -1172,7 +1058,6 @@ footer {
         </div>
     </div>
 
-    <!-- Stats row -->
     <div class="stats-row" role="list" aria-label="Bot statistics">
         <div class="stat-chip" role="listitem">
             <div class="stat-chip-num" id="serverCount"><span class="skel"></span></div>
@@ -1201,7 +1086,7 @@ footer {
     </div>
 </section>
 
-<!-- ══════════════ FEATURES ══════════════ -->
+<!-- FEATURES -->
 <section class="section-wrap" id="features" aria-labelledby="feat-heading">
     <div class="section-label">Features</div>
     <h2 id="feat-heading" class="section-title">Everything your server needs</h2>
@@ -1242,7 +1127,7 @@ footer {
     </div>
 </section>
 
-<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<!-- HOW IT WORKS -->
 <section class="section-wrap" id="howitworks" aria-labelledby="hiw-heading">
     <div class="section-label">Simple Setup</div>
     <h2 id="hiw-heading" class="section-title">Get started in <span class="mythx">minutes</span></h2>
@@ -1275,7 +1160,7 @@ footer {
     </div>
 </section>
 
-<!-- ══════════════ GIVEAWAYS ══════════════ -->
+<!-- GIVEAWAYS -->
 <section class="section-wrap" id="giveaways" aria-labelledby="gw-heading">
     <div class="gw-grid">
         <div class="gw-text">
@@ -1330,7 +1215,7 @@ footer {
     </div>
 </section>
 
-<!-- ══════════════ PRICING ══════════════ -->
+<!-- PRICING -->
 <section class="section-wrap" id="premium" aria-labelledby="pricing-heading">
     <div class="section-label">Plans</div>
     <h2 id="pricing-heading" class="section-title">Free vs <span class="mythx">Premium</span></h2>
@@ -1398,7 +1283,7 @@ footer {
     </div>
 </section>
 
-<!-- ══════════════ SERVERS MARQUEE ══════════════ -->
+<!-- SERVERS MARQUEE -->
 <section class="servers-wrap" id="servers" aria-labelledby="servers-heading">
     <div style="text-align:center;margin-bottom:48px;padding:0 7%;">
         <div class="section-label">Our Community</div>
@@ -1407,7 +1292,7 @@ footer {
     <div class="marquee-outer" id="serversMarquee" aria-label="Servers using Mythx" role="region"></div>
 </section>
 
-<!-- ══════════════ COMMANDS ══════════════ -->
+<!-- COMMANDS -->
 <section class="cmd-section" id="commands" aria-labelledby="commands-heading">
     <div class="section-label">Slash Commands</div>
     <h2 id="commands-heading" class="section-title">Bot <span class="mythx">commands</span></h2>
@@ -1432,57 +1317,59 @@ footer {
     </div>
 </section>
 
-<!-- ══════════════ ABOUT / TEAM ══════════════ -->
+<!-- ABOUT / TEAM -->
 <section class="section-wrap" id="about" aria-labelledby="about-heading">
     <div class="section-label">About</div>
     <h2 id="about-heading" class="section-title">The team behind <span class="mythx">Mythx</span></h2>
     <p class="section-sub">Built with care by developers who love Discord communities.</p>
     <div class="team-grid" id="teamGrid">
-        <!-- Loaded from developers.json -->
-        <div class="team-skel-card"><div class="team-skel-av"></div><div class="team-skel-line w80"></div><div class="team-skel-line w55"></div><div class="team-skel-line w95"></div><div class="team-skel-line w70"></div></div>
-        <div class="team-skel-card"><div class="team-skel-av"></div><div class="team-skel-line w80"></div><div class="team-skel-line w55"></div><div class="team-skel-line w95"></div><div class="team-skel-line w70"></div></div>
+        <div class="team-skel-card">
+            <div class="team-skel-banner"></div>
+            <div class="team-skel-body">
+                <div class="team-skel-av"></div>
+                <div class="team-skel-line w80"></div>
+                <div class="team-skel-line w55"></div>
+                <div class="team-skel-line w95"></div>
+                <div class="team-skel-line w70"></div>
+            </div>
+        </div>
+        <div class="team-skel-card">
+            <div class="team-skel-banner"></div>
+            <div class="team-skel-body">
+                <div class="team-skel-av"></div>
+                <div class="team-skel-line w80"></div>
+                <div class="team-skel-line w55"></div>
+                <div class="team-skel-line w95"></div>
+                <div class="team-skel-line w70"></div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- ══════════════ FAQ ══════════════ -->
+<!-- FAQ -->
 <section class="section-wrap" id="faq" aria-labelledby="faq-heading">
     <div class="section-label">FAQ</div>
     <h2 id="faq-heading" class="section-title">Questions answered</h2>
     <p class="section-sub">Everything you need to know about Mythx.</p>
     <div class="faq-list">
         <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-                Is Mythx free to use?
-                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
+            <button class="faq-q" aria-expanded="false">Is Mythx free to use?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner">Yes! Mythx is completely free to use with generous limits. You can upgrade to Premium for unlimited features via our support server.</div></div>
         </div>
         <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-                How do I get Premium?
-                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
+            <button class="faq-q" aria-expanded="false">How do I get Premium?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner">Join our support server at discord.gg/sfdRGj7Gqr and ask about Premium. You'll receive a license key to activate via the <code>/premium</code> command.</div></div>
         </div>
         <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-                Can I copy emojis from any server?
-                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
+            <button class="faq-q" aria-expanded="false">Can I copy emojis from any server?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner">Yes, Mythx can copy emojis and stickers from any server where you can see them. The bot handles compression and formatting automatically.</div></div>
         </div>
         <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-                What permissions does Mythx need?
-                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
+            <button class="faq-q" aria-expanded="false">What permissions does Mythx need?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner">Mythx needs Manage Emojis &amp; Stickers, Send Messages, Embed Links, and Read Message History permissions to function correctly.</div></div>
         </div>
         <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-                How do giveaways work?
-                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
+            <button class="faq-q" aria-expanded="false">How do giveaways work?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner">Use <code>/giveaway start</code> to create a giveaway. Set the prize, duration, and number of winners. Users react to enter, and Mythx picks winners automatically when time's up.</div></div>
         </div>
     </div>
@@ -1490,7 +1377,7 @@ footer {
 
 </main>
 
-<!-- ══════════════ FOOTER ══════════════ -->
+<!-- FOOTER -->
 <footer role="contentinfo">
     <div class="footer-brand">
         <a href="#" class="footer-logo">
@@ -1523,7 +1410,6 @@ footer {
     </div>
     <div class="footer-bottom">
         <p class="footer-copy">&copy; 2025 <a href="https://lunar-team.vercel.app/" target="_blank" rel="noopener">Mythx</a>. All rights reserved.</p>
-        <span class="footer-version">v1.0 · 99.9% uptime</span>
     </div>
 </footer>
 
@@ -1766,60 +1652,93 @@ async function loadCommands() {
         document.getElementById('cmdContent').innerHTML = `<div class="cmd-state error"><i class="fa-solid fa-triangle-exclamation"></i><span>Could not load <code>commands.json</code>.</span><button class="cmd-retry" onclick="loadCommands()"><i class="fa-solid fa-rotate-right"></i> Retry</button></div>`;
     }
 }
+
 /* ═══ TEAM / DEVELOPERS ═══ */
 async function loadTeam() {
     try {
         const res = await fetch('./developers.json');
         if (!res.ok) throw new Error();
         const devs = await res.json();
-        if (!Array.isArray(devs) || !devs.length) throw new Error();
+        if (!Array.isArray(devs)) throw new Error();
+
+        // Filter out entries with empty names
+        const validDevs = devs.filter(dev => dev.name && dev.name.trim() !== '');
+        if (!validDevs.length) throw new Error();
 
         const grid = document.getElementById('teamGrid');
         grid.innerHTML = '';
+        grid.className = 'team-grid count-' + Math.min(validDevs.length, 3);
 
-        // Set class for layout based on count
-        grid.className = 'team-grid count-' + Math.min(devs.length, 3);
-
-        devs.forEach(dev => {
+        validDevs.forEach(dev => {
             const card = document.createElement('div');
             card.className = 'team-card';
-            card.setAttribute('aria-label', dev.name + ', ' + (dev.role || ''));
+            card.setAttribute('aria-label', dev.name + (dev.role ? ', ' + dev.role : ''));
 
-            // Avatar: image from devs/ folder, fallback to emoji/initials
+            // ── Banner ──
+            // Priority: banner image → custom colors → default themed gradients
+            const defGradients = [
+                ['#7B5CF0','#4EAAFF'],
+                ['#3D6FE8','#9D82F5'],
+                ['#9D82F5','#3D6FE8'],
+                ['#4EAAFF','#7B5CF0'],
+            ];
+            const devIdx = validDevs.indexOf(dev);
+
+            // Build the gradient string — custom colors take priority over defaults
+            const primary = dev.colors?.primary?.trim() || defGradients[devIdx % defGradients.length][0];
+            const accent  = dev.colors?.accent?.trim()  || defGradients[devIdx % defGradients.length][1];
+            const gradStyle = `linear-gradient(180deg, ${primary} 0%, ${accent} 100%)`;
+
+            let bannerHtml;
+            if (dev.banner) {
+                // Image banner with color gradient as fallback
+                bannerHtml = `<div class="dev-banner">
+                    <img class="dev-banner-bg" src="${escHtml(dev.banner)}" alt="" loading="lazy"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <div class="dev-banner-gradient" style="display:none;background:${gradStyle};"></div>
+                </div>`;
+            } else {
+                bannerHtml = `<div class="dev-banner">
+                    <div class="dev-banner-gradient" style="background:${gradStyle};"></div>
+                </div>`;
+            }
+
+            // ── Avatar ──
             const initials = (dev.name || '?')[0].toUpperCase();
             const avatarHtml = dev.avatar
                 ? `<div class="team-avatar" aria-hidden="true">
-                       <img src="${escHtml(dev.avatar)}"
-                            alt="${escHtml(dev.name)}"
-                            onerror="this.parentElement.innerHTML='${initials}'">
+                       <img src="${escHtml(dev.avatar)}" alt="${escHtml(dev.name)}"
+                            onerror="this.style.background='var(--grad-brand)';this.parentElement.textContent='${escHtml(initials)}'">
                    </div>`
-                : `<div class="team-avatar" aria-hidden="true">${initials}</div>`;
+                : `<div class="team-avatar" aria-hidden="true">${escHtml(initials)}</div>`;
 
-            // Social links
+            // ── Social links ──
             const linkDefs = [
-                { key: 'discord',  icon: 'fa-brands fa-discord',  label: 'Discord' },
-                { key: 'github',   icon: 'fa-brands fa-github',   label: 'GitHub'  },
+                { key: 'discord',  icon: 'fa-brands fa-discord',   label: 'Discord' },
+                { key: 'github',   icon: 'fa-brands fa-github',    label: 'GitHub'  },
                 { key: 'twitter',  icon: 'fa-brands fa-x-twitter', label: 'Twitter' },
-                { key: 'website',  icon: 'fa-solid fa-globe',     label: 'Website' },
+                { key: 'website',  icon: 'fa-solid fa-globe',      label: 'Website' },
             ];
             const linksHtml = linkDefs
-                .filter(l => dev.links?.[l.key])
+                .filter(l => dev.links?.[l.key] && dev.links[l.key].trim() !== '')
                 .map(l => `<a href="${escHtml(dev.links[l.key])}" target="_blank" rel="noopener" class="team-link" aria-label="${l.label}">
                                <i class="${l.icon}" aria-hidden="true"></i>
                            </a>`)
                 .join('');
 
             card.innerHTML = `
-                ${avatarHtml}
-                <div class="team-name">${escHtml(dev.name)}</div>
-                ${dev.role ? `<div class="team-role">${escHtml(dev.role)}</div>` : ''}
-                ${dev.bio  ? `<div class="team-bio">${escHtml(dev.bio)}</div>`   : ''}
-                ${linksHtml ? `<div class="team-links">${linksHtml}</div>`       : ''}
+                ${bannerHtml}
+                <div class="team-card-body">
+                    ${avatarHtml}
+                    <div class="team-name">${escHtml(dev.name)}</div>
+                    ${dev.role && dev.role.trim() ? `<div class="team-role">${escHtml(dev.role)}</div>` : ''}
+                    ${dev.bio  && dev.bio.trim() && dev.bio.trim() !== '.' ? `<div class="team-bio">${escHtml(dev.bio)}</div>` : ''}
+                    ${linksHtml ? `<div class="team-links">${linksHtml}</div>` : ''}
+                </div>
             `;
             grid.appendChild(card);
         });
     } catch {
-        // Silently hide team section if file missing or broken
         const section = document.getElementById('about');
         if (section) section.style.display = 'none';
     }
