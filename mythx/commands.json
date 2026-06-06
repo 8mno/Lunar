@@ -23,6 +23,78 @@
           "name": "rate",
           "description": "Rate any user as Good or Bad with a reason. Each rating is public, updates the user's satisfaction stats, notifies them via DM, and has a 24-hour cooldown per target. You cannot rate yourself or bots.",
           "icon": "fa-solid fa-star"
+        },
+        {
+          "name": "top",
+          "description": "View the top 10 leaderboard. Use the category buttons to switch between Emojis, Stickers, Contributions, Ratings, Coins, and Robbers.",
+          "icon": "fa-solid fa-trophy"
+        },
+        {
+          "name": "afk on",
+          "description": "Enable AFK mode. Adds [AFK] before your nickname and notifies anyone who mentions you. Choose between this server only or all servers. Optional reason.",
+          "icon": "fa-solid fa-moon"
+        },
+        {
+          "name": "afk off",
+          "description": "Disable AFK mode, restore your nickname, and see a summary of everyone who mentioned you while you were away.",
+          "icon": "fa-solid fa-sun"
+        }
+      ]
+    },
+    {
+      "category": "Membership",
+      "icon": "fa-solid fa-id-card",
+      "commands": [
+        {
+          "name": "membership activate",
+          "description": "Activate a personal membership key to unlock premium perks that follow you across all servers.",
+          "icon": "fa-solid fa-key"
+        },
+        {
+          "name": "membership status",
+          "description": "Check your current membership status and expiry date.",
+          "icon": "fa-solid fa-circle-info"
+        },
+        {
+          "name": "membership info",
+          "description": "Learn about all the perks included with a personal membership.",
+          "icon": "fa-solid fa-sparkles"
+        }
+      ]
+    },
+    {
+      "category": "Economy",
+      "icon": "fa-solid fa-coins",
+      "commands": [
+        {
+          "name": "daily",
+          "description": "Claim your daily coins. Builds a streak for bonus coins. Members get +50% on every claim.",
+          "icon": "fa-solid fa-calendar-day"
+        },
+        {
+          "name": "work",
+          "description": "Work to earn coins every hour. Members get +50% on every payout.",
+          "icon": "fa-solid fa-briefcase"
+        },
+        {
+          "name": "balance",
+          "description": "Check your wallet and bank balance. Can also be used to check another user's balance.",
+          "icon": "fa-solid fa-wallet"
+        },
+        {
+          "name": "deposit",
+          "description": "Deposit coins from your wallet into your bank. Use 'all' to deposit everything.",
+          "icon": "fa-solid fa-arrow-right-to-bracket"
+        },
+        {
+          "name": "withdraw",
+          "description": "Withdraw coins from your bank to your wallet. Use 'all' to withdraw everything.",
+          "icon": "fa-solid fa-arrow-right-from-bracket"
+        },
+        {
+          "name": "rob",
+          "description": "Attempt to rob another user's wallet. 45% success chance — if caught you pay a fine. Members are harder to rob.",
+          "icon": "fa-solid fa-user-ninja"
         }
       ]
     },
