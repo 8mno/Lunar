@@ -115,12 +115,12 @@
         {
           "name": "slots",
           "description": "Spin the slot machine. Match 3 symbols to win a multiplier. 2 matching symbols breaks even.",
-          "icon": "fa-solid fa-slot-machine"
+          "icon": "fa-solid fa-circle-dollar-to-slot"
         },
         {
           "name": "blackjack",
           "description": "Play blackjack against the dealer. Hit or Stand to get closer to 21 without busting. Natural blackjack pays 2.5x.",
-          "icon": "fa-solid fa-cards"
+          "icon": "fa-solid fa-mask"
         },
         {
           "name": "roulette",
