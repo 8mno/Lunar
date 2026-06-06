@@ -58,7 +58,7 @@
         {
           "name": "membership info",
           "description": "Learn about all the perks included with a personal membership.",
-          "icon": "fa-solid fa-sparkles"
+          "icon": "fa-solid fa-address-card"
         }
       ]
     },
