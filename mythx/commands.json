@@ -6,7 +6,7 @@
       "commands": [
         {
           "name": "help",
-          "description": "Shows all bot commands grouped by category.",
+          "description": "Shows all bot commands grouped by category. Use the buttons to navigate between categories.",
           "icon": "fa-solid fa-circle-question"
         },
         {
@@ -30,14 +30,9 @@
           "icon": "fa-solid fa-trophy"
         },
         {
-          "name": "afk on",
-          "description": "Enable AFK mode. Adds [AFK] before your nickname and notifies anyone who mentions you. Choose between this server only or all servers. Optional reason.",
+          "name": "afk",
+          "description": "Toggle AFK mode on or off. Adds [AFK] before your nickname while away and notifies anyone who mentions you. When you return, you'll see a full summary of all mentions.",
           "icon": "fa-solid fa-moon"
-        },
-        {
-          "name": "afk off",
-          "description": "Disable AFK mode, restore your nickname, and see a summary of everyone who mentioned you while you were away.",
-          "icon": "fa-solid fa-sun"
         }
       ]
     },
@@ -95,6 +90,42 @@
           "name": "rob",
           "description": "Attempt to rob another user's wallet. 45% success chance — if caught you pay a fine. Members are harder to rob.",
           "icon": "fa-solid fa-user-ninja"
+        },
+        {
+          "name": "pay",
+          "description": "Transfer coins from your wallet to another user. Optionally include a reason. The recipient is notified via DM.",
+          "icon": "fa-solid fa-paper-plane"
+        }
+      ]
+    },
+    {
+      "category": "Gambling",
+      "icon": "fa-solid fa-dice",
+      "commands": [
+        {
+          "name": "coinflip",
+          "description": "Flip a coin and bet on heads or tails. Win 2x your bet if correct.",
+          "icon": "fa-solid fa-circle"
+        },
+        {
+          "name": "dice",
+          "description": "Roll 2 dice and predict the outcome. Bet on High (1.5x), Low (1.5x), Seven (4x), or Doubles (5x).",
+          "icon": "fa-solid fa-dice"
+        },
+        {
+          "name": "slots",
+          "description": "Spin the slot machine. Match 3 symbols to win a multiplier. 2 matching symbols breaks even.",
+          "icon": "fa-solid fa-slot-machine"
+        },
+        {
+          "name": "blackjack",
+          "description": "Play blackjack against the dealer. Hit or Stand to get closer to 21 without busting. Natural blackjack pays 2.5x.",
+          "icon": "fa-solid fa-cards"
+        },
+        {
+          "name": "roulette",
+          "description": "Spin the roulette wheel. Bet on colors, odd/even, ranges, dozens, or a straight number (0) for 36x.",
+          "icon": "fa-solid fa-circle-dot"
         }
       ]
     },
@@ -136,12 +167,14 @@
         {
           "name": "setchannel",
           "description": "Set the bot's main channel. The bot will send a welcome message to that channel. Requires Manage Server permission.",
-          "icon": "fa-solid fa-hashtag"
+          "icon": "fa-solid fa-hashtag",
+          "manageGuild": true
         },
         {
           "name": "removechannel",
           "description": "Remove the currently set bot channel. The bot will stop responding until a new channel is set. Requires Manage Server permission.",
-          "icon": "fa-solid fa-trash"
+          "icon": "fa-solid fa-trash",
+          "manageGuild": true
         }
       ]
     }
