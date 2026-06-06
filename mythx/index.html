@@ -1088,6 +1088,7 @@ footer {
     <nav aria-label="Main navigation">
         <a href="#" class="nav-active">Home</a>
         <a href="#commands">Commands</a>
+        <a href="#economy">Economy</a>
         <a href="#about">About</a>
         <a href="https://purehurr.github.io/Mythx-Legal/privacy-policy" target="_blank" rel="noopener">Privacy</a>
         <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
@@ -1104,6 +1105,8 @@ footer {
     <a href="#" onclick="closeMenu()">Home</a>
     <a href="#features" onclick="closeMenu()">Features</a>
     <a href="#commands" onclick="closeMenu()">Commands</a>
+    <a href="#economy" onclick="closeMenu()">Economy</a>
+    <a href="#gambling" onclick="closeMenu()">Gambling</a>
     <a href="#about" onclick="closeMenu()">About</a>
     <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener">Support</a>
     <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116" target="_blank" rel="noopener noreferrer">
@@ -1125,7 +1128,7 @@ footer {
         <span>Discord bot</span>
     </h1>
     <p class="hero-desc">
-        Mythx is a powerful Discord bot for modern communities. Copy emojis &amp; stickers, run giveaways, protect your server — beautifully designed and always online.
+        Mythx is a powerful Discord bot for modern communities. Copy emojis &amp; stickers, run giveaways, play casino games, build an economy — beautifully designed and always online.
     </p>
     <div class="btns">
         <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116"
@@ -1204,13 +1207,19 @@ footer {
             <p>Copy emojis and stickers from any server with automatic compression, Arabic name transliteration, and smart size optimization.</p>
         </div>
         <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-            <h3>Smart Protection System</h3>
-            <p>Auto-detect spam, duplicate content, and abuse. Intelligent moderation keeps your community safe around the clock.</p>
+            <div class="feat-icon-wrap"><i class="fa-solid fa-coins" aria-hidden="true"></i></div>
+            <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> New</div>
+            <h3>Full Economy System</h3>
+            <p>Earn coins via daily rewards, work, and streaks. Deposit to your bank, transfer to friends with <code>/pay</code>, or risk it all with <code>/rob</code>. Members earn 50% more.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-dice" aria-hidden="true"></i></div>
+            <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> New</div>
+            <h3>Gambling &amp; Games</h3>
+            <p>Five casino-style games: Coinflip, Dice, Slots, Blackjack, and Roulette. Each with real payouts from your coin wallet.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon-wrap"><i class="fa-solid fa-gift" aria-hidden="true"></i></div>
-            <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> Feature</div>
             <h3>Advanced Giveaway System</h3>
             <p>Run professional giveaways with custom duration, winner count, images, and required-server conditions. Edit or reroll anytime.</p>
         </div>
@@ -1218,17 +1227,12 @@ footer {
             <div class="feat-icon-wrap"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
             <div class="feat-badge feat-badge-premium"><i class="fa-solid fa-crown"></i> Premium</div>
             <h3>Unlimited Premium Features</h3>
-            <p>Unlock unlimited emoji, sticker, and image copies. Activate instantly with a license key through the bot's panel.</p>
+            <p>Unlock unlimited emoji, sticker, and image copies. Members also get +50% economy bonuses. Activate with a license key instantly.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon-wrap"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h3>Deep Customization</h3>
             <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique workflow.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
-            <h3>99.9% Uptime</h3>
-            <p>Hosted on reliable infrastructure. Mythx stays online so your server never misses a beat, day or night.</p>
         </div>
     </div>
 </section>
@@ -1321,6 +1325,74 @@ footer {
     </div>
 </section>
 
+<!-- ECONOMY -->
+<section class="section-wrap" id="economy" aria-labelledby="econ-heading">
+    <div class="gw-grid">
+        <div class="gw-text">
+            <div class="section-label" style="text-align:left;">Built-In System</div>
+            <h2 id="econ-heading">A full <span class="mythx">economy</span> for your community</h2>
+            <p>Mythx includes a complete coin economy that keeps your members engaged. Earn, save, spend, and compete — all powered by slash commands.</p>
+            <div class="gw-feats">
+                <div class="gw-feat"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Daily rewards with streak bonuses (up to 30 days)</div>
+                <div class="gw-feat"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Hourly work with randomized salary tiers</div>
+                <div class="gw-feat"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Wallet + bank system — keep coins safe with /deposit</div>
+                <div class="gw-feat"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send coins to friends with /pay and a reason</div>
+                <div class="gw-feat"><i class="fa-solid fa-user-ninja" aria-hidden="true"></i> Attempt risky robberies with /rob (2h cooldown)</div>
+                <div class="gw-feat"><i class="fa-solid fa-crown" aria-hidden="true"></i> Members earn +50% on every daily and work payout</div>
+            </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r-lg);padding:22px 24px;">
+                <div style="font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Economy Commands</div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:9px;background:rgba(123,92,240,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-calendar-day" style="color:var(--accent2);font-size:.8rem;"></i></div><div><div style="font-size:.83rem;font-weight:700;">/daily</div><div style="font-size:.76rem;color:var(--muted2);">80–150 coins + streak bonus</div></div></div>
+                    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:9px;background:rgba(123,92,240,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-briefcase" style="color:var(--accent2);font-size:.8rem;"></i></div><div><div style="font-size:.83rem;font-weight:700;">/work</div><div style="font-size:.76rem;color:var(--muted2);">20–300 coins per hour</div></div></div>
+                    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:9px;background:rgba(123,92,240,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-user-ninja" style="color:var(--accent2);font-size:.8rem;"></i></div><div><div style="font-size:.83rem;font-weight:700;">/rob</div><div style="font-size:.76rem;color:var(--muted2);">45% success — 2h cooldown</div></div></div>
+                    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:9px;background:rgba(123,92,240,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-paper-plane" style="color:var(--accent2);font-size:.8rem;"></i></div><div><div style="font-size:.83rem;font-weight:700;">/pay</div><div style="font-size:.76rem;color:var(--muted2);">Transfer coins with DM notification</div></div></div>
+                </div>
+            </div>
+            <div style="background:var(--card);border:1px solid rgba(232,185,74,0.2);border-radius:var(--r-lg);padding:18px 24px;background:linear-gradient(135deg,var(--card),rgba(232,185,74,0.04));">
+                <div style="font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;"><i class="fa-solid fa-crown"></i> Member Bonus</div>
+                <div style="font-size:.88rem;color:var(--muted2);line-height:1.7;">Premium members earn <strong style="color:var(--gold);">+50%</strong> on every <code>/daily</code> and <code>/work</code> payout. A 30-day streak brings 290 bonus coins per claim.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GAMBLING -->
+<section class="section-wrap" id="gambling" aria-labelledby="gamb-heading">
+    <div class="section-label">Casino</div>
+    <h2 id="gamb-heading" class="section-title">Five <span class="mythx">gambling</span> games</h2>
+    <p class="section-sub">Bet your coins on five casino-style games. Each with its own strategy, payouts, and risk level.</p>
+    <div class="feat-grid">
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-circle" aria-hidden="true"></i></div>
+            <h3>/coinflip</h3>
+            <p>Pick heads or tails and bet any amount. Win 2× on a correct call. Simple, fast, and always fair.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-dice" aria-hidden="true"></i></div>
+            <h3>/dice</h3>
+            <p>Roll two dice and predict High (8–12, 1.5×), Low (2–6, 1.5×), Seven (4×), or Doubles (5×).</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <h3>/slots</h3>
+            <p>Spin 3 reels with weighted symbols. Match 3 for jackpots up to 25×. 2 matching breaks even.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-hand" aria-hidden="true"></i></div>
+            <h3>/blackjack</h3>
+            <p>Interactive Hit or Stand game against the dealer. Natural blackjack pays 2.5×. Push returns your bet.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon-wrap"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></div>
+            <h3>/roulette</h3>
+            <p>Full European roulette. Bet on red/black (2×), dozens (3×), or go straight on 0 for 36×.</p>
+        </div>
+    </div>
+</section>
+
 <!-- PRICING -->
 <section class="section-wrap" id="premium" aria-labelledby="pricing-heading">
     <div class="section-label">Plans</div>
@@ -1350,6 +1422,14 @@ footer {
                     <dd class="price-row-val val-inf">Unlimited</dd>
                 </div>
                 <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-coins" aria-hidden="true"></i> Daily / Work coins</dt>
+                    <dd class="price-row-val val-free">Base rate</dd>
+                </div>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-dice" aria-hidden="true"></i> Gambling games</dt>
+                    <dd class="price-row-val val-inf">Unlimited</dd>
+                </div>
+                <div class="price-row">
                     <dt class="price-row-lbl"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Live dashboard</dt>
                     <dd class="price-row-val val-free">✓</dd>
                 </div>
@@ -1375,6 +1455,14 @@ footer {
                 </div>
                 <div class="price-row">
                     <dt class="price-row-lbl"><i class="fa-solid fa-gift" aria-hidden="true"></i> Giveaways</dt>
+                    <dd class="price-row-val val-gold">Unlimited ∞</dd>
+                </div>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-coins" aria-hidden="true"></i> Economy bonus</dt>
+                    <dd class="price-row-val val-gold">+50% coins ∞</dd>
+                </div>
+                <div class="price-row">
+                    <dt class="price-row-lbl"><i class="fa-solid fa-dice" aria-hidden="true"></i> Gambling games</dt>
                     <dd class="price-row-val val-gold">Unlimited ∞</dd>
                 </div>
                 <div class="price-row">
@@ -1460,23 +1548,31 @@ footer {
     <div class="faq-list">
         <div class="faq-item">
             <button class="faq-q" aria-expanded="false">Is Mythx free to use?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-            <div class="faq-a"><div class="faq-a-inner">Yes! Mythx is completely free to use with generous limits. You can upgrade to Premium for unlimited features via our support server.</div></div>
+            <div class="faq-a"><div class="faq-a-inner">Yes! Mythx is completely free to use with generous limits. You can upgrade to Premium for unlimited features and +50% economy bonuses via our support server.</div></div>
         </div>
         <div class="faq-item">
             <button class="faq-q" aria-expanded="false">How do I get Premium?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-            <div class="faq-a"><div class="faq-a-inner">Join our support server at discord.gg/sfdRGj7Gqr and ask about Premium. You'll receive a license key to activate via the <code>/premium</code> command.</div></div>
+            <div class="faq-a"><div class="faq-a-inner">Join our support server at discord.gg/sfdRGj7Gqr and ask about Premium. You'll receive a license key to activate via the <code>/premium</code> command in your server.</div></div>
         </div>
         <div class="faq-item">
             <button class="faq-q" aria-expanded="false">Can I copy emojis from any server?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner">Yes, Mythx can copy emojis and stickers from any server where you can see them. The bot handles compression and formatting automatically.</div></div>
         </div>
         <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">What permissions does Mythx need?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-            <div class="faq-a"><div class="faq-a-inner">Mythx needs Manage Emojis &amp; Stickers, Send Messages, Embed Links, and Read Message History permissions to function correctly.</div></div>
+            <button class="faq-q" aria-expanded="false">How does the economy system work?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner">Earn coins daily via <code>/daily</code> (up to 150 + streak bonus) and hourly via <code>/work</code>. Store them safely in your bank with <code>/deposit</code>, transfer to friends with <code>/pay</code>, or try to steal from others with <code>/rob</code>. Premium members earn 50% more on every payout.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">What gambling games are available?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner">Mythx has five casino-style games: <code>/coinflip</code> (2x), <code>/dice</code> (up to 5x), <code>/slots</code> (up to 25x jackpot), <code>/blackjack</code> (2.5x natural), and <code>/roulette</code> (up to 36x straight). All bets use your coin wallet.</div></div>
         </div>
         <div class="faq-item">
             <button class="faq-q" aria-expanded="false">How do giveaways work?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-            <div class="faq-a"><div class="faq-a-inner">Use <code>/giveaway start</code> to create a giveaway. Set the prize, duration, and number of winners. Users react to enter, and Mythx picks winners automatically when time's up.</div></div>
+            <div class="faq-a"><div class="faq-a-inner">Use <code>/giveaway create</code> to start a giveaway. Set the prize, duration (seconds to months), and winner count (1–20). Users click Enter to join, and Mythx picks winners automatically when time's up. You can edit or end it early at any time.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">What permissions does Mythx need?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner">Mythx needs Manage Emojis &amp; Stickers, Send Messages, Embed Links, and Read Message History permissions to function correctly.</div></div>
         </div>
     </div>
 </section>
@@ -1490,7 +1586,7 @@ footer {
             <div class="footer-logo-box"><img src="logo.png" alt="Mythx" width="30" height="30"></div>
             <span class="mythx">Mythx</span>
         </a>
-        <p class="footer-desc">Mythx is a powerful Discord bot for modern communities. Emojis, stickers, giveaways — all in one.</p>
+        <p class="footer-desc">Mythx is a powerful Discord bot for modern communities. Emojis, stickers, giveaways, economy, gambling — all in one.</p>
         <div class="footer-social">
             <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Discord">
                 <i class="fa-brands fa-discord" aria-hidden="true"></i>
