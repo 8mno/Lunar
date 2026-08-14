@@ -203,7 +203,7 @@
             <div class="hiw-num">Step 02</div>
             <div class="hiw-ico"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h4>Set Your Channel</h4>
-            <p>Use <code>/setup</code> to pick where the bot listens and posts.</p>
+            <p>Use <code>/setchannel</code> to pick where the bot listens and posts.</p>
         </div>
         <div class="hiw-card" data-reveal style="--d:3">
             <div class="hiw-num">Step 03</div>
@@ -432,11 +432,15 @@
             <input type="search" class="cmd-search" id="cmdSearch" placeholder="Search commands…" aria-label="Search commands" oninput="onSearch(this.value)" autocomplete="off">
         </div>
     </div>
-    <div class="cmd-tabs" id="cmdTabs" role="tablist" aria-label="Command categories"></div>
+    <div class="cmd-tabs" id="cmdTabs" role="tablist" aria-label="Command categories">
+        <div class="cmd-tab-skel"></div><div class="cmd-tab-skel w70"></div><div class="cmd-tab-skel w60"></div><div class="cmd-tab-skel w80"></div><div class="cmd-tab-skel w65"></div><div class="cmd-tab-skel w55"></div>
+    </div>
     <div id="cmdContent" aria-live="polite" aria-atomic="false">
-        <div class="cmd-state loading">
-            <i class="fa-solid fa-circle-notch" aria-hidden="true"></i>
-            <span>Loading commands…</span>
+        <div class="cmd-grid" id="cmdSkelGrid">
+            <div class="cmd-card-skel"><div class="cmd-skel-icon"></div><div class="cmd-skel-lines"><div class="cmd-skel-line w60"></div><div class="cmd-skel-line w95"></div><div class="cmd-skel-line w80"></div></div></div>
+            <div class="cmd-card-skel"><div class="cmd-skel-icon"></div><div class="cmd-skel-lines"><div class="cmd-skel-line w50"></div><div class="cmd-skel-line w90"></div><div class="cmd-skel-line w70"></div></div></div>
+            <div class="cmd-card-skel"><div class="cmd-skel-icon"></div><div class="cmd-skel-lines"><div class="cmd-skel-line w65"></div><div class="cmd-skel-line w85"></div><div class="cmd-skel-line w75"></div></div></div>
+            <div class="cmd-card-skel"><div class="cmd-skel-icon"></div><div class="cmd-skel-lines"><div class="cmd-skel-line w55"></div><div class="cmd-skel-line w95"></div><div class="cmd-skel-line w60"></div></div></div>
         </div>
     </div>
 </section>
