@@ -10,14 +10,14 @@
           "icon": "fa-solid fa-circle-question"
         },
         {
-          "name": "invite",
-          "description": "Get the bot invite link and support server link.",
-          "icon": "fa-solid fa-link"
-        },
-        {
           "name": "user",
           "description": "View detailed info about any user: ID, join dates, Discord badges, avatar, banner, and emoji/sticker contributions. Defaults to yourself if no user is specified.",
           "icon": "fa-solid fa-user"
+        },
+        {
+          "name": "invite",
+          "description": "Get the bot invite link and support server link.",
+          "icon": "fa-solid fa-link"
         },
         {
           "name": "rate",
@@ -31,7 +31,7 @@
         },
         {
           "name": "afk",
-          "description": "Toggle AFK mode on or off. Adds [AFK] before your nickname while away and notifies anyone who mentions you. When you return, you'll see a full summary of all mentions.",
+          "description": "Toggle AFK mode on or off. While AFK, [AFK] is added to your nickname and anyone who mentions you will be notified. When you return, you'll see a summary of all mentions.",
           "icon": "fa-solid fa-moon"
         }
       ]
@@ -140,18 +140,18 @@
         },
         {
           "name": "giveaway edit",
-          "description": "Edit an active giveaway by its message ID. You can change the prize, winner count, description, image, or add/remove time from the duration.",
+          "description": "Edit an active giveaway by its message ID. Change the prize, winner count, description, image, or add/remove time from the duration.",
           "icon": "fa-solid fa-pen-to-square"
-        },
-        {
-          "name": "giveaway end",
-          "description": "End a giveaway early by its message ID and immediately pick winners.",
-          "icon": "fa-solid fa-stop"
         },
         {
           "name": "giveaway reroll",
           "description": "Reroll winners for an already-ended giveaway. Optionally specify a new winner count.",
           "icon": "fa-solid fa-rotate"
+        },
+        {
+          "name": "giveaway end",
+          "description": "End a giveaway early by its message ID and immediately pick winners.",
+          "icon": "fa-solid fa-stop"
         }
       ]
     },
@@ -160,21 +160,15 @@
       "icon": "fa-solid fa-shield-halved",
       "commands": [
         {
+          "name": "setup",
+          "description": "Configure the bot for this server. Choose an action from the dropdown: Set Bot Channel (pick a channel for the bot to watch, sends a welcome message there) or Remove Bot Channel (stops the bot from watching a channel). Requires Manage Server permission.",
+          "icon": "fa-solid fa-sliders",
+          "manageGuild": true
+        },
+        {
           "name": "premium",
           "description": "Open the premium panel to view and manage your server's premium subscription.",
           "icon": "fa-solid fa-crown"
-        },
-        {
-          "name": "setchannel",
-          "description": "Set the bot's main channel. The bot will send a welcome message to that channel. Requires Manage Server permission.",
-          "icon": "fa-solid fa-hashtag",
-          "manageGuild": true
-        },
-        {
-          "name": "removechannel",
-          "description": "Remove the currently set bot channel. The bot will stop responding until a new channel is set. Requires Manage Server permission.",
-          "icon": "fa-solid fa-trash",
-          "manageGuild": true
         }
       ]
     }

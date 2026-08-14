@@ -5,1079 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mythx — The Ultimate Discord Bot</title>
 <meta name="description" content="Automate, protect and elevate your Discord server with Mythx — intelligent moderation, emoji & sticker management, powerful giveaways and deep customization.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="logo.png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Mythx — The Ultimate Discord Bot">
+<meta property="og:description" content="Emojis, stickers, giveaways, economy, and casino games — all in one beautifully designed Discord bot.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07080f">
+
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<style>
-/* ═══════════════════════ DESIGN TOKENS ═══════════════════════ */
-:root {
-    --bg:       #07080f;
-    --bg2:      #0a0b16;
-    --card:     #0e1020;
-    --card2:    #121528;
-    --accent:   #7B5CF0;
-    --accent-b: #3D6FE8;
-    --accent2:  #9D82F5;
-    --accent3:  #b8a6f8;
-    --sky:      #4EAAFF;
-    --sky-dim:  rgba(78,170,255,0.13);
-    --gold:     #E8B94A;
-    --gold-b:   #F0C96A;
-    --gold-dim: rgba(232,185,74,0.13);
-    --text:     #eef0ff;
-    --muted:    #6b6f99;
-    --muted2:   #9096c0;
-    --border:   rgba(123,92,240,0.13);
-    --border-h: rgba(123,92,240,0.42);
-    --glow:     rgba(123,92,240,0.25);
-    --r-xl: 28px;
-    --r-lg: 20px;
-    --r-md: 14px;
-    --r-sm: 8px;
-    --grad-brand: linear-gradient(135deg, var(--accent) 0%, var(--accent-b) 60%, var(--sky) 100%);
-    --grad-gold:  linear-gradient(135deg, var(--gold) 0%, var(--gold-b) 100%);
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --dur-fast: 200ms;
-    --dur-med:  300ms;
-}
-
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { background: var(--bg); color: var(--text); font-family: 'Rubik', sans-serif; overflow-x: hidden; }
-
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--bg2); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 20px; }
-
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; top: -100%; left: 16px; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: var(--r-sm); font-weight: 600; font-size: .9rem; text-decoration: none; z-index: 9999; transition: top var(--dur-fast); }
-.skip-link:focus { top: 16px; }
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(rgba(123,92,240,0.055) 1px, transparent 1px);
-    background-size: 32px 32px;
-}
-.bg-gradient {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(123,92,240,0.22) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 40% at 100% 80%, rgba(78,170,255,0.09) 0%, transparent 60%),
-                radial-gradient(ellipse 50% 40% at 0% 60%, rgba(61,111,232,0.07) 0%, transparent 60%);
-}
-
-.mythx {
-    background: var(--grad-brand);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: glow-breathe 3.5s ease-in-out infinite;
-}
-@keyframes glow-breathe {
-    0%, 100% { filter: drop-shadow(0 0 12px rgba(123,92,240,0.45)); }
-    50% { filter: drop-shadow(0 0 28px rgba(78,170,255,0.65)); }
-}
-
-/* ═══════════════════════ NAV ═══════════════════════ */
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    padding: 0 6%;
-    height: 68px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(7,8,15,0.6);
-    border-bottom: 1px solid var(--border);
-    transition: background var(--dur-med);
-}
-@supports (backdrop-filter: blur(1px)) {
-    header { backdrop-filter: blur(20px) saturate(1.4); }
-}
-header.scrolled { background: rgba(7,8,15,0.92); }
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 800;
-    font-size: 1.25rem;
-}
-.logo-box {
-    width: 34px; height: 34px;
-    border-radius: 9px;
-    overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-}
-.logo-box img {
-    width: 100%; height: 100%; object-fit: contain;
-    filter: drop-shadow(0 0 7px rgba(123,92,240,0.6));
-    transition: filter var(--dur-med), transform var(--dur-med);
-}
-.logo:hover .logo-box img { filter: drop-shadow(0 0 14px rgba(78,170,255,0.9)); transform: scale(1.08); }
-
-nav { display: flex; align-items: center; gap: 6px; }
-nav a {
-    padding: 7px 15px;
-    border-radius: 999px;
-    text-decoration: none;
-    color: var(--muted2);
-    font-size: .88rem;
-    font-weight: 500;
-    transition: color var(--dur-fast), background var(--dur-fast);
-}
-nav a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-nav a.nav-active { color: var(--text); background: rgba(255,255,255,0.08); }
-
-.nav-invite {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 20px;
-    background: var(--text);
-    color: var(--bg) !important;
-    border-radius: 999px;
-    font-size: .86rem !important;
-    font-weight: 700 !important;
-    text-decoration: none;
-    margin-left: 8px;
-    transition: opacity var(--dur-fast), transform var(--dur-fast) !important;
-}
-.nav-invite:hover { opacity: .88; transform: translateY(-1px) !important; background: var(--text) !important; }
-
-.burger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 5px;
-    background: none;
-    border: none;
-}
-.burger span { display: block; width: 21px; height: 1.8px; background: var(--text); border-radius: 2px; transition: transform var(--dur-med), opacity var(--dur-med); }
-.burger.open span:nth-child(1) { transform: translateY(6.8px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-6.8px) rotate(-45deg); }
-
-.mob-menu {
-    display: none;
-    position: fixed;
-    top: 68px; left: 0;
-    width: 100%;
-    background: rgba(7,8,15,0.97);
-    border-bottom: 1px solid var(--border);
-    z-index: 999;
-    flex-direction: column;
-    padding: 22px 7%;
-    gap: 6px;
-}
-@supports (backdrop-filter: blur(1px)) { .mob-menu { backdrop-filter: blur(20px); } }
-.mob-menu.open { display: flex; }
-.mob-menu a {
-    color: var(--muted2);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: .97rem;
-    padding: 10px 14px;
-    border-radius: var(--r-md);
-    transition: color var(--dur-fast), background var(--dur-fast);
-}
-.mob-menu a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-
-/* ═══════════════════════ HERO ═══════════════════════ */
-.hero {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 140px 24px 100px;
-    gap: 0;
-}
-
-.hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: var(--muted2);
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: .8rem;
-    font-weight: 500;
-    margin-bottom: 36px;
-}
-.hero-pill i { color: var(--accent2); font-size: .72rem; }
-
-.hero h1 {
-    font-size: clamp(3rem, 8vw, 6.5rem);
-    line-height: 1.02;
-    font-weight: 900;
-    max-width: 1000px;
-    margin-bottom: 24px;
-    letter-spacing: -2px;
-}
-.hero h1 span { display: block; }
-
-.hero-desc {
-    max-width: 520px;
-    color: var(--muted2);
-    font-size: 1rem;
-    line-height: 1.8;
-    margin-bottom: 44px;
-}
-
-.btns {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 80px;
-}
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 13px 26px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: .93rem;
-    text-decoration: none;
-    cursor: pointer;
-    border: none;
-    transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med), opacity var(--dur-fast);
-}
-.btn-primary {
-    background: var(--text);
-    color: var(--bg);
-}
-.btn-primary:hover { transform: translateY(-2px); opacity: .88; }
-.btn-outline {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: var(--text);
-}
-.btn-outline:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
-
-.hero-preview {
-    position: relative;
-    max-width: 420px;
-    margin: 0 auto 80px;
-}
-.preview-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: var(--r-xl);
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
-}
-.preview-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% -20%, rgba(123,92,240,0.15), transparent 65%);
-    pointer-events: none;
-}
-.preview-logo {
-    width: 80px; height: 80px;
-    border-radius: 20px;
-    background: var(--grad-brand);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2rem;
-    color: #fff;
-    margin: 0 auto 16px;
-    box-shadow: 0 12px 40px rgba(123,92,240,0.4);
-}
-.preview-logo img { width: 60px; height: 60px; object-fit: contain; filter: brightness(10); }
-.preview-name { font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 4px; }
-.preview-status { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted2); font-size: .82rem; }
-.preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.6); }
-
-.float-badge {
-    position: absolute;
-    background: var(--card2);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 14px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: .82rem;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    backdrop-filter: blur(10px);
-}
-.float-badge.latency {
-    top: -16px; right: -24px;
-    animation: float-y 3s ease-in-out infinite;
-}
-.float-badge.commands {
-    bottom: -16px; left: -24px;
-    animation: float-y 3s ease-in-out infinite 1.5s;
-}
-@keyframes float-y {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-.float-badge i { color: var(--accent2); }
-.float-val { font-size: 1rem; font-weight: 800; }
-
-.stats-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 0 12px;
-}
-.stat-chip {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 20px 28px;
-    text-align: center;
-    min-width: 140px;
-    flex: 1;
-    max-width: 180px;
-    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
-}
-.stat-chip:hover { transform: translateY(-4px); border-color: var(--border-h); }
-.stat-chip-num {
-    font-size: 1.7rem;
-    font-weight: 900;
-    margin-bottom: 4px;
-    min-height: 2rem;
-}
-.stat-chip-lbl { color: var(--muted); font-size: .78rem; font-weight: 500; }
-.stat-chip.feat .stat-chip-num { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-
-/* ═══════════════════════ SECTION SHARED ═══════════════════════ */
-section { position: relative; z-index: 1; }
-.section-wrap { padding: 100px 7%; }
-.section-label {
-    display: block;
-    text-align: center;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 16px;
-}
-.section-title {
-    text-align: center;
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    margin-bottom: 16px;
-    line-height: 1.1;
-}
-.section-sub {
-    text-align: center;
-    color: var(--muted2);
-    font-size: .95rem;
-    line-height: 1.8;
-    max-width: 560px;
-    margin: 0 auto 64px;
-}
-
-/* ═══════════════════════ FEATURES ═══════════════════════ */
-.feat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-.feat-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: var(--r-xl);
-    padding: 36px 32px;
-    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med);
-    position: relative;
-    overflow: hidden;
-}
-.feat-card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: var(--grad-brand);
-    opacity: 0;
-    transition: opacity var(--dur-med);
-}
-.feat-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
-.feat-card:hover::after { opacity: 1; }
-
-.feat-icon-wrap {
-    width: 52px; height: 52px;
-    border-radius: 14px;
-    background: rgba(255,255,255,0.06);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 22px;
-    font-size: 1.3rem;
-    transition: background var(--dur-med), transform var(--dur-med);
-}
-.feat-card:hover .feat-icon-wrap { background: rgba(123,92,240,0.14); transform: scale(1.06); }
-.feat-icon-wrap i { color: var(--muted2); transition: color var(--dur-med); }
-.feat-card:hover .feat-icon-wrap i { color: var(--text); }
-
-.feat-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
-.feat-card p { color: var(--muted2); font-size: .88rem; line-height: 1.75; }
-
-.feat-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 6px;
-    margin-bottom: 12px;
-}
-.feat-badge-premium { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,185,74,0.3); }
-.feat-badge-new { background: rgba(78,170,255,0.1); color: var(--sky); border: 1px solid rgba(78,170,255,0.25); }
-
-/* ═══════════════════════ HOW IT WORKS ═══════════════════════ */
-.hiw-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-.hiw-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: var(--r-xl);
-    padding: 36px 28px;
-    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
-}
-.hiw-card:hover { transform: translateY(-6px); border-color: rgba(123,92,240,0.25); }
-.hiw-num {
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-.hiw-ico {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.06);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    color: var(--muted2);
-    margin-bottom: 16px;
-}
-.hiw-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
-.hiw-card p { color: var(--muted2); font-size: .85rem; line-height: 1.7; }
-
-/* ═══════════════════════ GIVEAWAY ═══════════════════════ */
-.gw-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-}
-.gw-text h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    margin-bottom: 18px;
-    line-height: 1.15;
-}
-.gw-text p { color: var(--muted2); line-height: 1.8; margin-bottom: 32px; font-size: .95rem; }
-.gw-feats { display: flex; flex-direction: column; gap: 12px; }
-.gw-feat { display: flex; align-items: center; gap: 12px; color: var(--muted2); font-size: .88rem; }
-.gw-feat i { color: var(--text); font-size: .8rem; width: 16px; opacity: .7; }
-
-.gw-mock {
-    background: #1e1f22;
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.07);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-}
-.gw-mock-top {
-    background: #2b2d31;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-.gw-mock-top .dot { width: 10px; height: 10px; border-radius: 50%; }
-.gw-mock-top .dot-r { background: #ff5f57; }
-.gw-mock-top .dot-y { background: #febc2e; }
-.gw-mock-top .dot-g { background: #28c840; }
-.gw-mock-channel { color: var(--muted); font-size: .82rem; margin-left: 6px; font-family: monospace; }
-
-.gw-mock-body { padding: 20px 20px 20px 16px; display: flex; gap: 12px; }
-.gw-mock-av { width: 38px; height: 38px; border-radius: 50%; background: var(--grad-brand); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-.gw-mock-content { flex: 1; }
-.gw-mock-header-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-.gw-mock-bot { font-weight: 700; font-size: .9rem; }
-.gw-mock-botbadge { background: var(--accent); color: #fff; font-size: .6rem; padding: 1px 5px; border-radius: 3px; font-weight: 700; }
-.gw-mock-ts { color: var(--muted); font-size: .72rem; }
-.gw-embed {
-    background: #2b2d31;
-    border-radius: 8px;
-    border-left: 4px solid var(--accent);
-    overflow: hidden;
-    margin-top: 4px;
-}
-.gw-embed-inner { padding: 14px 16px; }
-.gw-embed-title { font-weight: 800; font-size: .92rem; margin-bottom: 8px; }
-.gw-embed-field { color: #b5bac1; font-size: .83rem; line-height: 1.7; }
-.gw-embed-field span { color: var(--text); font-weight: 600; }
-.gw-embed-footer { background: rgba(0,0,0,0.2); padding: 8px 16px; font-size: .75rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
-.gw-enter-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: var(--grad-brand);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 9px 18px;
-    font-size: .85rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: transform var(--dur-fast), opacity var(--dur-fast);
-}
-.gw-enter-btn:hover { transform: translateY(-1px); opacity: .9; }
-
-/* ═══════════════════════ PRICING ═══════════════════════ */
-.pricing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    max-width: 780px;
-    margin: 0 auto;
-}
-.price-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: var(--r-xl);
-    padding: 36px;
-    position: relative;
-    overflow: hidden;
-}
-.price-card.premium {
-    border-color: rgba(232,185,74,0.3);
-    background: linear-gradient(140deg, var(--card), rgba(232,185,74,0.05));
-}
-.price-card.premium::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: var(--grad-gold);
-}
-.price-tier { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-.price-tier-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
-.tier-free { background: rgba(255,255,255,0.06); color: var(--muted2); }
-.tier-prem { background: var(--gold-dim); color: var(--gold); }
-.price-tier-name { font-weight: 800; font-size: 1.1rem; }
-.name-free { color: var(--text); }
-.name-prem { color: var(--gold); }
-.price-rows { display: flex; flex-direction: column; gap: 10px; }
-.price-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-.price-row:last-child { border-bottom: none; }
-.price-row-lbl { color: var(--muted2); font-size: .86rem; display: flex; align-items: center; gap: 8px; }
-.price-row-lbl i { color: var(--muted); font-size: .75rem; width: 12px; }
-.price-row-val { font-weight: 700; font-size: .88rem; }
-.val-free { color: var(--text); }
-.val-inf { color: var(--sky); }
-.val-gold { color: var(--gold); }
-.price-cta {
-    margin-top: 24px;
-    display: flex; align-items: center; gap: 8px;
-    padding: 12px 22px;
-    border-radius: var(--r-lg);
-    font-weight: 700;
-    font-size: .88rem;
-    width: 100%; justify-content: center;
-    cursor: pointer;
-    text-decoration: none;
-    background: var(--grad-gold);
-    color: #0a0800;
-    border: none;
-    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
-    box-shadow: 0 4px 20px rgba(232,185,74,0.3);
-}
-.price-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(232,185,74,0.45); }
-
-/* ═══════════════════════ SERVERS MARQUEE ═══════════════════════ */
-.servers-wrap { padding: 0 0 100px; }
-.marquee-outer {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-}
-.marquee-track {
-    display: flex;
-    gap: 14px;
-    width: max-content;
-    animation: marquee-scroll 40s linear infinite;
-}
-.marquee-outer:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-.msrv-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 18px;
-    padding: 12px 18px 12px 12px;
-    display: flex; align-items: center; gap: 12px;
-    flex-shrink: 0; min-width: 190px;
-    transition: border-color var(--dur-med), transform var(--dur-med);
-}
-.msrv-card:hover { border-color: rgba(123,92,240,0.35); transform: translateY(-3px); }
-.msrv-icon-wrap { position: relative; flex-shrink: 0; width: 44px; height: 44px; }
-.msrv-icon { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.1); background: var(--card2); display: block; }
-.msrv-icon-fallback { width: 44px; height: 44px; border-radius: 13px; background: var(--grad-brand); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 900; color: #fff; }
-.msrv-dot { position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; background: #22c55e; border: 2px solid var(--card); box-shadow: 0 0 6px rgba(34,197,94,0.55); }
-.msrv-name { font-weight: 700; font-size: .87rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; margin-bottom: 3px; display: block; }
-.msrv-members { display: flex; align-items: center; gap: 5px; color: var(--muted2); font-size: .74rem; }
-.msrv-members i { color: var(--accent2); font-size: .66rem; }
-.msrv-skel { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 12px 18px 12px 12px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 190px; }
-.msrv-skel-icon { width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
-.msrv-skel-text { display: flex; flex-direction: column; gap: 7px; }
-.msrv-skel-name { width: 100px; height: 11px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
-.msrv-skel-mem { width: 65px; height: 9px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
-
-/* ═══════════════════════ COMMANDS ═══════════════════════ */
-.cmd-section { padding: 0 7% 100px; }
-.search-box-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
-.search-inner { position: relative; width: 100%; max-width: 400px; }
-.search-inner i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
-.cmd-search { width: 100%; padding: 11px 16px 11px 40px; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; color: var(--text); font-family: 'Rubik', sans-serif; font-size: .9rem; outline: none; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
-.cmd-search::placeholder { color: var(--muted); }
-.cmd-search:focus { border-color: rgba(123,92,240,0.4); box-shadow: 0 0 0 3px rgba(123,92,240,0.12); }
-
-.cmd-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
-.cmd-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); background: transparent; color: var(--muted2); font-family: 'Rubik', sans-serif; font-size: .83rem; font-weight: 600; cursor: pointer; transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast); }
-.cmd-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); }
-.cmd-tab.active { background: var(--text); border-color: transparent; color: var(--bg); }
-
-.cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.cmd-card { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--r-xl); padding: 22px 24px; display: flex; align-items: flex-start; gap: 15px; opacity: 0; transform: translateY(14px); animation: card-in .38s var(--ease-out) forwards; transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med); }
-@keyframes card-in { to { opacity: 1; transform: translateY(0); } }
-.cmd-card:hover { transform: translateY(-4px); border-color: rgba(123,92,240,0.25); }
-.cmd-ico { flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; }
-.cmd-ico i { color: var(--muted2); font-size: 16px; }
-.cmd-card:hover .cmd-ico { background: rgba(123,92,240,0.12); }
-.cmd-card:hover .cmd-ico i { color: var(--text); }
-.cmd-body { flex: 1; }
-.cmd-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; margin-bottom: 7px; }
-.badge-admin { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
-.badge-manage { background: rgba(232,185,74,0.1); color: var(--gold); border: 1px solid rgba(232,185,74,0.25); }
-.badge-premium { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,185,74,0.25); }
-.cmd-name { font-size: .92rem; font-weight: 700; margin-bottom: 5px; }
-.cmd-desc { color: var(--muted2); font-size: .85rem; line-height: 1.65; }
-.cmd-subs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
-.cmd-sub { display: inline-block; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 2px 8px; font-size: .72rem; color: var(--muted2); font-weight: 600; font-family: monospace; }
-.cmd-state { text-align: center; color: var(--muted); padding: 80px 0; font-size: .92rem; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.cmd-state.loading i { color: var(--accent); font-size: 1.5rem; animation: spin .8s linear infinite; }
-.cmd-state.error i { color: #f87171; font-size: 1.8rem; }
-.cmd-retry { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 999px; background: rgba(123,92,240,0.12); border: 1px solid var(--border-h); color: var(--accent2); font-family: 'Rubik', sans-serif; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background var(--dur-fast), transform var(--dur-fast); }
-.cmd-retry:hover { background: rgba(123,92,240,0.22); transform: translateY(-2px); }
-.cmd-count-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--muted2); padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; margin-bottom: 10px; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ═══════════════════════ TEAM ═══════════════════════ */
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
-    max-width: 960px;
-    margin: 0 auto;
-}
-.team-grid.count-1 { grid-template-columns: minmax(260px, 380px); justify-content: center; }
-.team-grid.count-2 { grid-template-columns: repeat(2, minmax(260px, 420px)); justify-content: center; }
-
-.team-card {
-    --card-primary:     #7B5CF0;
-    --card-accent:      #4EAAFF;
-    --card-primary-rgb: 123, 92, 240;
-    --card-accent-rgb:  78, 170, 255;
-
-    position: relative;
-    background: linear-gradient(
-        160deg,
-        rgba(var(--card-primary-rgb), 0.18) 0%,
-        rgba(var(--card-primary-rgb), 0.08) 35%,
-        rgba(var(--card-accent-rgb),  0.06) 100%
-    );
-    border: 1px solid rgba(var(--card-primary-rgb), 0.35);
-    border-radius: var(--r-xl);
-    overflow: hidden;
-    transition: transform var(--dur-med) var(--ease-out),
-                border-color var(--dur-med),
-                box-shadow var(--dur-med);
-}
-.team-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(var(--card-primary-rgb), 0.65);
-    box-shadow: 0 24px 60px rgba(var(--card-primary-rgb), 0.22),
-                0  4px 20px rgba(var(--card-accent-rgb),  0.12);
-}
-.team-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg,
-        rgba(var(--card-primary-rgb), 0.0) 0%,
-        rgba(var(--card-primary-rgb), 0.8) 40%,
-        rgba(var(--card-accent-rgb),  0.8) 60%,
-        rgba(var(--card-accent-rgb),  0.0) 100%
-    );
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* ─── Developer Banner ─── */
-.dev-banner {
-    position: relative;
-    width: 100%;
-    height: 110px;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-.dev-banner-bg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-.dev-banner-gradient {
-    width: 100%;
-    height: 100%;
-}
-.dev-banner::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%);
-    pointer-events: none;
-}
-
-.team-card-body {
-    padding: 0 28px 28px;
-    text-align: center;
-    background: radial-gradient(
-        ellipse 70% 50% at 50% 0%,
-        rgba(var(--card-accent-rgb), 0.07) 0%,
-        transparent 70%
-    );
-}
-
-.team-avatar {
-    width: 76px; height: 76px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.9rem;
-    font-weight: 800;
-    margin: -38px auto 14px;
-    position: relative;
-    z-index: 2;
-    border: 3px solid var(--card);
-    background: linear-gradient(135deg,
-        var(--card-primary, #7B5CF0) 0%,
-        var(--card-accent,  #4EAAFF) 100%
-    );
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow:
-        0 0 0 2px rgba(var(--card-primary-rgb, 123,92,240), 0.45),
-        0 8px 24px rgba(var(--card-primary-rgb, 123,92,240), 0.30);
-}
-.team-avatar img {
-    width: 100%; height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-}
-
-.team-name  { font-weight: 800; font-size: 1.08rem; margin-bottom: 5px; }
-.team-role  { color: rgba(var(--card-accent-rgb), 1); font-size: .82rem; margin-bottom: 12px; font-weight: 600; }
-.team-bio   { color: var(--muted2); font-size: .83rem; line-height: 1.65; margin-bottom: 20px; }
-.team-links { display: flex; justify-content: center; gap: 10px; }
-.team-link  {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(var(--card-primary-rgb), 0.3);
-    background: rgba(var(--card-primary-rgb), 0.08);
-    display: flex; align-items: center; justify-content: center;
-    color: rgba(var(--card-accent-rgb), 0.9);
-    text-decoration: none;
-    font-size: .85rem;
-    transition: color var(--dur-fast), border-color var(--dur-fast),
-                background var(--dur-fast), transform var(--dur-fast);
-}
-.team-link:hover {
-    color: #fff;
-    border-color: rgba(var(--card-primary-rgb), 0.7);
-    background: rgba(var(--card-primary-rgb), 0.22);
-    transform: translateY(-2px);
-}
-
-.team-skel-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: var(--r-xl);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-.team-skel-banner {
-    width: 100%; height: 110px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s infinite;
-}
-.team-skel-body {
-    padding: 0 28px 28px;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-}
-.team-skel-av {
-    width: 76px; height: 76px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s infinite;
-    margin-top: -38px;
-    border: 3px solid var(--card);
-    flex-shrink: 0;
-}
-.team-skel-line {
-    height: 10px; border-radius: 6px; width: 100%;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s infinite;
-}
-.team-skel-line.w80 { width: 80%; }
-.team-skel-line.w55 { width: 55%; }
-.team-skel-line.w95 { width: 95%; }
-.team-skel-line.w70 { width: 70%; }
-
-/* ═══════════════════════ FAQ ═══════════════════════ */
-.faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-.faq-item { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--r-lg); overflow: hidden; }
-.faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; background: none; border: none; color: var(--text); font-family: 'Rubik', sans-serif; font-size: .93rem; font-weight: 700; text-align: left; cursor: pointer; transition: background var(--dur-fast); }
-.faq-q:hover { background: rgba(255,255,255,0.03); }
-.faq-q i { color: var(--muted2); font-size: .8rem; transition: transform var(--dur-med); flex-shrink: 0; }
-.faq-item.open .faq-q i { transform: rotate(180deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s var(--ease-out); }
-.faq-a-inner { padding: 0 24px 20px; color: var(--muted2); font-size: .88rem; line-height: 1.75; }
-
-/* ═══════════════════════ FOOTER ═══════════════════════ */
-footer {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: var(--r-xl);
-    margin: 0 7% 40px;
-    padding: 52px 60px;
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 60px;
-    align-items: start;
-}
-.footer-brand { display: flex; flex-direction: column; gap: 12px; }
-.footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.15rem; }
-.footer-logo-box { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; }
-.footer-logo-box img { width: 100%; height: 100%; object-fit: contain; }
-.footer-desc { color: var(--muted2); font-size: .85rem; line-height: 1.7; max-width: 280px; }
-.footer-social { display: flex; gap: 8px; margin-top: 4px; }
-.footer-social-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; color: var(--muted2); text-decoration: none; font-size: .85rem; transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
-.footer-social-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
-.footer-col h5 { font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.footer-col a { color: var(--muted2); text-decoration: none; font-size: .86rem; font-weight: 500; transition: color var(--dur-fast); }
-.footer-col a:hover { color: var(--text); }
-.footer-bottom {
-    grid-column: 1 / -1;
-    padding-top: 32px;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.footer-copy { color: var(--muted); font-size: .78rem; text-align: center; }
-.footer-copy a { color: var(--accent2); text-decoration: none; font-weight: 600; }
-
-/* ═══════════════════════ TOAST ═══════════════════════ */
-#toast { position: fixed; bottom: 28px; right: 28px; z-index: 9999; background: var(--card2); border: 1px solid var(--border-h); border-radius: var(--r-md); padding: 14px 18px; display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 500; box-shadow: 0 16px 40px rgba(0,0,0,0.4); transform: translateY(80px); opacity: 0; transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .35s; pointer-events: none; }
-#toast.show { transform: translateY(0); opacity: 1; }
-#toast i { color: var(--sky); font-size: 1rem; }
-
-.skel { display: inline-block; width: 70px; height: 1.6rem; vertical-align: middle; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(123,92,240,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; border-radius: 6px; }
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-/* ═══════════════════════ RESPONSIVE ═══════════════════════ */
-
-/* Large desktop (1280+) */
-@media (min-width: 1280px) {
-    .feat-grid { grid-template-columns: repeat(3, 1fr); }
-    .hiw-steps { grid-template-columns: repeat(4, 1fr); }
-}
-
-/* Laptop / small desktop (1025–1279) */
-@media (max-width: 1279px) and (min-width: 1025px) {
-    .feat-grid { grid-template-columns: repeat(3, 1fr); }
-    .hiw-steps { grid-template-columns: repeat(4, 1fr); }
-    .pricing-grid { max-width: 680px; }
-    footer { padding: 40px 48px; gap: 48px; }
-}
-
-/* iPad landscape / small laptop (769–1024) */
-@media (max-width: 1024px) {
-    .feat-grid { grid-template-columns: repeat(2, 1fr); }
-    .hiw-steps { grid-template-columns: repeat(2, 1fr); }
-    .gw-grid   { grid-template-columns: 1fr; gap: 36px; }
-    .pricing-grid { max-width: 580px; }
-    footer { grid-template-columns: 1fr 1fr; gap: 36px; }
-    .footer-brand  { grid-column: 1 / -1; }
-    .footer-bottom { grid-column: 1 / -1; }
-    .hero-preview { max-width: 320px; }
-    .float-badge.latency  { right: 8px;  top: -10px; }
-    .float-badge.commands { left: 8px; bottom: -10px; }
-    .team-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
-    .dev-banner { height: 95px; }
-}
-
-/* iPad portrait (600–768) */
-@media (max-width: 768px) {
-    nav { display: none; }
-    .burger { display: flex; }
-    header { padding: 0 20px; }
-    .mob-menu { padding: 20px; gap: 4px; }
-
-    .hero { padding: 88px 20px 52px; min-height: auto; }
-    .hero-pill { font-size: .73rem; padding: 5px 13px; margin-bottom: 24px; }
-    .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); letter-spacing: -.5px; line-height: 1.08; margin-bottom: 16px; }
-    .hero-desc { font-size: .9rem; line-height: 1.75; margin-bottom: 28px; max-width: 100%; }
-    .btns { flex-direction: column; width: 100%; max-width: 280px; gap: 10px; margin-bottom: 40px; }
-    .btn { width: 100%; justify-content: center; padding: 12px 20px; }
-
-    .hero-preview { width: 100%; max-width: 260px; margin: 0 auto 40px; padding: 0 8px; }
-    .float-badge { position: static; display: inline-flex; animation: none; margin: 0; font-size: .75rem; padding: 6px 10px; }
-    .hero-preview-badges { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
-    .float-badge.latency, .float-badge.commands { top: auto; right: auto; bottom: auto; left: auto; }
-
-    .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; padding: 0; }
-    .stat-chip { min-width: 0; max-width: 100%; flex: none; padding: 16px 12px; }
-    .stat-chip-num { font-size: 1.3rem; min-height: 1.6rem; }
-    .stat-chip-lbl { font-size: .71rem; }
-
-    .section-wrap { padding: 56px 20px; }
-    .section-title { font-size: clamp(1.65rem, 7vw, 2.1rem); letter-spacing: -.5px; margin-bottom: 12px; }
-    .section-sub { font-size: .87rem; margin-bottom: 36px; }
-
-    .feat-grid { grid-template-columns: 1fr; gap: 12px; }
-    .feat-card  { padding: 24px 20px; border-radius: var(--r-lg); }
-
-    .hiw-steps { grid-template-columns: 1fr; gap: 12px; }
-    .hiw-card  { padding: 24px 20px; border-radius: var(--r-lg); }
-
-    .gw-grid { grid-template-columns: 1fr; gap: 28px; }
-    .gw-mock { display: none; }
-    .gw-text h2 { font-size: clamp(1.55rem, 6vw, 1.9rem); letter-spacing: -.5px; }
-    .gw-feats { gap: 10px; }
-    .gw-feat  { font-size: .85rem; }
-
-    .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
-    .price-card   { padding: 24px 20px; border-radius: var(--r-lg); }
-
-    .servers-wrap { padding: 0 0 60px; }
-    .servers-wrap > div { padding: 0 20px; }
-    .msrv-card { min-width: 155px; }
-
-    .cmd-section { padding: 0 20px 60px; }
-    .cmd-tabs { gap: 6px; }
-    .cmd-tab  { padding: 6px 11px; font-size: .77rem; }
-    .cmd-grid { grid-template-columns: 1fr; gap: 10px; }
-    .cmd-card { padding: 16px; border-radius: var(--r-lg); }
-
-    /* Team — single column on phone */
-    .team-grid,
-    .team-grid.count-1,
-    .team-grid.count-2 {
-        grid-template-columns: 1fr !important;
-        max-width: 400px;
-        margin: 0 auto;
-    }
-    .team-card-body { padding: 0 20px 24px; }
-    .dev-banner { height: 85px; }
-    .team-avatar { width: 68px; height: 68px; margin-top: -34px; font-size: 1.6rem; }
-
-    .faq-list { gap: 8px; }
-    .faq-q    { padding: 15px 18px; font-size: .87rem; }
-    .faq-a-inner { padding: 0 18px 15px; font-size: .84rem; }
-
-    footer { margin: 0 16px 20px; padding: 28px 20px; grid-template-columns: 1fr; gap: 24px; border-radius: var(--r-lg); }
-    .footer-brand  { grid-column: auto; }
-    .footer-desc   { max-width: 100%; }
-    .footer-bottom { grid-column: auto; }
-
-    /* Disable hover lift on touch screens to prevent sticky hover */
-    .feat-card:hover, .hiw-card:hover, .cmd-card:hover,
-    .stat-chip:hover, .price-card:hover, .team-card:hover,
-    .msrv-card:hover, .btn-primary:hover, .btn-outline:hover {
-        transform: none !important;
-        box-shadow: none !important;
-    }
-}
-
-/* Small phone (≤390) */
-@media (max-width: 390px) {
-    .hero h1 { font-size: 2rem; }
-    .hero-preview { max-width: 100%; padding: 0; }
-    .hero-preview-badges { justify-content: center; }
-    .stats-row { gap: 8px; }
-    .stat-chip { padding: 13px 8px; }
-    .stat-chip-num { font-size: 1.15rem; }
-    .stat-chip-lbl { font-size: .67rem; }
-    .section-title { font-size: 1.6rem; }
-    .cmd-tab { padding: 5px 9px; font-size: .73rem; }
-    footer { margin: 0 12px 16px; padding: 24px 16px; }
-    #toast { bottom: 16px; right: 12px; left: 12px; font-size: .82rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-    .marquee-track { animation: none !important; }
-    .mythx { animation: none; }
-}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to main content</a>
 <div class="bg-gradient" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header id="hdr" role="banner">
     <a href="#" class="logo" aria-label="Mythx Home">
@@ -1105,7 +57,6 @@ footer {
     <a href="#features" onclick="closeMenu()">Features</a>
     <a href="#commands" onclick="closeMenu()">Commands</a>
     <a href="#economy" onclick="closeMenu()">Economy</a>
-    <a href="#gambling" onclick="closeMenu()">Gambling</a>
     <a href="#about" onclick="closeMenu()">About</a>
     <a href="https://discord.gg/sfdRGj7Gqr" target="_blank" rel="noopener">Support</a>
     <a href="https://discord.com/oauth2/authorize?client_id=968927186490884116" target="_blank" rel="noopener noreferrer">
@@ -1196,39 +147,39 @@ footer {
 
 <!-- FEATURES -->
 <section class="section-wrap" id="features" aria-labelledby="feat-heading">
-    <div class="section-label">Features</div>
-    <h2 id="feat-heading" class="section-title">Everything your server needs</h2>
-    <p class="section-sub">Carefully crafted modules that work together seamlessly. Every command, every interaction — refined.</p>
+    <div class="section-label" data-reveal>Features</div>
+    <h2 id="feat-heading" class="section-title" data-reveal style="--d:1">Everything your server needs</h2>
+    <p class="section-sub" data-reveal style="--d:2">Carefully crafted modules that work together seamlessly. Every command, every interaction — refined.</p>
     <div class="feat-grid">
-        <div class="feat-card">
+        <div class="feat-card" data-reveal style="--d:1">
             <div class="feat-icon-wrap"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
             <h3>Emoji &amp; Sticker Management</h3>
             <p>Copy emojis and stickers from any server with automatic compression, Arabic name transliteration, and smart size optimization.</p>
         </div>
-        <div class="feat-card">
+        <div class="feat-card" data-reveal style="--d:2">
             <div class="feat-icon-wrap"><i class="fa-solid fa-coins" aria-hidden="true"></i></div>
             <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> New</div>
             <h3>Full Economy System</h3>
             <p>Earn coins via daily rewards, work, and streaks. Deposit to your bank, transfer to friends with <code>/pay</code>, or risk it all with <code>/rob</code>. Members earn 50% more.</p>
         </div>
-        <div class="feat-card">
+        <div class="feat-card" data-reveal style="--d:3">
             <div class="feat-icon-wrap"><i class="fa-solid fa-dice" aria-hidden="true"></i></div>
             <div class="feat-badge feat-badge-new"><i class="fa-solid fa-bolt"></i> New</div>
             <h3>Gambling &amp; Games</h3>
             <p>Five casino-style games: Coinflip, Dice, Slots, Blackjack, and Roulette. Each with real payouts from your coin wallet.</p>
         </div>
-        <div class="feat-card">
+        <div class="feat-card" data-reveal style="--d:4">
             <div class="feat-icon-wrap"><i class="fa-solid fa-gift" aria-hidden="true"></i></div>
             <h3>Advanced Giveaway System</h3>
             <p>Run professional giveaways with custom duration, winner count, images, and required-server conditions. Edit or reroll anytime.</p>
         </div>
-        <div class="feat-card">
+        <div class="feat-card" data-reveal style="--d:5">
             <div class="feat-icon-wrap"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
             <div class="feat-badge feat-badge-premium"><i class="fa-solid fa-crown"></i> Premium</div>
             <h3>Unlimited Premium Features</h3>
             <p>Unlock unlimited emoji, sticker, and image copies. Members also get +50% economy bonuses. Activate with a license key instantly.</p>
         </div>
-        <div class="feat-card">
+        <div class="feat-card" data-reveal style="--d:6">
             <div class="feat-icon-wrap"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h3>Deep Customization</h3>
             <p>Set a dedicated bot channel, manage permissions, and configure every behavior to match your server's unique workflow.</p>
@@ -1238,29 +189,29 @@ footer {
 
 <!-- HOW IT WORKS -->
 <section class="section-wrap" id="howitworks" aria-labelledby="hiw-heading">
-    <div class="section-label">Simple Setup</div>
-    <h2 id="hiw-heading" class="section-title">Get started in <span class="mythx">minutes</span></h2>
-    <p class="section-sub">Four simple steps to take your Discord server to the next level.</p>
+    <div class="section-label" data-reveal>Simple Setup</div>
+    <h2 id="hiw-heading" class="section-title" data-reveal style="--d:1">Get started in <span class="mythx">minutes</span></h2>
+    <p class="section-sub" data-reveal style="--d:2">Four simple steps to take your Discord server to the next level.</p>
     <div class="hiw-steps">
-        <div class="hiw-card">
+        <div class="hiw-card" data-reveal style="--d:1">
             <div class="hiw-num">Step 01</div>
             <div class="hiw-ico"><i class="fa-brands fa-discord" aria-hidden="true"></i></div>
             <h4>Add the Bot</h4>
             <p>Click "Add to Discord" and authorize Mythx with the required permissions.</p>
         </div>
-        <div class="hiw-card">
+        <div class="hiw-card" data-reveal style="--d:2">
             <div class="hiw-num">Step 02</div>
             <div class="hiw-ico"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h4>Set Your Channel</h4>
             <p>Use <code>/setchannel</code> to pick where the bot listens and posts.</p>
         </div>
-        <div class="hiw-card">
+        <div class="hiw-card" data-reveal style="--d:3">
             <div class="hiw-num">Step 03</div>
             <div class="hiw-ico"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
             <h4>Start Copying</h4>
             <p>Send any emoji, sticker, or image — buttons appear to add them instantly.</p>
         </div>
-        <div class="hiw-card">
+        <div class="hiw-card" data-reveal style="--d:4">
             <div class="hiw-num">Step 04</div>
             <div class="hiw-ico"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
             <h4>Go Premium (Optional)</h4>
@@ -1272,7 +223,7 @@ footer {
 <!-- GIVEAWAYS -->
 <section class="section-wrap" id="giveaways" aria-labelledby="gw-heading">
     <div class="gw-grid">
-        <div class="gw-text">
+        <div class="gw-text" data-reveal>
             <div class="section-label" style="text-align:left;">Built-In System</div>
             <h2 id="gw-heading">Run <span class="mythx">fair &amp; exciting</span> giveaways</h2>
             <p>Mythx has a full-featured giveaway engine built in. Create, edit, end, and reroll with optional images, server-join requirements, and live entry tracking.</p>
@@ -1285,37 +236,51 @@ footer {
                 <div class="gw-feat"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Instant reroll for ended giveaways</div>
             </div>
         </div>
-        <div class="gw-mock" aria-label="Giveaway preview" role="region">
-            <div class="gw-mock-top">
-                <div class="dot dot-r"></div>
-                <div class="dot dot-y"></div>
-                <div class="dot dot-g"></div>
-                <span class="gw-mock-channel">#giveaways</span>
-            </div>
-            <div class="gw-mock-body">
-                <div class="gw-mock-av" style="padding:6px;background:var(--grad-brand);"><img src="logo.png" alt="Mythx" style="width:100%;height:100%;object-fit:contain;border-radius:50%;filter:brightness(10);"></div>
-                <div class="gw-mock-content">
-                    <div class="gw-mock-header-row">
-                        <span class="gw-mock-bot">Mythx</span>
-                        <span class="gw-mock-botbadge">BOT</span>
-                        <span class="gw-mock-ts">Today at 3:00 PM</span>
-                    </div>
-                    <div class="gw-embed">
-                        <div class="gw-embed-inner">
-                            <div class="gw-embed-title">🎁 Nitro Basic (1 Month)</div>
-                            <div class="gw-embed-field">
-                                A special giveaway for our community!<br><br>
-                                Winners: <span>1</span><br>
-                                Entries: <span id="mockEntries">0</span><br>
-                                Ends <span>in 2 days</span>
-                            </div>
-                            <button class="gw-enter-btn" id="gwMockBtn" onclick="mockJoin()">
-                                <i class="fa-solid fa-ticket" aria-hidden="true"></i> Enter Giveaway
-                            </button>
+        <div class="gw-mock-wrap" data-reveal style="--d:1">
+            <div class="gw-mock" aria-label="Giveaway preview" role="region">
+                <div class="gw-mock-top">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                    <span class="gw-mock-channel">#giveaways</span>
+                </div>
+                <div class="gw-mock-body">
+                    <div class="gw-mock-av" style="padding:6px;background:var(--grad-brand);"><img src="logo.png" alt="Mythx" style="width:100%;height:100%;object-fit:contain;border-radius:50%;filter:brightness(10);"></div>
+                    <div class="gw-mock-content">
+                        <div class="gw-mock-header-row">
+                            <span class="gw-mock-bot">Mythx</span>
+                            <span class="gw-mock-botbadge">BOT</span>
+                            <span class="gw-mock-ts">Today at 3:00 PM</span>
                         </div>
-                        <div class="gw-embed-footer">
-                            <span>Powered by Lunar Team</span>
-                            <span>🎉 Giveaway</span>
+                        <div class="gw-embed">
+                            <div class="gw-embed-banner">
+                                <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                                <span class="gw-embed-banner-glow" aria-hidden="true"></span>
+                            </div>
+                            <div class="gw-embed-inner">
+                                <div class="gw-embed-title">Nitro Basic <span>(1 Month)</span></div>
+                                <p class="gw-embed-desc">A special giveaway for our community! React below for a chance to win.</p>
+
+                                <div class="gw-embed-meta">
+                                    <div class="gw-meta-item"><i class="fa-solid fa-trophy" aria-hidden="true"></i> 1 winner</div>
+                                    <div class="gw-meta-item"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Ends in <span id="mockTimer">2d 0h</span></div>
+                                </div>
+
+                                <div class="gw-entries-row">
+                                    <div class="gw-entries-bar"><div class="gw-entries-fill" id="mockFill"></div></div>
+                                    <span class="gw-entries-count"><span id="mockEntries">0</span> entered</span>
+                                </div>
+
+                                <div class="gw-avatars" id="mockAvatars" aria-hidden="true"></div>
+
+                                <button class="gw-enter-btn" id="gwMockBtn" onclick="mockJoin()">
+                                    <i class="fa-solid fa-ticket" aria-hidden="true"></i> Enter Giveaway
+                                </button>
+                            </div>
+                            <div class="gw-embed-footer">
+                                <span>Powered by Lunar Team</span>
+                                <span>🎉 Giveaway</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1327,7 +292,7 @@ footer {
 <!-- ECONOMY -->
 <section class="section-wrap" id="economy" aria-labelledby="econ-heading">
     <div class="gw-grid">
-        <div class="gw-text">
+        <div class="gw-text" data-reveal>
             <div class="section-label" style="text-align:left;">Built-In System</div>
             <h2 id="econ-heading">A full <span class="mythx">economy</span> for your community</h2>
             <p>Mythx includes a complete coin economy that keeps your members engaged. Earn, save, spend, and compete — all powered by slash commands.</p>
@@ -1358,47 +323,13 @@ footer {
     </div>
 </section>
 
-<!-- GAMBLING -->
-<section class="section-wrap" id="gambling" aria-labelledby="gamb-heading">
-    <div class="section-label">Casino</div>
-    <h2 id="gamb-heading" class="section-title">Five <span class="mythx">gambling</span> games</h2>
-    <p class="section-sub">Bet your coins on five casino-style games. Each with its own strategy, payouts, and risk level.</p>
-    <div class="feat-grid">
-        <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-circle" aria-hidden="true"></i></div>
-            <h3>/coinflip</h3>
-            <p>Pick heads or tails and bet any amount. Win 2× on a correct call. Simple, fast, and always fair.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-dice" aria-hidden="true"></i></div>
-            <h3>/dice</h3>
-            <p>Roll two dice and predict High (8–12, 1.5×), Low (2–6, 1.5×), Seven (4×), or Doubles (5×).</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
-            <h3>/slots</h3>
-            <p>Spin 3 reels with weighted symbols. Match 3 for jackpots up to 25×. 2 matching breaks even.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-hand" aria-hidden="true"></i></div>
-            <h3>/blackjack</h3>
-            <p>Interactive Hit or Stand game against the dealer. Natural blackjack pays 2.5×. Push returns your bet.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon-wrap"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></div>
-            <h3>/roulette</h3>
-            <p>Full European roulette. Bet on red/black (2×), dozens (3×), or go straight on 0 for 36×.</p>
-        </div>
-    </div>
-</section>
-
 <!-- PRICING -->
 <section class="section-wrap" id="premium" aria-labelledby="pricing-heading">
-    <div class="section-label">Plans</div>
-    <h2 id="pricing-heading" class="section-title">Free vs <span class="mythx">Premium</span></h2>
-    <p class="section-sub">Start free, upgrade when you need more power.</p>
+    <div class="section-label" data-reveal>Plans</div>
+    <h2 id="pricing-heading" class="section-title" data-reveal style="--d:1">Free vs <span class="mythx">Premium</span></h2>
+    <p class="section-sub" data-reveal style="--d:2">Start free, upgrade when you need more power.</p>
     <div class="pricing-grid">
-        <div class="price-card" aria-labelledby="free-name">
+        <div class="price-card" aria-labelledby="free-name" data-reveal style="--d:1">
             <div class="price-tier">
                 <div class="price-tier-icon tier-free"><i class="fa-solid fa-ghost" aria-hidden="true"></i></div>
                 <div class="price-tier-name name-free" id="free-name">Free</div>
@@ -1434,7 +365,7 @@ footer {
                 </div>
             </dl>
         </div>
-        <div class="price-card premium" aria-labelledby="prem-name">
+        <div class="price-card premium" aria-labelledby="prem-name" data-reveal style="--d:2">
             <div class="price-tier">
                 <div class="price-tier-icon tier-prem"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
                 <div class="price-tier-name name-prem" id="prem-name">Premium</div>
@@ -1479,7 +410,7 @@ footer {
 <!-- SERVERS MARQUEE -->
 <section class="servers-wrap" id="servers" aria-labelledby="servers-heading">
     <div style="text-align:center;margin-bottom:48px;padding:0 7%;">
-        <div class="section-label">Our Community</div>
+        <div class="section-label" data-reveal>Our Community</div>
         <h2 id="servers-heading" class="section-title">Servers using <span class="mythx">Mythx</span></h2>
     </div>
     <div class="marquee-outer" id="serversMarquee" aria-label="Servers using Mythx" role="region"></div>
@@ -1487,8 +418,8 @@ footer {
 
 <!-- COMMANDS -->
 <section class="cmd-section" id="commands" aria-labelledby="commands-heading">
-    <div class="section-label">Slash Commands</div>
-    <h2 id="commands-heading" class="section-title">Bot <span class="mythx">commands</span></h2>
+    <div class="section-label" data-reveal>Slash Commands</div>
+    <h2 id="commands-heading" class="section-title" data-reveal style="--d:1">Bot <span class="mythx">commands</span></h2>
     <div style="text-align:center;margin-bottom:32px;">
         <span class="cmd-count-badge" id="totalCmdBadge" style="display:none;" aria-live="polite">
             <i class="fa-solid fa-terminal" aria-hidden="true"></i>
@@ -1512,9 +443,9 @@ footer {
 
 <!-- ABOUT / TEAM -->
 <section class="section-wrap" id="about" aria-labelledby="about-heading">
-    <div class="section-label">About</div>
-    <h2 id="about-heading" class="section-title">The team behind <span class="mythx">Mythx</span></h2>
-    <p class="section-sub">Built with care by developers who love Discord communities.</p>
+    <div class="section-label" data-reveal>About</div>
+    <h2 id="about-heading" class="section-title" data-reveal style="--d:1">The team behind <span class="mythx">Mythx</span></h2>
+    <p class="section-sub" data-reveal style="--d:2">Built with care by developers who love Discord communities.</p>
     <div class="team-grid" id="teamGrid">
         <div class="team-skel-card">
             <div class="team-skel-banner"></div>
@@ -1541,9 +472,9 @@ footer {
 
 <!-- FAQ -->
 <section class="section-wrap" id="faq" aria-labelledby="faq-heading">
-    <div class="section-label">FAQ</div>
-    <h2 id="faq-heading" class="section-title">Questions answered</h2>
-    <p class="section-sub">Everything you need to know about Mythx.</p>
+    <div class="section-label" data-reveal>FAQ</div>
+    <h2 id="faq-heading" class="section-title" data-reveal style="--d:1">Questions answered</h2>
+    <p class="section-sub" data-reveal style="--d:2">Everything you need to know about Mythx.</p>
     <div class="faq-list">
         <div class="faq-item">
             <button class="faq-q" aria-expanded="false">Is Mythx free to use?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
@@ -1619,402 +550,7 @@ footer {
     <span id="toastMsg"></span>
 </div>
 
-<script>
-/* ═══ HEADER SCROLL ═══ */
-window.addEventListener('scroll', () => {
-    document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
-}, { passive: true });
 
-/* ═══ MOBILE MENU ═══ */
-function toggleMenu() {
-    const b = document.getElementById('burger');
-    const m = document.getElementById('mobMenu');
-    const open = b.classList.toggle('open');
-    m.classList.toggle('open', open);
-    b.setAttribute('aria-expanded', open);
-}
-function closeMenu() {
-    document.getElementById('burger').classList.remove('open');
-    document.getElementById('burger').setAttribute('aria-expanded', 'false');
-    document.getElementById('mobMenu').classList.remove('open');
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-document.getElementById('burger').addEventListener('click', toggleMenu);
-
-/* ═══ TOAST ═══ */
-let toastTimer;
-function showToast(msg) {
-    const el = document.getElementById('toast');
-    document.getElementById('toastMsg').textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
-}
-
-/* ═══ MOCK GIVEAWAY ═══ */
-let mockCount = 0;
-function mockJoin() {
-    mockCount++;
-    const joined = mockCount % 2 === 1;
-    document.getElementById('mockEntries').textContent = mockCount;
-    const btn = document.getElementById('gwMockBtn');
-    btn.innerHTML = joined
-        ? '<i class="fa-solid fa-xmark"></i> Leave Giveaway'
-        : '<i class="fa-solid fa-ticket"></i> Enter Giveaway';
-    showToast(joined ? '🎉 Entered giveaway!' : 'Left giveaway.');
-}
-
-/* ═══ FAQ ACCORDION ═══ */
-document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.toggle('open');
-        btn.setAttribute('aria-expanded', isOpen);
-        const ans = item.querySelector('.faq-a');
-        ans.style.maxHeight = isOpen ? ans.scrollHeight + 'px' : '0';
-    });
-});
-
-/* ═══ ANIMATE VALUE ═══ */
-const numFmt = new Intl.NumberFormat();
-function animateValue(id, end) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (end === 0) { el.textContent = '0+'; return; }
-    const frames = 120, inc = end / frames;
-    let cur = 0, fid;
-    function step() {
-        cur += inc;
-        if (cur >= end) { el.textContent = numFmt.format(end) + '+'; cancelAnimationFrame(fid); return; }
-        el.textContent = numFmt.format(Math.floor(cur)) + '+';
-        fid = requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-}
-
-/* ═══ ESC HTML ═══ */
-const _esc = document.createElement('div');
-function escHtml(s) { _esc.textContent = s; return _esc.innerHTML; }
-
-/* ═══ SERVERS MARQUEE ═══ */
-function buildIconUrl(id, icon) {
-    return icon ? `https://cdn.discordapp.com/icons/${id}/${icon}.webp?size=128` : null;
-}
-function buildMarqueeCard(srv) {
-    const card = document.createElement('div');
-    card.className = 'msrv-card';
-    const iconUrl = buildIconUrl(srv.id, srv.icon);
-    const letter = (srv.name || '?').trim()[0].toUpperCase();
-    const iconHtml = iconUrl
-        ? `<div class="msrv-icon-wrap"><img class="msrv-icon" src="${iconUrl}" alt="${escHtml(srv.name)}" loading="lazy" width="44" height="44" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="msrv-icon-fallback" style="display:none">${escHtml(letter)}</div><div class="msrv-dot"></div></div>`
-        : `<div class="msrv-icon-wrap"><div class="msrv-icon-fallback">${escHtml(letter)}</div><div class="msrv-dot"></div></div>`;
-    card.innerHTML = `${iconHtml}<div class="msrv-info"><span class="msrv-name" title="${escHtml(srv.name)}">${escHtml(srv.name)}</span><div class="msrv-members"><i class="fa-solid fa-users"></i>${numFmt.format(srv.members || 0)}</div></div>`;
-    return card;
-}
-function buildSkelCard() {
-    const c = document.createElement('div');
-    c.className = 'msrv-skel';
-    c.innerHTML = '<div class="msrv-skel-icon"></div><div class="msrv-skel-text"><div class="msrv-skel-name"></div><div class="msrv-skel-mem"></div></div>';
-    return c;
-}
-function showServerSkeletons() {
-    const wrap = document.getElementById('serversMarquee');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    const track = document.createElement('div');
-    track.className = 'marquee-track';
-    for (let i = 0; i < 10; i++) track.appendChild(buildSkelCard());
-    wrap.appendChild(track);
-}
-function renderServers(list) {
-    const wrap = document.getElementById('serversMarquee');
-    if (!wrap || !list?.length) { document.getElementById('servers').style.display = 'none'; return; }
-    wrap.innerHTML = '';
-    const track = document.createElement('div');
-    track.className = 'marquee-track';
-    const copies = Math.max(2, Math.ceil(20 / list.length) * 2);
-    for (let i = 0; i < copies; i++) list.forEach(srv => track.appendChild(buildMarqueeCard(srv)));
-    const speed = Math.max(20, (list.length / 10) * 40);
-    track.style.animationDuration = `${speed}s`;
-    wrap.appendChild(track);
-}
-
-/* ═══ LOAD STATS ═══ */
-const STAT_IDS = ['serverCount','userCount','emojiCount','stickerCount','giveawayCount'];
-function showStatError() {
-    STAT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
-}
-async function loadStats() {
-    STAT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = '<span class="skel"></span>'; });
-    showServerSkeletons();
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
-    try {
-        const res = await fetch('https://api.github.com/gists/e6917f7afa6620d00fa7800b10439e29', { signal: ctrl.signal });
-        clearTimeout(t);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        const file = Object.keys(data.files)[0];
-        const s = JSON.parse(data.files[file].content);
-        animateValue('serverCount', s.servers ?? 0);
-        animateValue('userCount', s.users ?? 0);
-        animateValue('emojiCount', s.emojis ?? 0);
-        animateValue('stickerCount', s.stickers ?? 0);
-        animateValue('giveawayCount', s.giveaways ?? 0);
-        renderServers(s.serverList ?? null);
-    } catch { clearTimeout(t); showStatError(); document.getElementById('servers').style.display = 'none'; }
-}
-loadStats();
-
-/* ═══ COMMANDS ═══ */
-let commandsData = null, activeCategory = 0;
-function badge(cmd) {
-    if (cmd.adminOnly)   return '<span class="cmd-badge badge-admin"><i class="fa-solid fa-lock"></i> Admin Only</span>';
-    if (cmd.manageGuild) return '<span class="cmd-badge badge-manage"><i class="fa-solid fa-gear"></i> Manage Server</span>';
-    if (cmd.premium)     return '<span class="cmd-badge badge-premium"><i class="fa-solid fa-crown"></i> Premium</span>';
-    return '';
-}
-function subcommandPills(cmd) {
-    if (!cmd.subcommands?.length) return '';
-    return `<div class="cmd-subs">${cmd.subcommands.map(s => `<span class="cmd-sub">${escHtml(s)}</span>`).join('')}</div>`;
-}
-function renderTabs(cats) {
-    const el = document.getElementById('cmdTabs');
-    const frag = document.createDocumentFragment();
-    const all = document.createElement('button');
-    all.className = 'cmd-tab' + (activeCategory === -1 ? ' active' : '');
-    all.setAttribute('role', 'tab');
-    all.setAttribute('aria-selected', activeCategory === -1);
-    all.innerHTML = '<i class="fa-solid fa-border-all"></i> All';
-    all.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(-1); };
-    frag.appendChild(all);
-    cats.forEach((cat, i) => {
-        const b = document.createElement('button');
-        b.className = 'cmd-tab' + (activeCategory === i ? ' active' : '');
-        b.setAttribute('role', 'tab');
-        b.setAttribute('aria-selected', activeCategory === i);
-        b.innerHTML = `<i class="${escHtml(cat.icon)}"></i> ${escHtml(cat.category)}`;
-        b.onclick = () => { document.getElementById('cmdSearch').value = ''; selectCat(i); };
-        frag.appendChild(b);
-    });
-    el.innerHTML = ''; el.appendChild(frag);
-}
-function renderCommands(cmds) {
-    const el = document.getElementById('cmdContent');
-    if (!cmds.length) { el.innerHTML = '<div class="cmd-state"><i class="fa-solid fa-inbox"></i><span>No commands found.</span></div>'; return; }
-    const grid = document.createElement('div');
-    grid.className = 'cmd-grid';
-    cmds.forEach((cmd, i) => {
-        const c = document.createElement('article');
-        c.className = 'cmd-card';
-        c.style.animationDelay = `${i * 38}ms`;
-        c.setAttribute('aria-label', `/${cmd.name} command`);
-        c.innerHTML = `<div class="cmd-ico"><i class="${escHtml(cmd.icon)}"></i></div><div class="cmd-body">${badge(cmd)}<div class="cmd-name">/${escHtml(cmd.name)}</div><div class="cmd-desc">${escHtml(cmd.description)}</div>${subcommandPills(cmd)}</div>`;
-        grid.appendChild(c);
-    });
-    el.innerHTML = ''; el.appendChild(grid);
-}
-function selectCat(idx) {
-    activeCategory = idx;
-    renderTabs(commandsData.categories);
-    const pool = idx === -1 ? commandsData.categories.flatMap(c => c.commands) : commandsData.categories[idx].commands;
-    renderCommands(pool);
-}
-function onSearch(val) {
-    if (!commandsData) return;
-    const q = val.trim().toLowerCase();
-    if (!q) { selectCat(activeCategory === -1 ? 0 : activeCategory); return; }
-    activeCategory = -1;
-    renderTabs(commandsData.categories);
-    renderCommands(commandsData.categories.flatMap(c => c.commands).filter(cmd =>
-        cmd.name.toLowerCase().includes(q) || cmd.description.toLowerCase().includes(q)
-    ));
-}
-async function loadCommands() {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
-    try {
-        const res = await fetch('./commands.json', { signal: ctrl.signal });
-        clearTimeout(t);
-        if (!res.ok) throw new Error();
-        const parsed = await res.json();
-        commandsData = parsed.categories ? parsed : { categories: parsed };
-        if (!commandsData.categories?.length) throw new Error();
-        activeCategory = 0;
-        const total = commandsData.categories.reduce((n, c) => n + c.commands.length, 0);
-        document.getElementById('totalCmdCount').textContent = total;
-        document.getElementById('totalCmdBadge').style.display = 'inline-flex';
-        document.getElementById('cmdFloatCount').textContent = total + '+';
-        renderTabs(commandsData.categories);
-        renderCommands(commandsData.categories[0].commands);
-    } catch {
-        clearTimeout(t);
-        document.getElementById('cmdTabs').innerHTML = '';
-        document.getElementById('cmdContent').innerHTML = `<div class="cmd-state error"><i class="fa-solid fa-triangle-exclamation"></i><span>Could not load <code>commands.json</code>.</span><button class="cmd-retry" onclick="loadCommands()"><i class="fa-solid fa-rotate-right"></i> Retry</button></div>`;
-    }
-}
-
-/* ═══ TEAM / DEVELOPERS ═══ */
-
-/* Convert #RRGGBB or #RGB → "r, g, b" for CSS rgba() */
-function hexToRgb(hex) {
-    if (!hex) return null;
-    hex = hex.trim().replace(/^#/, '');
-    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-    if (hex.length !== 6) return null;
-    const n = parseInt(hex, 16);
-    if (isNaN(n)) return null;
-    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
-}
-
-async function loadTeam() {
-    try {
-        const res = await fetch('./developers.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const devs = await res.json();
-        if (!Array.isArray(devs)) throw new Error('Not an array');
-
-        const validDevs = devs.filter(dev => dev.name && dev.name.trim() !== '');
-        if (!validDevs.length) throw new Error('No valid devs');
-
-        const grid = document.getElementById('teamGrid');
-        grid.innerHTML = '';
-        grid.className = 'team-grid count-' + Math.min(validDevs.length, 3);
-
-        const defColors = [
-            { primary: '#7B5CF0', accent: '#4EAAFF' },
-            { primary: '#3D6FE8', accent: '#9D82F5' },
-            { primary: '#9D82F5', accent: '#3D6FE8' },
-            { primary: '#4EAAFF', accent: '#7B5CF0' },
-        ];
-
-        validDevs.forEach((dev, devIdx) => {
-            const card = document.createElement('div');
-            card.className = 'team-card';
-            card.setAttribute('aria-label', dev.name + (dev.role ? ', ' + dev.role : ''));
-
-            /* ── Colors ── */
-            const def = defColors[devIdx % defColors.length];
-            const primary    = (dev.colors?.primary || '').trim() || def.primary;
-            const accent     = (dev.colors?.accent  || '').trim() || def.accent;
-            const primaryRgb = hexToRgb(primary) || '123, 92, 240';
-            const accentRgb  = hexToRgb(accent)  || '78, 170, 255';
-
-            card.style.setProperty('--card-primary',     primary);
-            card.style.setProperty('--card-accent',      accent);
-            card.style.setProperty('--card-primary-rgb', primaryRgb);
-            card.style.setProperty('--card-accent-rgb',  accentRgb);
-
-            /* ── Banner ── */
-            const bannerDiv  = document.createElement('div');
-            bannerDiv.className = 'dev-banner';
-
-            const gradDiv = document.createElement('div');
-            gradDiv.className = 'dev-banner-gradient';
-            gradDiv.style.background = `linear-gradient(180deg, ${primary} 0%, ${accent} 100%)`;
-
-            if (dev.banner && dev.banner.trim()) {
-                const bannerImg = document.createElement('img');
-                bannerImg.className  = 'dev-banner-bg';
-                bannerImg.src        = dev.banner.trim();
-                bannerImg.alt        = '';
-                bannerImg.loading    = 'lazy';
-                bannerImg.onerror    = function () {
-                    /* swap broken image for the gradient fallback */
-                    if (bannerDiv.contains(bannerImg)) {
-                        bannerDiv.replaceChild(gradDiv, bannerImg);
-                    }
-                };
-                bannerDiv.appendChild(bannerImg);
-            } else {
-                bannerDiv.appendChild(gradDiv);
-            }
-            card.appendChild(bannerDiv);
-
-            /* ── Card body ── */
-            const body = document.createElement('div');
-            body.className = 'team-card-body';
-
-            /* Avatar */
-            const avatarDiv = document.createElement('div');
-            avatarDiv.className = 'team-avatar';
-            avatarDiv.setAttribute('aria-hidden', 'true');
-
-            if (dev.avatar && dev.avatar.trim()) {
-                const avImg  = document.createElement('img');
-                avImg.src    = dev.avatar.trim();
-                avImg.alt    = dev.name;
-                avImg.onerror = function () {
-                    /* show initials on broken avatar */
-                    avatarDiv.removeChild(avImg);
-                    avatarDiv.textContent = (dev.name || '?')[0].toUpperCase();
-                };
-                avatarDiv.appendChild(avImg);
-            } else {
-                avatarDiv.textContent = (dev.name || '?')[0].toUpperCase();
-            }
-            body.appendChild(avatarDiv);
-
-            /* Name */
-            const nameEl = document.createElement('div');
-            nameEl.className   = 'team-name';
-            nameEl.textContent = dev.name;
-            body.appendChild(nameEl);
-
-            /* Role */
-            if (dev.role && dev.role.trim()) {
-                const roleEl = document.createElement('div');
-                roleEl.className   = 'team-role';
-                roleEl.textContent = dev.role;
-                body.appendChild(roleEl);
-            }
-
-            /* Bio */
-            if (dev.bio && dev.bio.trim() && dev.bio.trim() !== '.') {
-                const bioEl = document.createElement('div');
-                bioEl.className   = 'team-bio';
-                bioEl.textContent = dev.bio;
-                body.appendChild(bioEl);
-            }
-
-            /* Links */
-            const linkDefs = [
-                { key: 'discord', icon: 'fa-brands fa-discord',   label: 'Discord' },
-                { key: 'github',  icon: 'fa-brands fa-github',    label: 'GitHub'  },
-                { key: 'twitter', icon: 'fa-brands fa-x-twitter', label: 'Twitter' },
-                { key: 'website', icon: 'fa-solid fa-globe',      label: 'Website' },
-            ];
-            const activeLinks = linkDefs.filter(l => dev.links?.[l.key]?.trim());
-            if (activeLinks.length) {
-                const linksDiv = document.createElement('div');
-                linksDiv.className = 'team-links';
-                activeLinks.forEach(l => {
-                    const a = document.createElement('a');
-                    a.href      = dev.links[l.key];
-                    a.target    = '_blank';
-                    a.rel       = 'noopener';
-                    a.className = 'team-link';
-                    a.setAttribute('aria-label', l.label);
-                    a.innerHTML = `<i class="${l.icon}" aria-hidden="true"></i>`;
-                    linksDiv.appendChild(a);
-                });
-                body.appendChild(linksDiv);
-            }
-
-            card.appendChild(body);
-            grid.appendChild(card);
-        });
-
-    } catch (err) {
-        console.warn('[Mythx] loadTeam failed:', err);
-        const section = document.getElementById('about');
-        if (section) section.style.display = 'none';
-    }
-}
-loadTeam();
-
-if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadCommands); }
-else { loadCommands(); }
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
