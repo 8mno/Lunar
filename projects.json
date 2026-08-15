@@ -25,5 +25,18 @@
       { "type": "shield", "text": "Rate-Limit Safe" },
       { "type": "code", "text": "JavaScript" }
     ]
+  },
+  {
+    "name": "Lunar",
+    "type": "discord_bot",
+    "status": "Active",
+    "description": "A persistent AI character that grows, remembers, and develops real relationships over time — not a generic command bot.",
+    "detailed_description": "Lunar is a living Discord AI that ages with your server, forms genuine relationships, and remembers the people it talks to. It evolves from stranger to close friend based on real interactions, carries subtle moods, and speaks naturally in English, Arabic, or both mixed. Talk to it by @mentioning or replying — no rigid commands needed. Privacy-first design with memory controls, relationship stages, and per-user data isolation.",
+    "link": "https://discord.com/oauth2/authorize?client_id=937408496436142130",
+    "features": [
+      { "type": "brain", "text": "Persistent Memory" },
+      { "type": "heart", "text": "Evolving Relationships" },
+      { "type": "globe", "text": "English + Arabic" }
+    ]
   }
 ]
