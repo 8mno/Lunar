@@ -3,7 +3,7 @@
     "name": "Mythx",
     "type": "discord_bot",
     "status": "Active",
-    "description": "A precision-built Discord bot that automates server management — from emoji & sticker handling to smart duplicate prevention.",
+    "description": "Automates server management — emoji & sticker handling with smart duplicate prevention.",
     "detailed_description": "Mythx handles the tedious side of server ops so you don't have to. It detects and blocks duplicate emojis and stickers before they clutter your server, integrates seamlessly with existing roles and permissions, and runs silently in the background with near-zero overhead. Built for communities that care about staying clean and organized at scale.",
     "link": "https://mythxdb.vercel.app/",
     "support_link": "https://discord.gg/sfdRGj7Gqr",
@@ -17,7 +17,7 @@
     "name": "Lunar Purger Engine",
     "type": "github_tool",
     "status": "Stable",
-    "description": "A cross-platform Discord cleanup utility with intelligent rate-limit handling and bulk message management.",
+    "description": "Cross-platform Discord cleanup utility with smart rate-limit handling.",
     "detailed_description": "Lunar Purger Engine gives you surgical control over Discord message cleanup. It handles rate limits automatically, supports bulk deletion with smart batching, and runs natively on Termux, Linux, and Windows without any extra dependencies. Lightweight, fast, and built for power users who need results without babysitting the process.",
     "github_link": "https://github.com/lunar-tm/Purger",
     "features": [
@@ -27,10 +27,23 @@
     ]
   },
   {
+    "name": "Badge Spoofer",
+    "type": "github_tool",
+    "status": "Stable",
+    "description": "Adds playtime and games-played badges to your Discord profile.",
+    "detailed_description": "Posts the same analytics events as the real Discord client to credit playtime on your profile. Pure Python stdlib (3.10+), runs on Windows, Linux, macOS, and Termux, and stores credentials locally only. Badges take 1-2 days to appear. Note: this violates Discord's ToS — use only on accounts you're comfortable losing.",
+    "github_link": "https://github.com/lunar-tm/badge-spoofer",
+    "features": [
+      { "type": "clock", "text": "Playtime Inflation" },
+      { "type": "shield", "text": "Local-Only Storage" },
+      { "type": "code", "text": "Pure Python Stdlib" }
+    ]
+  },
+  {
     "name": "Lunar",
     "type": "discord_bot",
     "status": "Not Active/discontinued",
-    "description": "A persistent AI character that grows, remembers, and develops real relationships over time — not a generic command bot.",
+    "description": "A persistent AI character that grows, remembers, and builds real relationships over time.",
     "detailed_description": "Lunar is a living Discord AI that ages with your server, forms genuine relationships, and remembers the people it talks to. It evolves from stranger to close friend based on real interactions, carries subtle moods, and speaks naturally in English, Arabic, or both mixed. Talk to it by @mentioning or replying — no rigid commands needed. Privacy-first design with memory controls, relationship stages, and per-user data isolation.",
     "link": "https://discord.com/oauth2/authorize?client_id=937408496436142130",
     "features": [
