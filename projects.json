@@ -14,12 +14,12 @@
     ]
   },
   {
-    "name": "Hurr Purger Engine",
+    "name": "Lunar Purger Engine",
     "type": "github_tool",
     "status": "Stable",
     "description": "A cross-platform Discord cleanup utility with intelligent rate-limit handling and bulk message management.",
-    "detailed_description": "Hurr Purger Engine gives you surgical control over Discord message cleanup. It handles rate limits automatically, supports bulk deletion with smart batching, and runs natively on Termux, Linux, and Windows without any extra dependencies. Lightweight, fast, and built for power users who need results without babysitting the process.",
-    "github_link": "https://github.com/purehurr/Hurr-Purger-Engine",
+    "detailed_description": "Lunar Purger Engine gives you surgical control over Discord message cleanup. It handles rate limits automatically, supports bulk deletion with smart batching, and runs natively on Termux, Linux, and Windows without any extra dependencies. Lightweight, fast, and built for power users who need results without babysitting the process.",
+    "github_link": "https://github.com/lunar-tm/Purger",
     "features": [
       { "type": "speed", "text": "Optimized Batching" },
       { "type": "shield", "text": "Rate-Limit Safe" },
@@ -29,7 +29,7 @@
   {
     "name": "Lunar",
     "type": "discord_bot",
-    "status": "Active",
+    "status": "Not Active/discontinued",
     "description": "A persistent AI character that grows, remembers, and develops real relationships over time — not a generic command bot.",
     "detailed_description": "Lunar is a living Discord AI that ages with your server, forms genuine relationships, and remembers the people it talks to. It evolves from stranger to close friend based on real interactions, carries subtle moods, and speaks naturally in English, Arabic, or both mixed. Talk to it by @mentioning or replying — no rigid commands needed. Privacy-first design with memory controls, relationship stages, and per-user data isolation.",
     "link": "https://discord.com/oauth2/authorize?client_id=937408496436142130",
