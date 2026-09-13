@@ -38,12 +38,12 @@
 
 <!-- STICKY NAV -->
 <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-    <a class="nav-logo" href="index.html" aria-label="Lunar Team Home">
+    <a class="nav-logo" href="/" aria-label="Lunar Team Home">
         <img src="lunar.png" alt="Lunar Team Logo">
         <span>Lunar Team</span>
     </a>
     <div class="nav-right">
-        <a class="nav-members-btn" href="index.html">
+        <a class="nav-members-btn" href="/">
             <i class="fas fa-arrow-left"></i>
             <span>Showroom</span>
         </a>
@@ -62,40 +62,65 @@
         <p class="hero-eyebrow">Lunar Team</p>
         <h1>The people behind it</h1>
         <p>Live Discord presence via Lanyard, plus where to find each of us elsewhere.</p>
+        <div class="live-indicator" id="live-indicator">
+            <span class="live-indicator-dot" id="live-indicator-dot"></span>
+            <span id="live-indicator-text">Connecting…</span>
+        </div>
+        <div class="members-count" id="members-count"></div>
     </header>
 
     <main class="members-main">
+        <div class="members-controls">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search members…" autocomplete="off">
+            </div>
+            <div class="filter-tabs" id="member-sort" role="tablist" aria-label="Sort members">
+                <button class="filter-tab active" data-sort="status">Online first</button>
+                <button class="filter-tab" data-sort="name">Name</button>
+                <button class="filter-tab" data-sort="role">Role</button>
+            </div>
+        </div>
         <div class="members-grid" id="members-grid">
             <!-- skeletons -->
             <div class="member-card skeleton-state">
-                <div class="member-skel-row">
-                    <div class="skeleton member-skel-avatar"></div>
-                    <div class="member-skel-lines">
-                        <div class="skeleton" style="height:14px;width:70%;"></div>
-                        <div class="skeleton" style="height:10px;width:45%;"></div>
+                <div class="skeleton member-banner" style="border-radius:0;"></div>
+                <div class="member-body" style="padding-top:22px;">
+                    <div class="member-skel-row">
+                        <div class="skeleton member-skel-avatar"></div>
+                        <div class="member-skel-lines">
+                            <div class="skeleton" style="height:14px;width:70%;"></div>
+                            <div class="skeleton" style="height:10px;width:45%;"></div>
+                        </div>
                     </div>
+                    <div class="skeleton" style="height:34px;width:100%;margin-top:14px;"></div>
                 </div>
-                <div class="skeleton" style="height:34px;width:100%;"></div>
             </div>
             <div class="member-card skeleton-state">
-                <div class="member-skel-row">
-                    <div class="skeleton member-skel-avatar"></div>
-                    <div class="member-skel-lines">
-                        <div class="skeleton" style="height:14px;width:60%;"></div>
-                        <div class="skeleton" style="height:10px;width:38%;"></div>
+                <div class="skeleton member-banner" style="border-radius:0;"></div>
+                <div class="member-body" style="padding-top:22px;">
+                    <div class="member-skel-row">
+                        <div class="skeleton member-skel-avatar"></div>
+                        <div class="member-skel-lines">
+                            <div class="skeleton" style="height:14px;width:60%;"></div>
+                            <div class="skeleton" style="height:10px;width:38%;"></div>
+                        </div>
                     </div>
+                    <div class="skeleton" style="height:34px;width:100%;margin-top:14px;"></div>
                 </div>
-                <div class="skeleton" style="height:34px;width:100%;"></div>
             </div>
             <div class="member-card skeleton-state">
-                <div class="member-skel-row">
-                    <div class="skeleton member-skel-avatar"></div>
-                    <div class="member-skel-lines">
-                        <div class="skeleton" style="height:14px;width:65%;"></div>
-                        <div class="skeleton" style="height:10px;width:40%;"></div>
+                <div class="skeleton member-banner" style="border-radius:0;"></div>
+                <div class="member-body" style="padding-top:22px;">
+                    <div class="member-skel-row">
+                        <div class="skeleton member-skel-avatar"></div>
+                        <div class="member-skel-lines">
+                            <div class="skeleton" style="height:14px;width:65%;"></div>
+                            <div class="skeleton" style="height:10px;width:40%;"></div>
+                        </div>
                     </div>
+                    <div class="skeleton" style="height:34px;width:100%;margin-top:14px;"></div>
                 </div>
-                <div class="skeleton" style="height:34px;width:100%;"></div>
             </div>
         </div>
     </main>

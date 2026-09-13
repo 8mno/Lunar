@@ -86,7 +86,7 @@ let linksLoaded = false;
 async function loadLinks() {
     if (linksLoaded) return;
     try {
-        const res = await fetch('./links.json');
+        const res = await fetch('/links.json');
         const links = await res.json();
         document.getElementById('links-container').innerHTML = links.map(l => `
             <a href="${l.url}" target="_blank" rel="noopener" class="social-btn ${l.class || 's-generic'}">
@@ -100,24 +100,21 @@ async function loadLinks() {
 
 /* ═══════════════════════════════════
    BADGE HELPER
-   Display labels for "Active" and "Stable"
-   are intentionally swapped from the raw
-   status text: a project marked Active in
-   the data shows as "Stable", and one
-   marked Stable shows as "Active" (green).
+   Colors map to real project health:
+   Active / Stable / Live   → green
+   Unstable                 → orange
+   Beta                     → yellow
+   Dev / In Progress        → blue
+   Inactive / Discontinued  → red
+   Anything else            → neutral grey
 ═══════════════════════════════════ */
-function displayStatus(status = '') {
-    const s = status.trim().toLowerCase();
-    if (s === 'active') return 'Stable';
-    if (s === 'stable') return 'Active';
-    return status;
-}
 function badgeClass(status = '') {
-    const label = displayStatus(status).toLowerCase();
-    if (label.includes('not active') || label.includes('inactive') || label.includes('discontinued')) return 'badge-inactive';
-    if (label.includes('active') || label.includes('live')) return 'badge-active';
-    if (label.includes('beta')) return 'badge-beta';
-    if (label.includes('dev') || label.includes('progress')) return 'badge-dev';
+    const s = status.toLowerCase();
+    if (s.includes('not active') || s.includes('inactive') || s.includes('discontinued')) return 'badge-inactive';
+    if (s.includes('unstable')) return 'badge-unstable';
+    if (s.includes('active') || s.includes('stable') || s.includes('live')) return 'badge-active';
+    if (s.includes('beta')) return 'badge-beta';
+    if (s.includes('dev') || s.includes('progress')) return 'badge-dev';
     return 'badge-default';
 }
 
@@ -158,7 +155,7 @@ async function loadProjects() {
     progressSet(50);
     const grid = document.getElementById('grid');
     try {
-        const res = await fetch('./projects.json');
+        const res = await fetch('/projects.json');
         allProjects = await res.json();
         progressSet(80);
 
@@ -249,7 +246,7 @@ function renderProjects() {
                         <div class="card-icon"><i class="${typeIcon}"></i></div>
                         <h3 class="card-title">${p.name}</h3>
                     </div>
-                    <span class="badge ${badgeClass(p.status)}">${displayStatus(p.status)}</span>
+                    <span class="badge ${badgeClass(p.status)}">${p.status}</span>
                 </div>
                 <p class="card-desc">${p.description}</p>
                 ${tagsHTML ? `<div class="card-divider"></div><div class="tags">${tagsHTML}</div>` : ''}

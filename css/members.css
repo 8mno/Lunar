@@ -7,7 +7,7 @@
 /* ── PAGE HEADER ── */
 .members-header {
     width: 100%; max-width: 1160px; margin: 0 auto;
-    padding: 128px 24px 40px;
+    padding: 128px 24px 36px;
 }
 .members-header .hero-eyebrow { margin-bottom: 14px; }
 .members-header h1 {
@@ -21,21 +21,38 @@
 .members-header p {
     font-family: var(--font-body);
     font-size: 0.95rem; color: var(--silver-dim);
-    max-width: 480px; line-height: 1.65;
+    max-width: 480px; line-height: 1.65; margin-bottom: 18px;
 }
-.back-link {
+.live-indicator {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600;
-    color: var(--muted); text-decoration: none; margin-bottom: 24px;
-    transition: color 0.2s;
+    background: rgba(124, 77, 221, 0.08); border: 1px solid var(--border);
+    padding: 7px 16px; border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem; color: var(--silver-dim); font-weight: 400;
 }
-.back-link:hover { color: var(--accent-bright); }
-.back-link i { font-size: 0.7rem; }
+.live-indicator-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    background: var(--muted);
+}
+.live-indicator.connected .live-indicator-dot {
+    background: var(--ok); box-shadow: 0 0 8px var(--ok);
+    animation: blink 1.6s ease-in-out infinite;
+}
+.members-count {
+    font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+    margin-top: 12px;
+}
+
+/* ── CONTROL BAR (reuse main page pattern) ── */
+.members-controls {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 28px;
+}
 
 /* ── MEMBERS GRID ── */
 .members-main { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; flex: 1; }
 .members-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 18px;
 }
 
@@ -44,30 +61,40 @@
     --member-accent: var(--accent-bright);
     background: linear-gradient(160deg, rgba(124, 77, 221, 0.07) 0%, rgba(196, 188, 220, 0.02) 50%, rgba(0, 0, 0, 0.25) 100%);
     border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 24px 22px; position: relative; overflow: hidden;
-    display: flex; flex-direction: column; gap: 16px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
     opacity: 0; transform: translateY(22px);
     animation: card-in 0.52s var(--ease-out) forwards;
     transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s;
 }
 .member-card::after {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--member-accent) 16%, transparent) 0%, transparent 65%);
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--member-accent) 18%, transparent) 0%, transparent 65%);
     opacity: 0; transition: opacity 0.4s; pointer-events: none;
 }
 .member-card:hover { border-color: var(--member-accent); box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65); transform: translateY(-3px); }
 .member-card:hover::after { opacity: 1; }
+.member-card.is-offline { opacity: 0.62; }
+.member-card.is-offline:hover { opacity: 1; }
 
-.member-top { display: flex; align-items: center; gap: 14px; }
-.member-avatar-wrap { position: relative; flex-shrink: 0; width: 58px; height: 58px; }
+/* banner strip — a soft wash of the member's accent color */
+.member-banner {
+    height: 52px; width: 100%; flex-shrink: 0;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--member-accent) 45%, transparent), color-mix(in srgb, var(--member-accent) 10%, transparent));
+}
+
+.member-body { padding: 0 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.member-top { display: flex; align-items: flex-end; gap: 14px; margin-top: -30px; margin-bottom: 14px; }
+.member-avatar-wrap { position: relative; flex-shrink: 0; width: 68px; height: 68px; }
 .member-avatar {
-    width: 58px; height: 58px; border-radius: 16px; object-fit: cover;
-    border: 2px solid color-mix(in srgb, var(--member-accent) 55%, transparent);
+    width: 68px; height: 68px; border-radius: 18px; object-fit: cover;
+    border: 3px solid #0b0719;
     background: rgba(124, 77, 221, 0.1);
+    display: block;
 }
 .member-status-dot {
-    position: absolute; bottom: -2px; right: -2px;
-    width: 16px; height: 16px; border-radius: 50%;
+    position: absolute; bottom: -1px; right: -1px;
+    width: 17px; height: 17px; border-radius: 50%;
     border: 3px solid #0b0719;
     background: var(--muted);
 }
@@ -76,20 +103,59 @@
 .member-status-dot.status-dnd     { background: var(--danger); }
 .member-status-dot.status-offline { background: var(--muted); }
 
-.member-id { min-width: 0; }
+.member-id { min-width: 0; padding-bottom: 4px; }
 .member-name {
-    font-family: var(--font-ui); font-size: 1.02rem; font-weight: 600;
+    font-family: var(--font-ui); font-size: 1.08rem; font-weight: 600;
     color: var(--text); line-height: 1.25;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.member-role {
-    font-family: var(--font-mono); font-size: 0.66rem;
-    color: var(--member-accent); letter-spacing: 0.3px; margin-top: 2px;
+.member-username {
+    font-family: var(--font-mono); font-size: 0.68rem;
+    color: var(--muted); margin-top: 1px;
 }
-.member-presence {
+.member-copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: none; border: none; padding: 0; margin-top: 1px;
     font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+    cursor: pointer; transition: color 0.2s;
+}
+.member-copy-btn i { font-size: 0.6rem; opacity: 0.6; transition: opacity 0.2s; }
+.member-copy-btn:hover { color: var(--member-accent); }
+.member-copy-btn:hover i { opacity: 1; }
+.member-role {
+    display: inline-block;
+    font-family: var(--font-mono); font-size: 0.62rem;
+    color: var(--member-accent); letter-spacing: 0.3px;
+    background: color-mix(in srgb, var(--member-accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--member-accent) 30%, transparent);
+    padding: 3px 9px; border-radius: 20px; margin-top: 6px;
+}
+
+.member-presence {
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--font-body); font-size: 0.78rem; color: var(--silver-dim);
+    line-height: 1.4; margin-bottom: 14px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+.member-presence i { font-size: 0.7rem; color: var(--member-accent); flex-shrink: 0; }
+
+/* Spotify now-playing strip */
+.member-spotify {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(196, 188, 220, 0.08);
+    border-radius: 12px; padding: 8px 10px; margin-bottom: 14px;
+}
+.member-spotify img { width: 34px; height: 34px; border-radius: 6px; flex-shrink: 0; object-fit: cover; }
+.member-spotify-info { min-width: 0; }
+.member-spotify-track {
+    font-family: var(--font-ui); font-size: 0.74rem; font-weight: 600; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.member-spotify-artist {
+    font-family: var(--font-body); font-size: 0.68rem; color: var(--muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.member-spotify-icon { color: #1db954; font-size: 0.9rem; flex-shrink: 0; }
 
 .member-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .member-link-btn {
@@ -105,9 +171,9 @@
 }
 
 /* ── LOADING / EMPTY / ERROR STATES ── */
-.member-card.skeleton-state { gap: 14px; }
+.member-card.skeleton-state { padding: 0; }
 .member-skel-row { display: flex; align-items: center; gap: 14px; }
-.member-skel-avatar { width: 58px; height: 58px; border-radius: 16px; flex-shrink: 0; }
+.member-skel-avatar { width: 68px; height: 68px; border-radius: 18px; flex-shrink: 0; }
 .member-skel-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 
 .members-empty {
@@ -127,7 +193,8 @@
 }
 
 @media (max-width: 600px) {
-    .members-header { padding: 100px 18px 32px; }
+    .members-header { padding: 100px 18px 28px; }
     .members-main { padding: 0 14px 60px; }
     .members-grid { gap: 14px; }
 }
+
