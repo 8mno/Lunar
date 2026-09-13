@@ -1,0 +1,133 @@
+/* ═══════════════════════════════════════════════════════════
+   LUNAR TEAM — MEMBERS PAGE
+   Extends style.css. Uses the same tokens; adds member-card
+   and presence-status treatments only.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── PAGE HEADER ── */
+.members-header {
+    width: 100%; max-width: 1160px; margin: 0 auto;
+    padding: 128px 24px 40px;
+}
+.members-header .hero-eyebrow { margin-bottom: 14px; }
+.members-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 450; font-style: italic;
+    letter-spacing: -0.01em; line-height: 1;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+.members-header p {
+    font-family: var(--font-body);
+    font-size: 0.95rem; color: var(--silver-dim);
+    max-width: 480px; line-height: 1.65;
+}
+.back-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600;
+    color: var(--muted); text-decoration: none; margin-bottom: 24px;
+    transition: color 0.2s;
+}
+.back-link:hover { color: var(--accent-bright); }
+.back-link i { font-size: 0.7rem; }
+
+/* ── MEMBERS GRID ── */
+.members-main { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; flex: 1; }
+.members-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+/* ── MEMBER CARD ── */
+.member-card {
+    --member-accent: var(--accent-bright);
+    background: linear-gradient(160deg, rgba(124, 77, 221, 0.07) 0%, rgba(196, 188, 220, 0.02) 50%, rgba(0, 0, 0, 0.25) 100%);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px 22px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 16px;
+    opacity: 0; transform: translateY(22px);
+    animation: card-in 0.52s var(--ease-out) forwards;
+    transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s;
+}
+.member-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--member-accent) 16%, transparent) 0%, transparent 65%);
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+}
+.member-card:hover { border-color: var(--member-accent); box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65); transform: translateY(-3px); }
+.member-card:hover::after { opacity: 1; }
+
+.member-top { display: flex; align-items: center; gap: 14px; }
+.member-avatar-wrap { position: relative; flex-shrink: 0; width: 58px; height: 58px; }
+.member-avatar {
+    width: 58px; height: 58px; border-radius: 16px; object-fit: cover;
+    border: 2px solid color-mix(in srgb, var(--member-accent) 55%, transparent);
+    background: rgba(124, 77, 221, 0.1);
+}
+.member-status-dot {
+    position: absolute; bottom: -2px; right: -2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 3px solid #0b0719;
+    background: var(--muted);
+}
+.member-status-dot.status-online  { background: var(--ok); }
+.member-status-dot.status-idle    { background: var(--warn); }
+.member-status-dot.status-dnd     { background: var(--danger); }
+.member-status-dot.status-offline { background: var(--muted); }
+
+.member-id { min-width: 0; }
+.member-name {
+    font-family: var(--font-ui); font-size: 1.02rem; font-weight: 600;
+    color: var(--text); line-height: 1.25;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.member-role {
+    font-family: var(--font-mono); font-size: 0.66rem;
+    color: var(--member-accent); letter-spacing: 0.3px; margin-top: 2px;
+}
+.member-presence {
+    font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.member-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.member-link-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(196, 188, 220, 0.1);
+    color: var(--silver-dim); font-size: 0.85rem; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.member-link-btn:hover {
+    border-color: var(--member-accent); color: var(--member-accent);
+    background: color-mix(in srgb, var(--member-accent) 12%, transparent);
+}
+
+/* ── LOADING / EMPTY / ERROR STATES ── */
+.member-card.skeleton-state { gap: 14px; }
+.member-skel-row { display: flex; align-items: center; gap: 14px; }
+.member-skel-avatar { width: 58px; height: 58px; border-radius: 16px; flex-shrink: 0; }
+.member-skel-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+.members-empty {
+    grid-column: 1 / -1; text-align: center; padding: 70px 0;
+    color: var(--muted); font-size: 0.85rem; font-family: var(--font-body);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.members-empty i { font-size: 2rem; color: rgba(124, 77, 221, 0.3); }
+.members-empty code {
+    font-family: var(--font-mono); font-size: 0.76rem; color: var(--silver-dim);
+    background: rgba(124, 77, 221, 0.08); padding: 2px 8px; border-radius: 6px;
+}
+
+.member-unreachable {
+    font-family: var(--font-mono); font-size: 0.66rem; color: var(--danger);
+    display: flex; align-items: center; gap: 6px;
+}
+
+@media (max-width: 600px) {
+    .members-header { padding: 100px 18px 32px; }
+    .members-main { padding: 0 14px 60px; }
+    .members-grid { gap: 14px; }
+}

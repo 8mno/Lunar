@@ -183,6 +183,26 @@ body::after {
     background: rgba(124, 77, 221, 0.15); color: var(--accent-bright);
 }
 
+/* ── MEMBERS NAV BUTTON ── */
+.nav-members-btn {
+    display: flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 16px; border-radius: 99px;
+    background: rgba(8, 4, 26, 0.88); border: 1px solid var(--border);
+    color: var(--silver-dim); font-family: var(--font-ui);
+    font-size: 0.78rem; font-weight: 600; text-decoration: none;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, color 0.25s;
+}
+.nav-members-btn:hover {
+    border-color: var(--accent-bright); box-shadow: 0 0 20px var(--accent-glow);
+    background: rgba(124, 77, 221, 0.15); color: var(--accent-bright);
+}
+.nav-members-btn i { font-size: 0.85rem; }
+@media (max-width: 600px) {
+    .nav-members-btn span { display: none; }
+    .nav-members-btn { padding: 0; width: 40px; justify-content: center; }
+}
+
 /* ── WRAPPER ── */
 .wrapper { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; min-height: 100dvh; }
 
