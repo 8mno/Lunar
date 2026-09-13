@@ -150,13 +150,56 @@ function animateCount(el, target, duration = 900) {
 let allProjects = [];
 let currentFilter = 'all';
 let searchQuery = '';
+let likeCounts = {};
+
+function slugify(name = '') {
+    return name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
+}
+
+function getLikedSet() {
+    try { return new Set(JSON.parse(localStorage.getItem('lunar_liked_projects') || '[]')); }
+    catch { return new Set(); }
+}
+function saveLikedSet(set) {
+    try { localStorage.setItem('lunar_liked_projects', JSON.stringify([...set])); } catch {}
+}
+
+async function fetchLikeCounts() {
+    try {
+        const res = await fetch('/api/likes');
+        if (!res.ok) return {};
+        const json = await res.json();
+        return json.counts || {};
+    } catch {
+        return {};
+    }
+}
+
+async function sendLike(id) {
+    try {
+        const res = await fetch('/api/likes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id }),
+        });
+        if (!res.ok) return null;
+        const json = await res.json();
+        return typeof json.count === 'number' ? json.count : null;
+    } catch {
+        return null;
+    }
+}
 
 async function loadProjects() {
     progressSet(50);
     const grid = document.getElementById('grid');
     try {
-        const res = await fetch('/projects.json');
-        allProjects = await res.json();
+        const [projectsRes, counts] = await Promise.all([
+            fetch('/projects.json'),
+            fetchLikeCounts(),
+        ]);
+        allProjects = await projectsRes.json();
+        likeCounts = counts;
         progressSet(80);
 
         // Update stats
@@ -226,6 +269,9 @@ function renderProjects() {
         </button>`;
 
         const typeIcon = p.type === 'discord_bot' ? 'fab fa-discord' : 'fab fa-github';
+        const projectId = p.id || slugify(p.name);
+        const liked = getLikedSet().has(projectId);
+        const count = likeCounts[projectId] || 0;
 
         const card = document.createElement('div');
         card.className = 'card';
@@ -250,10 +296,16 @@ function renderProjects() {
                 </div>
                 <p class="card-desc">${p.description}</p>
                 ${tagsHTML ? `<div class="card-divider"></div><div class="tags">${tagsHTML}</div>` : ''}
-                <button class="expand-btn" aria-expanded="false" aria-controls="panel-${i}">
-                    <span>Details &amp; Options</span>
-                    <div class="chevron"><i class="fas fa-chevron-down" style="font-size:.62rem;"></i></div>
-                </button>
+                <div class="card-footer-row">
+                    <button class="expand-btn" aria-expanded="false" aria-controls="panel-${i}">
+                        <span>Details &amp; Options</span>
+                        <div class="chevron"><i class="fas fa-chevron-down" style="font-size:.62rem;"></i></div>
+                    </button>
+                    <button class="like-btn ${liked ? 'liked' : ''}" data-stop data-project-id="${projectId}" aria-pressed="${liked}" title="${liked ? 'You liked this' : 'Like this project'}">
+                        <i class="${liked ? 'fas' : 'far'} fa-heart"></i>
+                        <span class="like-count">${count}</span>
+                    </button>
+                </div>
                 <div class="panel" id="panel-${i}" role="region">
                     <div class="panel-inner">
                         <div class="panel-body">
@@ -282,6 +334,27 @@ function renderProjects() {
                     }, 2000);
                 });
             });
+        });
+
+        const likeBtn = card.querySelector('.like-btn');
+        likeBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const likedSet = getLikedSet();
+            if (likedSet.has(projectId) || likeBtn.classList.contains('pending')) return;
+
+            likeBtn.classList.add('pending');
+            const newCount = await sendLike(projectId);
+            likeBtn.classList.remove('pending');
+
+            if (newCount === null) { showToast("Couldn't save your like — try again"); return; }
+
+            likedSet.add(projectId);
+            saveLikedSet(likedSet);
+            likeBtn.classList.add('liked');
+            likeBtn.setAttribute('aria-pressed', 'true');
+            likeBtn.title = 'You liked this';
+            likeBtn.querySelector('i').className = 'fas fa-heart';
+            likeBtn.querySelector('.like-count').textContent = newCount;
         });
 
         fragment.appendChild(card);

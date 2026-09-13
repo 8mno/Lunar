@@ -302,7 +302,7 @@ function buildUnreachableCard(member) {
                     <div class="member-name">${escapeHtml(member.role || 'Team Member')}</div>
                 </div>
             </div>
-            <div class="member-presence"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>Not on Lanyard</span></div>
+            <div class="member-presence"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>Presence unavailable</span></div>
             <div class="member-links">${renderLinks(member.links)}</div>
         </div>
     `;

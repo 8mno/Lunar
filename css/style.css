@@ -525,17 +525,32 @@ main { width: 100%; max-width: 1160px; padding: 0 20px 70px; flex: 1; }
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 
-/* ── EXPAND BTN ── */
+/* ── EXPAND BTN + LIKE BTN ROW ── */
+.card-footer-row { display: flex; align-items: stretch; gap: 8px; margin-top: auto; }
 .expand-btn {
-    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    flex: 1; display: flex; align-items: center; justify-content: space-between;
     background: rgba(124, 77, 221, 0.05); border: 1px solid rgba(124, 77, 221, 0.14); border-radius: 11px;
     padding: 10px 14px; color: var(--silver-dim); font-size: 0.74rem; font-weight: 600;
     cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; font-family: var(--font-ui);
-    margin-top: auto;
 }
 .card.open .expand-btn { background: rgba(124, 77, 221, 0.14); border-color: rgba(167, 139, 250, 0.32); color: var(--silver); }
 .chevron { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; transition: transform 0.38s var(--ease-pop); }
 .card.open .chevron { transform: rotate(180deg); }
+
+.like-btn {
+    display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+    background: rgba(124, 77, 221, 0.05); border: 1px solid rgba(124, 77, 221, 0.14); border-radius: 11px;
+    padding: 10px 14px; color: var(--silver-dim); font-size: 0.74rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    font-family: var(--font-mono);
+}
+.like-btn i { font-size: 0.82rem; transition: transform 0.25s var(--ease-pop); }
+.like-btn:hover { border-color: rgba(248, 113, 113, 0.4); color: #f87171; }
+.like-btn:active { transform: scale(0.94); }
+.like-btn.liked { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.32); color: #f87171; cursor: default; }
+.like-btn.liked i { transform: scale(1.1); }
+.like-btn.liked:hover { border-color: rgba(248, 113, 113, 0.32); }
+.like-btn.pending { opacity: 0.6; pointer-events: none; }
 
 /* ── PANEL ── */
 .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1); }

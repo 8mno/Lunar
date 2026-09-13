@@ -1,0 +1,9 @@
+{
+  "name": "lunar-team-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lunar Team showroom and members site — static frontend with a small serverless API for shared project like counts.",
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  }
+}

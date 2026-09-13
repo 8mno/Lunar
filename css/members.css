@@ -50,7 +50,21 @@
 }
 
 /* ── MEMBERS GRID ── */
-.members-main { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; flex: 1; }
+.members-main {
+    width: 100%; margin: 0 auto; padding: 36px 20px 80px;
+    position: relative; flex: 1;
+}
+.members-main::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 100vw; height: 100%;
+    background:
+        radial-gradient(ellipse 900px 500px at 20% 0%, rgba(124, 77, 221, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 800px 600px at 85% 30%, rgba(167, 139, 250, 0.07) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(11, 7, 25, 0.4) 0%, rgba(5, 2, 13, 0) 12%);
+    pointer-events: none; z-index: -1;
+}
+.members-inner { width: 100%; max-width: 1160px; margin: 0 auto; position: relative; }
 .members-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 18px;
@@ -59,20 +73,22 @@
 /* ── MEMBER CARD ── */
 .member-card {
     --member-accent: var(--accent-bright);
-    background: linear-gradient(160deg, rgba(124, 77, 221, 0.07) 0%, rgba(196, 188, 220, 0.02) 50%, rgba(0, 0, 0, 0.25) 100%);
+    background:
+        radial-gradient(ellipse 260px 160px at 15% 0%, color-mix(in srgb, var(--member-accent) 20%, transparent) 0%, transparent 70%),
+        linear-gradient(160deg, color-mix(in srgb, var(--member-accent) 9%, transparent) 0%, rgba(196, 188, 220, 0.02) 45%, rgba(0, 0, 0, 0.3) 100%);
     border: 1px solid var(--border); border-radius: var(--radius);
     position: relative; overflow: hidden;
     display: flex; flex-direction: column;
     opacity: 0; transform: translateY(22px);
     animation: card-in 0.52s var(--ease-out) forwards;
-    transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s;
+    transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s, background 0.4s;
 }
 .member-card::after {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--member-accent) 18%, transparent) 0%, transparent 65%);
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--member-accent) 22%, transparent) 0%, transparent 65%);
     opacity: 0; transition: opacity 0.4s; pointer-events: none;
 }
-.member-card:hover { border-color: var(--member-accent); box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65); transform: translateY(-3px); }
+.member-card:hover { border-color: var(--member-accent); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--member-accent) 25%, transparent); transform: translateY(-3px); }
 .member-card:hover::after { opacity: 1; }
 .member-card.is-offline { opacity: 0.62; }
 .member-card.is-offline:hover { opacity: 1; }
