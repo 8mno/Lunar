@@ -2,7 +2,7 @@
    CONSTANTS
 ═══════════════════════════════════ */
 const RADIO_SRC = "https://stream.zeno.fm/0r0xa792kwzuv";
-const ICON_MAP  = { speed: "fas fa-bolt", shield: "fas fa-shield-halved", cog: "fas fa-gear", code: "fas fa-code", star: "fas fa-star" };
+const ICON_MAP  = { speed: "fas fa-bolt", shield: "fas fa-shield-halved", cog: "fas fa-gear", code: "fas fa-code", star: "fas fa-star", clock: "fas fa-clock", brain: "fas fa-brain", heart: "fas fa-heart", globe: "fas fa-earth-americas" };
 const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ═══════════════════════════════════

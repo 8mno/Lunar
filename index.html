@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600&family=Fraunces:ital,opsz,wght@1,9..144,450&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -67,31 +67,35 @@
 <div class="wrapper">
 
     <header>
-        <div class="hero-orbit">
-            <span class="orbit-ring orbit-ring-1" aria-hidden="true"></span>
-            <span class="orbit-ring orbit-ring-2" aria-hidden="true"></span>
-            <div class="logo-mark" id="logo-click" title="Click me!">
-                <img src="lunar.png" alt="Lunar Team Logo">
+        <div class="hero-grid">
+            <div class="hero-mark">
+                <div class="hero-orbit">
+                    <span class="orbit-ring orbit-ring-1" aria-hidden="true"></span>
+                    <span class="orbit-ring orbit-ring-2" aria-hidden="true"></span>
+                    <div class="logo-mark" id="logo-click" title="Click me!">
+                        <img src="lunar.png" alt="Lunar Team Logo">
+                    </div>
+                </div>
+            </div>
+            <div class="hero-copy">
+                <p class="hero-eyebrow">Discord bots &amp; developer tools</p>
+                <h1>Lunar<br><em>Team</em></h1>
+                <p class="header-tagline">Small tools, built carefully and kept running — a showroom of what Lunar Team maintains day to day.</p>
+                <div class="hero-status" id="hero-status" role="status" aria-live="polite">
+                    <span class="hero-status-dot" aria-hidden="true"></span>
+                    <span id="hero-status-text">Scanning systems…</span>
+                </div>
             </div>
         </div>
-        <h1>LUNAR TEAM</h1>
-        <p class="header-tagline">Discord bots and dev tools, built and kept running by Lunar Team.</p>
-        <div class="hero-status" id="hero-status" role="status" aria-live="polite">
-            <span class="hero-status-dot" aria-hidden="true"></span>
-            <span id="hero-status-text">Scanning systems…</span>
-        </div>
-        <div class="header-line"></div>
         <div class="stats-bar" id="stats-bar">
             <div class="stat-item">
                 <span class="stat-num" id="stat-projects">—</span>
                 <span class="stat-label">Projects</span>
             </div>
-            <div class="stat-divider"></div>
             <div class="stat-item">
                 <span class="stat-num" id="stat-bots">—</span>
                 <span class="stat-label">Discord Bots</span>
             </div>
-            <div class="stat-divider"></div>
             <div class="stat-item">
                 <span class="stat-num" id="stat-tools">—</span>
                 <span class="stat-label">GitHub Tools</span>
@@ -101,8 +105,9 @@
 
     <main>
         <div class="section-label">
-            <h2>Project Showcase</h2>
-            <p>Explore exclusive tools, automation systems, and applications crafted by Lunar Team.</p>
+            <span class="section-tag">Showcase</span>
+            <h2>What we're running</h2>
+            <p>Exclusive tools, automation systems, and applications built and maintained by Lunar Team.</p>
         </div>
 
         <div class="control-bar">
