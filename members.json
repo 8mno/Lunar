@@ -2,7 +2,7 @@
     {
         "discord_id": "750801534165450793",
         "role": "Founder",
-        "customColor": #F5F7F6 ,
+        "customColor": F5F7F6,
         "links": [
             { "title": "GitHub", "url": "https://github.com/8mno", "icon": "fab fa-github", "class": "s-github" },
             { "title": "Discord", "url": "https://discord.com/users/750801534165450793", "icon": "fab fa-discord", "class": "s-discord" },
