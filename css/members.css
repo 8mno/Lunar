@@ -88,14 +88,22 @@
 .member-card.is-offline { opacity: 0.62; }
 .member-card.is-offline:hover { opacity: 1; }
 
-/* the banner — a real gradient "image" area in the member's accent,
-   the way a Discord profile banner sits behind the avatar */
+/* the banner — the member's real Discord profile banner image when
+   cached (see api/profiles.js), falling back to a gradient wash in
+   their accent color when no banner is set or not yet fetched.
+   The actual image URL is applied inline via style="background-image"
+   from members.js; this class just swaps the sizing/positioning and
+   removes the gradient fallback so the real photo shows cleanly. */
 .member-banner {
     height: 92px; width: 100%; flex-shrink: 0;
     background:
         radial-gradient(ellipse 260px 140px at 85% -20%, color-mix(in srgb, var(--member-accent) 55%, white 8%) 0%, transparent 65%),
         linear-gradient(135deg, color-mix(in srgb, var(--member-accent) 85%, black 10%) 0%, color-mix(in srgb, var(--member-accent) 45%, black 35%) 100%);
     position: relative;
+}
+.member-banner.has-image {
+    background-color: var(--member-banner-color, var(--member-accent));
+    background-size: cover; background-position: center;
 }
 
 .member-body { padding: 0 18px 18px; display: flex; flex-direction: column; flex: 1; background: #111214; }
@@ -112,6 +120,15 @@
     -webkit-mask-image: radial-gradient(circle 14px at 85.5% 85.5%, transparent 98%, #000 100%);
     mask-image: radial-gradient(circle 14px at 85.5% 85.5%, transparent 98%, #000 100%);
 }
+/* real Discord avatar decoration — an image ring drawn over the
+   avatar, slightly larger so its art extends past the avatar edge
+   the way it does on an actual Discord profile */
+.member-avatar-decoration {
+    position: absolute; top: 50%; left: 50%;
+    width: 100px; height: 100px; transform: translate(-50%, -50%);
+    pointer-events: none; z-index: 2;
+}
+.member-avatar-wrap.has-decoration .member-status-badge { z-index: 3; }
 .member-status-badge {
     position: absolute; bottom: 0; right: 0;
     width: 22px; height: 22px; border-radius: 50%;
@@ -144,14 +161,38 @@
 .member-copy-btn i { font-size: 0.58rem; opacity: 0.6; transition: opacity 0.2s; }
 .member-copy-btn:hover { color: var(--member-accent); }
 .member-copy-btn:hover i { opacity: 1; }
+
+.member-tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .member-role {
     display: inline-block;
     font-family: var(--font-mono); font-size: 0.62rem;
     color: var(--member-accent); letter-spacing: 0.3px;
     background: color-mix(in srgb, var(--member-accent) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--member-accent) 30%, transparent);
-    padding: 3px 9px; border-radius: 20px; margin: 0 0 10px; align-self: flex-start;
+    padding: 3px 9px; border-radius: 20px;
 }
+/* nameplate — a small collectible badge, tinted by Discord's own
+   palette name where recognized, falling back to the member's accent */
+.member-nameplate {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: 0.62rem;
+    color: #fff; letter-spacing: 0.2px;
+    background: color-mix(in srgb, var(--nameplate-color, var(--member-accent)) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--nameplate-color, var(--member-accent)) 55%, transparent);
+    padding: 3px 9px; border-radius: 20px;
+}
+.member-nameplate i { font-size: 0.58rem; opacity: 0.85; }
+.member-nameplate[data-palette="crimson"]    { --nameplate-color: #ef4444; }
+.member-nameplate[data-palette="berry"]      { --nameplate-color: #ec4899; }
+.member-nameplate[data-palette="sky"]        { --nameplate-color: #38bdf8; }
+.member-nameplate[data-palette="teal"]       { --nameplate-color: #2dd4bf; }
+.member-nameplate[data-palette="forest"]     { --nameplate-color: #4ade80; }
+.member-nameplate[data-palette="bubble_gum"] { --nameplate-color: #f9a8d4; }
+.member-nameplate[data-palette="violet"]     { --nameplate-color: #a78bfa; }
+.member-nameplate[data-palette="cobalt"]     { --nameplate-color: #3b82f6; }
+.member-nameplate[data-palette="clover"]     { --nameplate-color: #22c55e; }
+.member-nameplate[data-palette="lemon"]      { --nameplate-color: #facc15; }
+.member-nameplate[data-palette="white"]      { --nameplate-color: #e5e7eb; }
 
 /* status pill — mirrors Discord's own status selector chip: a small
    dot + label in a rounded, slightly-raised capsule */

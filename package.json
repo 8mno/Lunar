@@ -2,7 +2,7 @@
   "name": "lunar-team-site",
   "private": true,
   "version": "1.0.0",
-  "description": "Lunar Team showroom and members site — static frontend with a small serverless API for shared project like counts.",
+  "description": "Lunar Team showroom and members site — static frontend with small serverless APIs for shared project likes and cached Discord profile decorations.",
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0"
   }

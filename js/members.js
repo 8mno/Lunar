@@ -5,6 +5,14 @@
    for each member, and renders a card per member. Card accent
    color is either the member's customColor override or an
    auto-extracted average color pulled from their Discord avatar.
+
+   Avatar decorations, profile banners, and nameplates are NOT
+   part of Lanyard's presence data (Discord doesn't send them
+   over presence updates) — those come from /api/profile-cache,
+   which reads a table that /api/profiles.js (a daily cron job
+   using a bot token) keeps in sync from Discord's REST API.
+   That data is optional and purely decorative: its absence
+   never blocks a card from rendering.
    ═══════════════════════════════════════════════════════════ */
 
 const LANYARD_REST = 'https://api.lanyard.rest/v1/users/';
@@ -17,6 +25,7 @@ const STATUS_RANK  = { online: 0, idle: 1, dnd: 1, offline: 2 };
 let membersData = [];          // raw members.json entries
 let presenceById = new Map();  // discord_id -> lanyard presence data
 let accentById = new Map();    // discord_id -> resolved accent color
+let profileCacheById = new Map(); // discord_id -> { avatar_decoration_url, banner_url, banner_color, nameplate_label, nameplate_palette }
 let currentSort = 'status';
 let currentQuery = '';
 
@@ -179,7 +188,13 @@ function connectLanyardSocket(ids) {
             const presence = msg.d;
             if (presence?.discord_user?.id) {
                 presenceById.set(presence.discord_user.id, presence);
-                renderGrid();
+                // Re-sorting by status needs the whole grid rebuilt so
+                // the member can move position; name/role sort order
+                // never changes from a presence update, so just that
+                // one card can be refreshed in place — no restarted
+                // animations or lost scroll position for everyone else.
+                if (currentSort === 'status') renderGrid();
+                else updateSingleCard(presence.discord_user.id);
             }
         }
     });
@@ -279,19 +294,23 @@ function buildCard(member, presence, accentColor) {
     const status = presence?.discord_status || 'offline';
     const statusLabel = STATUS_LABEL[status] || 'Offline';
     const activity = getPrimaryActivity(presence);
+    const profile = profileCacheById.get(member.discord_id) || null;
 
     const card = document.createElement('div');
     card.className = 'member-card' + (status === 'offline' ? ' is-offline' : '');
     card.style.setProperty('--member-accent', accentColor);
+    if (profile?.banner_color) card.style.setProperty('--member-banner-color', profile.banner_color);
+    card.dataset.discordId = member.discord_id || '';
     card.dataset.name = (displayName + ' ' + username).toLowerCase();
     card.dataset.role = (member.role || '').toLowerCase();
 
     card.innerHTML = `
-        <div class="member-banner"></div>
+        <div class="member-banner${profile?.banner_url ? ' has-image' : ''}"${profile?.banner_url ? ` style="background-image:url('${escapeHtml(profile.banner_url)}')"` : ''}></div>
         <div class="member-body">
             <div class="member-top">
-                <div class="member-avatar-wrap">
+                <div class="member-avatar-wrap${profile?.avatar_decoration_url ? ' has-decoration' : ''}">
                     <img class="member-avatar" src="${avatar}" alt="${displayName}" loading="lazy">
+                    ${profile?.avatar_decoration_url ? `<img class="member-avatar-decoration" src="${escapeHtml(profile.avatar_decoration_url)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
                     <span class="member-status-badge status-${status}" title="${statusLabel}">${statusGlyph(status)}</span>
                 </div>
                 <div class="member-id">
@@ -303,7 +322,10 @@ function buildCard(member, presence, accentColor) {
                     ` : ''}
                 </div>
             </div>
-            ${member.role ? `<span class="member-role">${escapeHtml(member.role)}</span>` : ''}
+            <div class="member-tags-row">
+                ${member.role ? `<span class="member-role">${escapeHtml(member.role)}</span>` : ''}
+                ${profile?.nameplate_label ? `<span class="member-nameplate" data-palette="${escapeHtml(profile.nameplate_palette || '')}"><i class="fas fa-sparkles"></i>${escapeHtml(profile.nameplate_label)}</span>` : ''}
+            </div>
             <div class="member-status-pill status-${status}">
                 <span class="member-status-pill-dot"></span>
                 <span>${statusLabel}</span>
@@ -389,6 +411,7 @@ function buildUnreachableCard(member) {
     const card = document.createElement('div');
     card.className = 'member-card is-offline';
     card.style.setProperty('--member-accent', sanitizeHex(member.customColor) || DEFAULT_ACCENT);
+    card.dataset.discordId = member.discord_id || '';
     card.dataset.name = (member.role || '').toLowerCase();
     card.dataset.role = (member.role || '').toLowerCase();
     card.innerHTML = `
@@ -434,6 +457,62 @@ function sortedMembers() {
     return list;
 }
 
+// Shared build-with-fallback logic used by both a full grid render
+// and a single-card refresh, so the two paths can't drift apart.
+function buildCardSafely(member, presence) {
+    try {
+        const isPlaceholder = !member.discord_id || /^0+$/.test(member.discord_id);
+        const accentColor = sanitizeHex(member.customColor) || accentById.get(member.discord_id) || DEFAULT_ACCENT;
+        return isPlaceholder
+            ? buildUnreachableCard(member)
+            : buildCard(member, presence, accentColor);
+    } catch (err) {
+        console.error('Failed to render member card:', member, err);
+        const card = document.createElement('div');
+        card.className = 'member-card is-offline';
+        card.dataset.discordId = member.discord_id || '';
+        card.dataset.name = ''; card.dataset.role = '';
+        card.innerHTML = `<div class="member-body" style="padding:20px 18px 18px;">
+            <div class="member-activity-custom"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>This member entry couldn't be rendered — check its fields in members.json.</span></div>
+        </div>`;
+        return card;
+    }
+}
+
+// Refreshes one member's card in place after a live presence update,
+// instead of rebuilding the whole grid — keeps every other card's
+// entrance animation and the visitor's scroll position undisturbed.
+// Falls back to a full renderGrid() if the card isn't found (e.g. the
+// very first update arriving before the initial render finished).
+function updateSingleCard(discordId) {
+    const grid = document.getElementById('members-grid');
+    const existing = grid?.querySelector(`.member-card[data-discord-id="${CSS.escape(discordId)}"]`);
+    if (!grid || !existing) { renderGrid(); return; }
+
+    const member = membersData.find(m => m.discord_id === discordId);
+    if (!member) return;
+
+    const presence = presenceById.get(discordId) || null;
+    const newCard = buildCardSafely(member, presence);
+
+    // Preserve visibility/search-match state and skip the entrance
+    // animation on a live update — it already appeared once.
+    newCard.style.display = existing.style.display;
+    newCard.style.animation = 'none';
+    newCard.style.opacity = '1';
+    newCard.style.transform = 'none';
+
+    existing.replaceWith(newCard);
+
+    const total = membersData.length;
+    const onlineCount = membersData.filter(m => {
+        const p = presenceById.get(m.discord_id);
+        return p && p.discord_status && p.discord_status !== 'offline';
+    }).length;
+    const countEl = document.getElementById('members-count');
+    if (countEl) countEl.textContent = `${total} member${total === 1 ? '' : 's'} · ${onlineCount} online`;
+}
+
 function renderGrid() {
     const grid = document.getElementById('members-grid');
     if (!grid) return;
@@ -444,22 +523,7 @@ function renderGrid() {
     let visibleCount = 0;
 
     list.forEach(({ member, presence }) => {
-        let card;
-        try {
-            const isPlaceholder = !member.discord_id || /^0+$/.test(member.discord_id);
-            const accentColor = sanitizeHex(member.customColor) || accentById.get(member.discord_id) || DEFAULT_ACCENT;
-            card = isPlaceholder
-                ? buildUnreachableCard(member)
-                : buildCard(member, presence, accentColor);
-        } catch (err) {
-            console.error('Failed to render member card:', member, err);
-            card = document.createElement('div');
-            card.className = 'member-card is-offline';
-            card.dataset.name = ''; card.dataset.role = '';
-            card.innerHTML = `<div class="member-body" style="padding:20px 18px 18px;">
-                <div class="member-activity-custom"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>This member entry couldn't be rendered — check its fields in members.json.</span></div>
-            </div>`;
-        }
+        const card = buildCardSafely(member, presence);
 
         const query = currentQuery.trim().toLowerCase();
         const matches = !query || card.dataset.name.includes(query) || card.dataset.role.includes(query);
@@ -555,26 +619,40 @@ async function loadMembers() {
         .map(m => m.discord_id)
         .filter(id => id && !/^0+$/.test(id));
 
+    // Cached decoration/banner/nameplate data (see api/profiles.js) is
+    // a nice-to-have visual layer, fetched in parallel and applied
+    // wherever available — its absence never blocks the rest of the
+    // page from rendering.
+    const profileCachePromise = fetch('/api/profile-cache')
+        .then(res => res.ok ? res.json() : { profiles: {} })
+        .then(json => {
+            Object.entries(json.profiles || {}).forEach(([id, profile]) => profileCacheById.set(id, profile));
+        })
+        .catch(() => {});
+
     // Seed with a REST fetch first so avatars/colors are ready
     // immediately, then hand off to the socket for live updates.
     // Each member is wrapped so one bad entry/network hiccup
     // can't stop the rest of the team from loading.
-    await Promise.all(validIds.map(async (id) => {
-        try {
-            const data = await initialRestFetch(id);
-            if (data) presenceById.set(id, data);
+    await Promise.all([
+        profileCachePromise,
+        ...validIds.map(async (id) => {
+            try {
+                const data = await initialRestFetch(id);
+                if (data) presenceById.set(id, data);
 
-            const member = membersData.find(m => m.discord_id === id);
-            const customHex = sanitizeHex(member?.customColor);
-            if (customHex) { accentById.set(id, customHex); return; }
+                const member = membersData.find(m => m.discord_id === id);
+                const customHex = sanitizeHex(member?.customColor);
+                if (customHex) { accentById.set(id, customHex); return; }
 
-            const url = avatarUrl(data?.discord_user);
-            accentById.set(id, url ? await extractAvatarColor(url) : DEFAULT_ACCENT);
-        } catch (err) {
-            console.error('Failed to load presence/color for', id, err);
-            accentById.set(id, DEFAULT_ACCENT);
-        }
-    }));
+                const url = avatarUrl(data?.discord_user);
+                accentById.set(id, url ? await extractAvatarColor(url) : DEFAULT_ACCENT);
+            } catch (err) {
+                console.error('Failed to load presence/color for', id, err);
+                accentById.set(id, DEFAULT_ACCENT);
+            }
+        }),
+    ]);
 
     progressSet(90);
     renderGrid();

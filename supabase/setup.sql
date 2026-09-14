@@ -43,3 +43,34 @@ $$;
 
 -- Let the anonymous (public) API role call the function above.
 grant execute on function public.increment_like(text) to anon;
+
+-- ── DISCORD PROFILE CACHE ──
+-- Holds each team member's avatar decoration, profile banner, and
+-- nameplate, fetched periodically by /api/profiles.js using a bot
+-- token (Lanyard's live presence data doesn't include these — they
+-- only come from Discord's REST API). Refreshed on a schedule, not
+-- on every page load, since this data changes rarely and Discord's
+-- REST API is rate-limited per bot.
+create table if not exists public.discord_profiles (
+    discord_id text primary key,
+    avatar_decoration_url text,
+    banner_url text,
+    banner_color text,
+    nameplate_url text,
+    nameplate_label text,
+    nameplate_palette text,
+    updated_at timestamptz not null default now()
+);
+
+alter table public.discord_profiles enable row level security;
+
+drop policy if exists "Anyone can read cached profiles" on public.discord_profiles;
+create policy "Anyone can read cached profiles"
+    on public.discord_profiles
+    for select
+    using (true);
+
+-- Writes happen only through the service role key from
+-- /api/profiles.js (a scheduled/cron-triggered route, never
+-- called by visitors), so no public write policy is defined —
+-- RLS blocks all writes except from that trusted server context.
