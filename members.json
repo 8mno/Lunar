@@ -6,7 +6,8 @@
         "links": [
             { "title": "GitHub", "url": "https://github.com/8mno", "icon": "fab fa-github", "class": "s-github" },
             { "title": "Discord", "url": "https://discord.com/users/750801534165450793", "icon": "fab fa-discord", "class": "s-discord" },
-            { "title": "Twitter", "url": "https://twitter.com/783a_", "icon": "fab fa-twitter", "class": "s-twitter" }
+            { "title": "Twitter", "url": "https://twitter.com/8mno_", "icon": "fab fa-twitter", "class": "s-twitter" }
+            { "title": "Instagram", "url": "https://instagram.com/8mno_", "icon": "fab fa-instagram", "class": "s-instagram" }
         ]
     }
 ]
