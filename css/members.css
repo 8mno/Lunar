@@ -70,72 +70,78 @@
     gap: 18px;
 }
 
-/* ── MEMBER CARD ── */
+/* ── MEMBER CARD ──
+   Modeled on an actual Discord profile popout: a full banner panel,
+   the avatar overlapping its seam with a cut-out status ring (not
+   just a colored dot on top), and a dark content panel below. */
 .member-card {
     --member-accent: var(--accent-bright);
-    background:
-        radial-gradient(ellipse 260px 160px at 15% 0%, color-mix(in srgb, var(--member-accent) 20%, transparent) 0%, transparent 70%),
-        linear-gradient(160deg, color-mix(in srgb, var(--member-accent) 9%, transparent) 0%, rgba(196, 188, 220, 0.02) 45%, rgba(0, 0, 0, 0.3) 100%);
+    background: #111214;
     border: 1px solid var(--border); border-radius: var(--radius);
     position: relative; overflow: hidden;
     display: flex; flex-direction: column;
     opacity: 0; transform: translateY(22px);
     animation: card-in 0.52s var(--ease-out) forwards;
-    transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s, background 0.4s;
-}
-.member-card::after {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--member-accent) 22%, transparent) 0%, transparent 65%);
-    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+    transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s;
 }
 .member-card:hover { border-color: var(--member-accent); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--member-accent) 25%, transparent); transform: translateY(-3px); }
-.member-card:hover::after { opacity: 1; }
 .member-card.is-offline { opacity: 0.62; }
 .member-card.is-offline:hover { opacity: 1; }
 
-/* banner strip — a soft wash of the member's accent color */
+/* the banner — a real gradient "image" area in the member's accent,
+   the way a Discord profile banner sits behind the avatar */
 .member-banner {
-    height: 52px; width: 100%; flex-shrink: 0;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--member-accent) 45%, transparent), color-mix(in srgb, var(--member-accent) 10%, transparent));
+    height: 92px; width: 100%; flex-shrink: 0;
+    background:
+        radial-gradient(ellipse 260px 140px at 85% -20%, color-mix(in srgb, var(--member-accent) 55%, white 8%) 0%, transparent 65%),
+        linear-gradient(135deg, color-mix(in srgb, var(--member-accent) 85%, black 10%) 0%, color-mix(in srgb, var(--member-accent) 45%, black 35%) 100%);
+    position: relative;
 }
 
-.member-body { padding: 0 22px 22px; display: flex; flex-direction: column; flex: 1; }
-.member-top { display: flex; align-items: flex-end; gap: 14px; margin-top: -30px; margin-bottom: 14px; }
-.member-avatar-wrap { position: relative; flex-shrink: 0; width: 68px; height: 68px; }
+.member-body { padding: 0 18px 18px; display: flex; flex-direction: column; flex: 1; background: #111214; }
+.member-top { display: flex; align-items: flex-end; gap: 12px; margin-top: -38px; margin-bottom: 12px; padding: 0 4px; }
+
+/* avatar with a cut-out ring: the card background color "bites" a
+   notch out of the avatar border so the status badge sits inset into
+   the ring rather than stacked as a flat dot on top of it */
+.member-avatar-wrap { position: relative; flex-shrink: 0; width: 76px; height: 76px; }
 .member-avatar {
-    width: 68px; height: 68px; border-radius: 18px; object-fit: cover;
-    border: 3px solid #0b0719;
-    background: rgba(124, 77, 221, 0.1);
+    width: 76px; height: 76px; border-radius: 50%; object-fit: cover;
+    background: #111214;
     display: block;
+    -webkit-mask-image: radial-gradient(circle 14px at 85.5% 85.5%, transparent 98%, #000 100%);
+    mask-image: radial-gradient(circle 14px at 85.5% 85.5%, transparent 98%, #000 100%);
 }
-.member-status-dot {
-    position: absolute; bottom: -1px; right: -1px;
-    width: 17px; height: 17px; border-radius: 50%;
-    border: 3px solid #0b0719;
+.member-status-badge {
+    position: absolute; bottom: 0; right: 0;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: #111214;
     background: var(--muted);
 }
-.member-status-dot.status-online  { background: var(--ok); }
-.member-status-dot.status-idle    { background: var(--warn); }
-.member-status-dot.status-dnd     { background: var(--danger); }
-.member-status-dot.status-offline { background: var(--muted); }
+.member-status-badge.status-online  { background: var(--ok); }
+.member-status-badge.status-idle    { background: var(--warn); }
+.member-status-badge.status-dnd     { background: var(--danger); }
+.member-status-badge.status-offline { background: #5c5e66; }
+.member-status-badge i { line-height: 1; }
 
-.member-id { min-width: 0; padding-bottom: 4px; }
+.member-id { min-width: 0; padding-bottom: 6px; }
 .member-name {
-    font-family: var(--font-ui); font-size: 1.08rem; font-weight: 600;
-    color: var(--text); line-height: 1.25;
+    font-family: var(--font-ui); font-size: 1.08rem; font-weight: 700;
+    color: #fff; line-height: 1.25;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .member-username {
-    font-family: var(--font-mono); font-size: 0.68rem;
+    font-family: var(--font-body); font-size: 0.72rem;
     color: var(--muted); margin-top: 1px;
 }
 .member-copy-btn {
     display: inline-flex; align-items: center; gap: 5px;
     background: none; border: none; padding: 0; margin-top: 1px;
-    font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+    font-family: var(--font-body); font-size: 0.72rem; color: var(--muted);
     cursor: pointer; transition: color 0.2s;
 }
-.member-copy-btn i { font-size: 0.6rem; opacity: 0.6; transition: opacity 0.2s; }
+.member-copy-btn i { font-size: 0.58rem; opacity: 0.6; transition: opacity 0.2s; }
 .member-copy-btn:hover { color: var(--member-accent); }
 .member-copy-btn:hover i { opacity: 1; }
 .member-role {
@@ -144,40 +150,66 @@
     color: var(--member-accent); letter-spacing: 0.3px;
     background: color-mix(in srgb, var(--member-accent) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--member-accent) 30%, transparent);
-    padding: 3px 9px; border-radius: 20px; margin-top: 6px;
+    padding: 3px 9px; border-radius: 20px; margin: 0 0 10px; align-self: flex-start;
 }
 
-.member-presence {
+/* status pill — mirrors Discord's own status selector chip: a small
+   dot + label in a rounded, slightly-raised capsule */
+.member-status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 5px 11px; border-radius: 8px; margin-bottom: 10px; align-self: flex-start;
+    font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--silver-dim);
+}
+.member-status-pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.member-status-pill.status-online  .member-status-pill-dot { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.member-status-pill.status-idle    .member-status-pill-dot { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+.member-status-pill.status-dnd     .member-status-pill-dot { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+.member-status-pill.status-offline .member-status-pill-dot { background: #5c5e66; }
+
+/* activity — custom status is a plain line; rich activities (game,
+   Spotify, streaming, watching...) get an image + two-line block,
+   the same shape Discord itself uses for rich presence */
+.member-activity { margin-bottom: 12px; }
+.member-activity-custom {
     display: flex; align-items: center; gap: 7px;
     font-family: var(--font-body); font-size: 0.78rem; color: var(--silver-dim);
-    line-height: 1.4; margin-bottom: 14px;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.member-presence i { font-size: 0.7rem; color: var(--member-accent); flex-shrink: 0; }
+.member-status-emoji-img { width: 16px; height: 16px; vertical-align: -3px; }
 
-/* Spotify now-playing strip */
-.member-spotify {
+.member-activity-rich {
     display: flex; align-items: center; gap: 10px;
-    background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(196, 188, 220, 0.08);
-    border-radius: 12px; padding: 8px 10px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px; padding: 8px 10px;
 }
-.member-spotify img { width: 34px; height: 34px; border-radius: 6px; flex-shrink: 0; object-fit: cover; }
-.member-spotify-info { min-width: 0; }
-.member-spotify-track {
-    font-family: var(--font-ui); font-size: 0.74rem; font-weight: 600; color: var(--text);
+.member-activity-art { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; object-fit: cover; }
+.member-activity-art-fallback {
+    display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--member-accent) 20%, transparent);
+    color: var(--member-accent); font-size: 1.05rem;
+}
+.member-activity-info { min-width: 0; }
+.member-activity-kicker {
+    display: flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: 0.6rem; color: #1db954;
+    text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px;
+}
+.member-activity-title {
+    font-family: var(--font-ui); font-size: 0.76rem; font-weight: 600; color: #fff;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.member-spotify-artist {
+.member-activity-sub {
     font-family: var(--font-body); font-size: 0.68rem; color: var(--muted);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.member-spotify-icon { color: #1db954; font-size: 0.9rem; flex-shrink: 0; }
+.member-activity-spotify .member-activity-kicker { color: #1db954; }
 
 .member-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .member-link-btn {
     display: flex; align-items: center; justify-content: center;
     width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(196, 188, 220, 0.1);
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
     color: var(--silver-dim); font-size: 0.85rem; text-decoration: none;
     transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
@@ -189,7 +221,7 @@
 /* ── LOADING / EMPTY / ERROR STATES ── */
 .member-card.skeleton-state { padding: 0; }
 .member-skel-row { display: flex; align-items: center; gap: 14px; }
-.member-skel-avatar { width: 68px; height: 68px; border-radius: 18px; flex-shrink: 0; }
+.member-skel-avatar { width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; }
 .member-skel-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 
 .members-empty {
@@ -201,11 +233,6 @@
 .members-empty code {
     font-family: var(--font-mono); font-size: 0.76rem; color: var(--silver-dim);
     background: rgba(124, 77, 221, 0.08); padding: 2px 8px; border-radius: 6px;
-}
-
-.member-unreachable {
-    font-family: var(--font-mono); font-size: 0.66rem; color: var(--danger);
-    display: flex; align-items: center; gap: 6px;
 }
 
 @media (max-width: 600px) {

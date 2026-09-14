@@ -194,23 +194,73 @@ function connectLanyardSocket(ids) {
     socket.addEventListener('error', () => socket.close());
 }
 
-/* ── ACTIVITY / SPOTIFY HELPERS ── */
+/* ── ACTIVITY HELPERS ──
+   Discord activities come in 6 types (see Discord's gateway docs):
+   0 Playing, 1 Streaming, 2 Listening, 3 Watching, 4 Custom status,
+   5 Competing. Lanyard also exposes Spotify separately as `spotify`
+   when the built-in Spotify integration is active, with richer data
+   (album art, song, artist) than the generic activity object — other
+   listening activities (YouTube Music, Apple Music, etc.) only come
+   through as a type-2 activity, so both paths are handled here. */
+const ACTIVITY_VERB = {
+    0: 'Playing',
+    1: 'Streaming',
+    2: 'Listening to',
+    3: 'Watching',
+    5: 'Competing in',
+};
+const ACTIVITY_ICON = {
+    0: 'fas fa-gamepad',
+    1: 'fas fa-tower-broadcast',
+    2: 'fas fa-headphones',
+    3: 'fas fa-tv',
+    5: 'fas fa-trophy',
+};
+
 function getSpotify(presence) {
     return presence?.spotify || null;
 }
-function getPresenceLine(presence) {
-    if (!presence) return { icon: 'fas fa-moon', text: 'Offline' };
-    const status = presence.discord_status || 'offline';
-    const customStatus = presence.activities?.find(a => a.type === 4);
-    const game = presence.activities?.find(a => a.type === 0);
 
-    if (customStatus?.state) return { icon: 'fas fa-comment', text: customStatus.state };
-    if (getSpotify(presence)) return null; // Spotify gets its own rich strip
-    if (game?.name) {
-        const detail = game.details ? ` — ${game.details}` : '';
-        return { icon: 'fas fa-gamepad', text: `Playing ${game.name}${detail}` };
+// Returns the single most relevant thing to show for this member:
+// their custom status takes priority, then Spotify (richest data),
+// then the first non-custom activity Discord is reporting, in the
+// order Discord itself shows them.
+function getPrimaryActivity(presence) {
+    if (!presence) return null;
+
+    const customStatus = presence.activities?.find(a => a.type === 4);
+    if (customStatus?.state) {
+        return { kind: 'custom', emoji: customStatus.emoji, text: customStatus.state };
     }
-    return { icon: 'fas fa-circle', text: STATUS_LABEL[status] || 'Offline' };
+
+    const spotify = getSpotify(presence);
+    if (spotify) return { kind: 'spotify', spotify };
+
+    const activity = presence.activities?.find(a => a.type !== 4);
+    if (activity) {
+        const verb = ACTIVITY_VERB[activity.type] || 'Playing';
+        const icon = ACTIVITY_ICON[activity.type] || 'fas fa-gamepad';
+        const line1 = `${verb} ${activity.name || ''}`.trim();
+        const line2 = activity.details || activity.state || '';
+        return { kind: 'activity', icon, line1, line2, imageUrl: activityImageUrl(activity) };
+    }
+
+    return null;
+}
+
+// Large/small images for rich presence (e.g. game cover art) use
+// Discord's asset-key scheme, which can point at either a Discord
+// CDN app-asset or an external https URL depending on the source.
+function activityImageUrl(activity) {
+    const key = activity?.assets?.large_image;
+    if (!key) return null;
+    if (key.startsWith('mp:external/')) {
+        return 'https://media.discordapp.net/external/' + key.replace('mp:external/', '');
+    }
+    if (activity.application_id) {
+        return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${key}.png`;
+    }
+    return null;
 }
 
 /* ── CARD RENDERING ── */
@@ -228,8 +278,7 @@ function buildCard(member, presence, accentColor) {
     const avatar = avatarUrl(discordUser) || 'lunar.png';
     const status = presence?.discord_status || 'offline';
     const statusLabel = STATUS_LABEL[status] || 'Offline';
-    const spotify = getSpotify(presence);
-    const presenceLine = getPresenceLine(presence);
+    const activity = getPrimaryActivity(presence);
 
     const card = document.createElement('div');
     card.className = 'member-card' + (status === 'offline' ? ' is-offline' : '');
@@ -243,7 +292,7 @@ function buildCard(member, presence, accentColor) {
             <div class="member-top">
                 <div class="member-avatar-wrap">
                     <img class="member-avatar" src="${avatar}" alt="${displayName}" loading="lazy">
-                    <span class="member-status-dot status-${status}" title="${statusLabel}"></span>
+                    <span class="member-status-badge status-${status}" title="${statusLabel}">${statusGlyph(status)}</span>
                 </div>
                 <div class="member-id">
                     <div class="member-name">${displayName}</div>
@@ -255,18 +304,11 @@ function buildCard(member, presence, accentColor) {
                 </div>
             </div>
             ${member.role ? `<span class="member-role">${escapeHtml(member.role)}</span>` : ''}
-            ${spotify ? `
-                <div class="member-spotify">
-                    <img src="${spotify.album_art_url}" alt="${escapeHtml(spotify.album || '')}">
-                    <div class="member-spotify-info">
-                        <div class="member-spotify-track">${escapeHtml(spotify.song || '')}</div>
-                        <div class="member-spotify-artist">${escapeHtml(spotify.artist || '')}</div>
-                    </div>
-                    <i class="fab fa-spotify member-spotify-icon"></i>
-                </div>
-            ` : presenceLine ? `
-                <div class="member-presence"><i class="${presenceLine.icon}"></i><span>${escapeHtml(presenceLine.text)}</span></div>
-            ` : ''}
+            <div class="member-status-pill status-${status}">
+                <span class="member-status-pill-dot"></span>
+                <span>${statusLabel}</span>
+            </div>
+            ${renderActivity(activity)}
             <div class="member-links">${renderLinks(member.links)}</div>
         </div>
     `;
@@ -284,6 +326,65 @@ function buildCard(member, presence, accentColor) {
     return card;
 }
 
+// Discord's own status dots are plain circles, but the badge on a
+// profile popout cuts a notch out of the avatar ring and shows a
+// small glyph (a moon for idle, a dash for DND) rather than just a
+// color — this mirrors that instead of a flat colored dot.
+function statusGlyph(status) {
+    if (status === 'idle') return '<i class="fas fa-moon"></i>';
+    if (status === 'dnd') return '<i class="fas fa-minus"></i>';
+    if (status === 'online') return '';
+    return '<i class="fas fa-moon" style="opacity:.5"></i>';
+}
+
+function renderActivity(activity) {
+    if (!activity) return '';
+
+    if (activity.kind === 'custom') {
+        return `
+            <div class="member-activity member-activity-custom">
+                ${activity.emoji ? `<span class="member-activity-emoji">${renderEmoji(activity.emoji)}</span>` : ''}
+                <span>${escapeHtml(activity.text)}</span>
+            </div>`;
+    }
+
+    if (activity.kind === 'spotify') {
+        const s = activity.spotify;
+        return `
+            <div class="member-activity member-activity-rich member-activity-spotify">
+                <img class="member-activity-art" src="${escapeHtml(s.album_art_url || '')}" alt="${escapeHtml(s.album || '')}">
+                <div class="member-activity-info">
+                    <div class="member-activity-kicker"><i class="fab fa-spotify"></i><span>Listening to Spotify</span></div>
+                    <div class="member-activity-title">${escapeHtml(s.song || '')}</div>
+                    <div class="member-activity-sub">by ${escapeHtml(s.artist || '')}</div>
+                </div>
+            </div>`;
+    }
+
+    // Generic rich-presence activity: Playing / Streaming / Listening /
+    // Watching / Competing, with optional cover art and a detail line.
+    return `
+        <div class="member-activity member-activity-rich">
+            ${activity.imageUrl ? `<img class="member-activity-art" src="${escapeHtml(activity.imageUrl)}" alt="">` : `<div class="member-activity-art member-activity-art-fallback"><i class="${activity.icon}"></i></div>`}
+            <div class="member-activity-info">
+                <div class="member-activity-title">${escapeHtml(activity.line1)}</div>
+                ${activity.line2 ? `<div class="member-activity-sub">${escapeHtml(activity.line2)}</div>` : ''}
+            </div>
+        </div>`;
+}
+
+// Discord custom-status emoji can be a real image (custom server
+// emoji) or a plain unicode character — Lanyard gives both cases the
+// same shape, distinguished by whether an id is present.
+function renderEmoji(emoji) {
+    if (emoji?.id) {
+        const ext = emoji.animated ? 'gif' : 'png';
+        const url = `https://cdn.discordapp.com/emojis/${emoji.id}.${ext}?size=32`;
+        return `<img src="${escapeHtml(url)}" alt="${escapeHtml(emoji.name || '')}" class="member-status-emoji-img">`;
+    }
+    return escapeHtml(emoji?.name || '');
+}
+
 function buildUnreachableCard(member) {
     const card = document.createElement('div');
     card.className = 'member-card is-offline';
@@ -296,13 +397,13 @@ function buildUnreachableCard(member) {
             <div class="member-top">
                 <div class="member-avatar-wrap">
                     <img class="member-avatar" src="lunar.png" alt="Member avatar unavailable">
-                    <span class="member-status-dot status-offline"></span>
+                    <span class="member-status-badge status-offline">${statusGlyph('offline')}</span>
                 </div>
                 <div class="member-id">
                     <div class="member-name">${escapeHtml(member.role || 'Team Member')}</div>
                 </div>
             </div>
-            <div class="member-presence"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>Presence unavailable</span></div>
+            <div class="member-activity member-activity-custom"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>Presence unavailable</span></div>
             <div class="member-links">${renderLinks(member.links)}</div>
         </div>
     `;
@@ -355,8 +456,8 @@ function renderGrid() {
             card = document.createElement('div');
             card.className = 'member-card is-offline';
             card.dataset.name = ''; card.dataset.role = '';
-            card.innerHTML = `<div class="member-body" style="padding-top:22px;">
-                <div class="member-presence"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>This member entry couldn't be rendered — check its fields in members.json.</span></div>
+            card.innerHTML = `<div class="member-body" style="padding:20px 18px 18px;">
+                <div class="member-activity-custom"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><span>This member entry couldn't be rendered — check its fields in members.json.</span></div>
             </div>`;
         }
 
