@@ -76,8 +76,21 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   if (!supabase) {
-    console.error('Supabase env vars are missing — see /supabase/setup.sql and LIKES-SETUP.md.');
-    return res.status(503).json({ error: 'Likes are not configured yet.' });
+    // Diagnostic info only — never the actual secret values, just
+    // whether each expected variable name is present, so a
+    // misconfiguration can be spotted without exposing anything.
+    const seen = {
+      SUPABASE_URL: !!process.env.SUPABASE_URL,
+      NEXT_PUBLIC_SUPABASE_URL: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
+      SUPABASE_SERVICE_ROLE_KEY: !!process.env.SUPABASE_SERVICE_ROLE_KEY,
+      SUPABASE_SECRET_KEY: !!process.env.SUPABASE_SECRET_KEY,
+      SUPABASE_ANON_KEY: !!process.env.SUPABASE_ANON_KEY,
+      SUPABASE_PUBLISHABLE_KEY: !!process.env.SUPABASE_PUBLISHABLE_KEY,
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: !!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    };
+    console.error('Supabase env vars are missing — seen:', seen);
+    return res.status(503).json({ error: 'Likes are not configured yet.', seen });
   }
 
   if (req.method === 'GET') {
