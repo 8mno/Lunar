@@ -1,50 +1,95 @@
 /**
  * /api/likes
  *
- * Shared, cross-visitor like counts for projects, backed by
- * Upstash Redis (the direct successor to the now-retired
- * Vercel KV — same Redis-compatible REST API).
+ * Shared, cross-visitor like counts for projects, backed by Supabase
+ * (Postgres). See /supabase/setup.sql for the one-time table + function
+ * setup this route depends on.
  *
- * Setup (one-time, in the Vercel dashboard):
- *   1. Project → Storage → Marketplace → add an Upstash Redis database.
- *   2. Vercel wires up KV_REST_API_URL and KV_REST_API_TOKEN automatically
- *      (or UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN — both are
- *      checked below, since Vercel's naming has changed over time).
- *   3. `npm install @upstash/redis` before deploying.
+ * Setup (one-time):
+ *   1. Add a Supabase database to this Vercel project: Project → Storage
+ *      → Marketplace → Supabase. (Or connect an existing Supabase project
+ *      via Integrations.) Vercel wires up the env vars below automatically.
+ *   2. In the Supabase dashboard for that project, open the SQL Editor and
+ *      run everything in /supabase/setup.sql once.
+ *   3. `npm install @supabase/supabase-js` before deploying (already listed
+ *      in package.json).
  *
  * Contract:
  *   GET  /api/likes                  -> { counts: { [projectId]: number } }
  *   POST /api/likes  { id: string }  -> { id, count } (increments by 1)
  *
- * Duplicate-like prevention is handled on the client (see app.js) by
- * remembering which project IDs this browser has already liked, so a
- * single visitor can't inflate a count by clicking repeatedly.
+ * The increment itself happens inside a Postgres function
+ * (increment_like), not as a client-side read-then-write, so two
+ * simultaneous likes can't race and lose a count.
+ *
+ * Duplicate-like prevention for a single visitor is handled on the
+ * client (see app.js), which remembers which project IDs this browser
+ * has already liked so repeat clicks don't inflate the count.
  */
 
-import { Redis } from '@upstash/redis';
+import { createClient } from '@supabase/supabase-js';
 
-const redis = new Redis({
-  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
-});
+const supabaseUrl =
+  process.env.SUPABASE_URL ||
+  process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-const KEY_PREFIX = 'project_likes:';
-// Loose slug check — mirrors the ids used in projects.json.
+// Prefer the service role key when present — it's meant for trusted
+// server-side code like this API route and bypasses RLS directly,
+// which is fine here since writes are still only possible through the
+// increment_like() function, not by writing to the table directly.
+// Falls back to the anon/publishable key (works too, since the SELECT
+// policy already allows public reads and the RPC function is grantable
+// to anon regardless of which key calls it).
+const supabaseKey =
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_SECRET_KEY ||
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+const supabase = (supabaseUrl && supabaseKey) ? createClient(supabaseUrl, supabaseKey) : null;
+
+// Loose slug check — mirrors the ids derived from projects.json names.
 const ID_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
+
+async function readJsonBody(req) {
+  // Vercel's Node runtime usually parses JSON bodies into req.body
+  // automatically, but that depends on the Content-Type header being
+  // set correctly by the caller. Fall back to reading the raw stream
+  // so a missing/odd header doesn't turn into a confusing 500.
+  if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') {
+    try { return JSON.parse(req.body); } catch { return {}; }
+  }
+  return new Promise((resolve) => {
+    let raw = '';
+    req.on('data', (chunk) => { raw += chunk; });
+    req.on('end', () => {
+      try { resolve(JSON.parse(raw || '{}')); } catch { resolve({}); }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
+  if (!supabase) {
+    console.error('Supabase env vars are missing — see /supabase/setup.sql and LIKES-SETUP.md.');
+    return res.status(503).json({ error: 'Likes are not configured yet.' });
+  }
+
   if (req.method === 'GET') {
     try {
-      const keys = await redis.keys(KEY_PREFIX + '*');
-      if (!keys.length) return res.status(200).json({ counts: {} });
+      const { data, error } = await supabase
+        .from('project_likes')
+        .select('project_id, likes');
 
-      const values = await redis.mget(...keys);
+      if (error) throw error;
+
       const counts = {};
-      keys.forEach((key, i) => {
-        counts[key.slice(KEY_PREFIX.length)] = Number(values[i]) || 0;
-      });
+      (data || []).forEach(row => { counts[row.project_id] = row.likes; });
       return res.status(200).json({ counts });
     } catch (err) {
       console.error('GET /api/likes failed:', err);
@@ -54,12 +99,16 @@ export default async function handler(req, res) {
 
   if (req.method === 'POST') {
     try {
-      const { id } = req.body || {};
+      const body = await readJsonBody(req);
+      const id = body?.id;
       if (typeof id !== 'string' || !ID_PATTERN.test(id)) {
         return res.status(400).json({ error: 'Invalid project id.' });
       }
-      const count = await redis.incr(KEY_PREFIX + id);
-      return res.status(200).json({ id, count });
+
+      const { data, error } = await supabase.rpc('increment_like', { p_project_id: id });
+      if (error) throw error;
+
+      return res.status(200).json({ id, count: data });
     } catch (err) {
       console.error('POST /api/likes failed:', err);
       return res.status(500).json({ error: 'Could not save like.' });
