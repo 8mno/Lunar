@@ -64,14 +64,14 @@ function bannerUrl(userId, bannerHash) {
 // the API object) are stored — the frontend renders those as a
 // colored tag instead of an unverified image.
 
-async function fetchDiscordUser(id) {
+async function fetchDiscordUser(id, attempt = 0) {
   const res = await fetch(`${DISCORD_API}/users/${id}`, {
     headers: { Authorization: `Bot ${BOT_TOKEN}` },
   });
-  if (res.status === 429) {
+  if (res.status === 429 && attempt < 3) {
     const retryAfter = Number(res.headers.get('retry-after')) || 1;
     await new Promise(r => setTimeout(r, retryAfter * 1000 + 100));
-    return fetchDiscordUser(id); // one retry after a rate-limit wait
+    return fetchDiscordUser(id, attempt + 1); // bounded retry after a rate-limit wait
   }
   if (!res.ok) return null;
   return res.json();

@@ -121,6 +121,24 @@ function sanitizeHex(value) {
     return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v) ? v : null;
 }
 
+// A quiet, hover-only relative-time label for cached profile data
+// (e.g. "Synced 4h ago") — not shown anywhere by default, just
+// available as a tooltip for anyone checking whether the daily sync
+// is actually running.
+function relativeTime(isoString) {
+    if (!isoString) return null;
+    const then = new Date(isoString).getTime();
+    if (Number.isNaN(then)) return null;
+    const diffMs = Date.now() - then;
+    const mins = Math.round(diffMs / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hours = Math.round(mins / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.round(hours / 24);
+    return `${days}d ago`;
+}
+
 /* ── DISCORD HELPERS ── */
 function avatarUrl(discordUser) {
     if (!discordUser) return null;
@@ -295,6 +313,7 @@ function buildCard(member, presence, accentColor) {
     const statusLabel = STATUS_LABEL[status] || 'Offline';
     const activity = getPrimaryActivity(presence);
     const profile = profileCacheById.get(member.discord_id) || null;
+    const syncedLabel = profile?.updated_at ? relativeTime(profile.updated_at) : null;
 
     const card = document.createElement('div');
     card.className = 'member-card' + (status === 'offline' ? ' is-offline' : '');
@@ -305,14 +324,14 @@ function buildCard(member, presence, accentColor) {
     card.dataset.role = (member.role || '').toLowerCase();
 
     card.innerHTML = `
-        <div class="member-banner${profile?.banner_url ? ' has-image' : ''}"${profile?.banner_url ? ` style="background-image:url('${escapeHtml(profile.banner_url)}')"` : ''}></div>
+        <div class="member-banner${profile?.banner_url ? ' has-image' : ''}"${profile?.banner_url ? ` style="background-image:url('${escapeHtml(profile.banner_url)}')"` : ''}${syncedLabel ? ` title="Profile data synced ${escapeHtml(syncedLabel)}"` : ''}></div>
         <div class="member-body">
             <div class="member-top">
-                <div class="member-avatar-wrap${profile?.avatar_decoration_url ? ' has-decoration' : ''}">
+                <a class="member-avatar-wrap${profile?.avatar_decoration_url ? ' has-decoration' : ''}" href="https://discord.com/users/${escapeHtml(member.discord_id)}" target="_blank" rel="noopener" title="Open ${displayName}'s Discord profile">
                     <img class="member-avatar" src="${avatar}" alt="${displayName}" loading="lazy">
                     ${profile?.avatar_decoration_url ? `<img class="member-avatar-decoration" src="${escapeHtml(profile.avatar_decoration_url)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
                     <span class="member-status-badge status-${status}" title="${statusLabel}">${statusGlyph(status)}</span>
-                </div>
+                </a>
                 <div class="member-id">
                     <div class="member-name">${displayName}</div>
                     ${username ? `
@@ -324,7 +343,7 @@ function buildCard(member, presence, accentColor) {
             </div>
             <div class="member-tags-row">
                 ${member.role ? `<span class="member-role">${escapeHtml(member.role)}</span>` : ''}
-                ${profile?.nameplate_label ? `<span class="member-nameplate" data-palette="${escapeHtml(profile.nameplate_palette || '')}"><i class="fas fa-sparkles"></i>${escapeHtml(profile.nameplate_label)}</span>` : ''}
+                ${profile?.nameplate_label ? `<span class="member-nameplate" data-palette="${escapeHtml(profile.nameplate_palette || '')}"><i class="fas fa-wand-magic-sparkles"></i>${escapeHtml(profile.nameplate_label)}</span>` : ''}
             </div>
             <div class="member-status-pill status-${status}">
                 <span class="member-status-pill-dot"></span>

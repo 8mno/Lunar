@@ -41,7 +41,7 @@ export default async function handler(req, res) {
   try {
     const { data, error } = await supabase
       .from('discord_profiles')
-      .select('discord_id, avatar_decoration_url, banner_url, banner_color, nameplate_label, nameplate_palette');
+      .select('discord_id, avatar_decoration_url, banner_url, banner_color, nameplate_label, nameplate_palette, updated_at');
 
     if (error) throw error;
 
