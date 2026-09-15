@@ -1,211 +1,422 @@
-# Lunar Team site — setup notes
+# Lunar Team site — full setup walkthrough
 
-This covers three things that need manual setup or ongoing maintenance:
-adding team members, the shared project-likes feature, and Discord profile
-decorations. Everything else in the site works out of the box.
+This walks through every single step needed to get the site fully
+working, in order, assuming nothing is set up yet. It covers three
+things: adding real team members, turning on shared project likes, and
+turning on Discord avatar decorations/banners/nameplates. If some of
+this is already done, just skip ahead to the part you need.
+
+You'll need: access to this project's Vercel dashboard, a Discord
+account, and a text editor.
 
 ---
 
-## 1. Adding team members
+## Part 1 — Adding real team members
 
-### ⚠️ customColor must be a quoted string, or the WHOLE page breaks
+### Step 1. Open `members.json`
 
-This is the #1 way to break the members page. `members.json` is strict
-JSON — **one wrong character anywhere in the file stops every member
-from loading**, not just the one you were editing.
+It's in the root of the project. Right now it has one placeholder entry
+that looks like this:
+
+```json
+[
+    {
+        "discord_id": "000000000000000000",
+        "role": "Founder",
+        "customColor": null,
+        "links": [
+            { "title": "GitHub", "url": "https://github.com/", "icon": "fab fa-github", "class": "s-github" },
+            { "title": "Discord", "url": "https://discord.com/users/000000000000000000", "icon": "fab fa-discord", "class": "s-discord" },
+            { "title": "Twitter", "url": "https://twitter.com/", "icon": "fab fa-twitter", "class": "s-twitter" }
+        ]
+    }
+]
+```
+
+### Step 2. Get the first real member's Discord user ID
+
+1. Open Discord (desktop app or web).
+2. Click the gear icon (User Settings) in the bottom-left corner.
+3. Click **Advanced** in the left sidebar.
+4. Turn on **Developer Mode**.
+5. Close settings. Find the person anywhere in Discord (a server
+   member list, a DM, etc.).
+6. Right-click their name or avatar.
+7. Click **Copy User ID** at the bottom of the menu.
+8. You now have their ID on your clipboard — it's a long number, e.g.
+   `123456789012345678`.
+
+### Step 3. Make sure that member is on the Lanyard Discord server
+
+This step matters — skip it and their card will show "Presence
+unavailable" forever, even though nothing is actually broken.
+
+1. Go to https://discord.gg/lanyard in a browser.
+2. Click **Accept Invite** (or **Join**) and confirm.
+3. Do this once per member you're adding — each person needs to be a
+   member of that server for Discord to send their live status to
+   Lanyard.
+
+### Step 4. Replace the placeholder entry
+
+1. In `members.json`, replace `000000000000000000` (both places it
+   appears) with the real ID you copied in Step 2.
+2. Change `"role"` to whatever fits — e.g. `"Founder"`, `"Developer"`,
+   `"Moderator"`. This is just a text label shown under their name.
+3. Update the `links` array:
+   - Change each `url` to that member's actual profile link.
+   - For the Discord entry, the URL format is
+     `https://discord.com/users/<their ID>` — same ID from Step 2.
+   - Add or remove link objects as needed. Each one needs `title`,
+     `url`, and `icon` (any Font Awesome icon class, e.g.
+     `"fab fa-twitter"`). `class` is optional and just tints the
+     button on hover — use `s-discord`, `s-github`, `s-twitter`, or
+     `s-telegram` if you want that, or leave it out.
+4. Leave `"customColor": null` for now unless you already want to set
+   a fixed color — see Step 6 below.
+
+### Step 5. Add more members (repeat as needed)
+
+For each additional person:
+
+1. Repeat Steps 2 and 3 for them (get their ID, get them into the
+   Lanyard server).
+2. In `members.json`, add a comma after the closing `}` of the last
+   entry.
+3. Paste in a new `{ ... }` block with the same shape as Step 4, filled
+   in with their info.
+
+Example of two members side by side:
+
+```json
+[
+    {
+        "discord_id": "111111111111111111",
+        "role": "Founder",
+        "customColor": null,
+        "links": [
+            { "title": "GitHub", "url": "https://github.com/alice", "icon": "fab fa-github", "class": "s-github" }
+        ]
+    },
+    {
+        "discord_id": "222222222222222222",
+        "role": "Developer",
+        "customColor": null,
+        "links": [
+            { "title": "GitHub", "url": "https://github.com/bob", "icon": "fab fa-github", "class": "s-github" }
+        ]
+    }
+]
+```
+
+### Step 6. (Optional) Set a fixed accent color instead of auto-detecting one
+
+By default, each member's card color is automatically picked from
+their Discord avatar. To lock it to a specific color instead:
+
+1. Pick a hex color, e.g. `#7c4ddd`.
+2. Set `"customColor": "#7c4ddd"` — **the quotes around it matter, see
+   the warning below.**
+
+### ⚠️ Step 7. Before you save — check for the #1 mistake
+
+`members.json` is strict JSON. **One wrong character anywhere in the
+file stops every member from loading, not just the one you were
+editing.** The most common way this happens:
 
 ```json
 "customColor": "#7c4ddd"     ✅ correct — quotes around the hex code
 "customColor": #7c4ddd       ❌ breaks the whole file — missing quotes
 "customColor": 7c4ddd        ❌ breaks the whole file — missing quotes AND #
-"customColor": null          ✅ correct — use this to auto-extract from their avatar
+"customColor": null          ✅ correct — no quotes on null itself
 ```
 
-Also watch out for a **trailing comma** after the last item in a list —
-this is valid in JavaScript but not in JSON:
+The second most common mistake: a **trailing comma** after the last
+item in a list. This is allowed in JavaScript but not JSON:
 
 ```json
 "links": [
   { "title": "GitHub", "url": "...", "icon": "fab fa-github" },
-  { "title": "Discord", "url": "...", "icon": "fab fa-discord" },   ❌ remove this comma if it's the last item
+  { "title": "Discord", "url": "...", "icon": "fab fa-discord" },   ❌ remove this comma — it's the last item
 ]
 ```
 
-If the page shows "members.json has a syntax error", it will now also
-show you exactly what's wrong and roughly where — fix that line and
-refresh. A free tool like https://jsonlint.com is also a fast way to
-check the whole file before saving.
+If you're not sure, paste the whole file into https://jsonlint.com
+before saving — it'll tell you the exact line if something's wrong.
 
-### Format
+### Step 8. Save and deploy
 
-Edit `members.json`. Each entry:
+1. Save `members.json`.
+2. Deploy the project (push to your connected Git branch, or however
+   you normally deploy to Vercel).
+3. Open the site's `/members` page once the deploy finishes.
 
-```json
-{
-  "discord_id": "123456789012345678",
-  "role": "Founder",
-  "customColor": null,
-  "links": [
-    { "title": "GitHub", "url": "https://github.com/yourname", "icon": "fab fa-github", "class": "s-github" },
-    { "title": "Discord", "url": "https://discord.com/users/123456789012345678", "icon": "fab fa-discord", "class": "s-discord" },
-    { "title": "Twitter", "url": "https://twitter.com/yourname", "icon": "fab fa-twitter", "class": "s-twitter" }
-  ]
-}
-```
+### Step 9. Check it worked
 
-- **discord_id** — the member's real Discord user ID (right-click their name in Discord with Developer Mode on → Copy User ID).
-- **Important:** for live presence/avatar to show, each member must join the Lanyard public Discord server: https://discord.gg/lanyard — Lanyard only tracks presence for members of that server. Without this, the card falls back to a "Presence unavailable" state.
-- **role** — shown under their name (e.g. "Founder", "Developer"). Optional.
-- **customColor** — a hex string **in quotes** (e.g. `"#7c4ddd"`) to force the card's accent color. Leave as `null` (no quotes on `null`) to auto-extract a color from their Discord avatar instead. An invalid value (missing `#`, wrong length, not a real hex code) is now ignored safely and falls back to the auto-extracted or default color — it won't break the page, but it also won't do what you wanted, so double check it if the color isn't showing.
-- **links** — as many as you want. `class` controls the button's hover tint; existing options are `s-discord`, `s-github`, `s-twitter`, `s-telegram`, or omit for a generic style. Any Font Awesome icon class works for `icon`.
-
-Remove the placeholder entry (`discord_id: "000000000000000000"`) once you've added real members.
+- If you see real names, avatars, and statuses: it worked.
+- If you see "Presence unavailable" on a card: that member hasn't
+  joined the Lanyard server yet — go back to Step 3 for them.
+- If the whole page shows an error mentioning `members.json`: there's
+  a JSON syntax mistake — the error message will tell you roughly
+  where. Fix it, save, redeploy.
 
 ---
 
-## 2. Project likes (shared counts)
+## Part 2 — Turning on shared project likes
 
-Each project card has a heart button with a real, shared count across all
-visitors — not just stored in one person's browser. It's backed by a small
-serverless API (`/api/likes.js`) and a Supabase (Postgres) database.
+Each project card has a heart button. Right now, clicking it won't
+actually save anything anywhere until you complete this section — it's
+backed by a small database that doesn't exist yet.
 
-### One-time setup
+### Step 1. Open the Vercel dashboard for this project
 
-**1. Connect a Supabase database to this Vercel project.**
+Go to https://vercel.com/dashboard and click into this project.
 
-In the Vercel dashboard: **Project → Storage → Marketplace → Supabase**
-(or, if you already have a Supabase project, **Settings → Integrations →
-Supabase** and link the existing one instead of creating a new one).
+### Step 2. Add a Supabase database
 
-Either way, Vercel automatically adds the environment variables this route
-needs (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and a few other name
-variants) — you don't need to copy/paste any keys by hand.
+1. In the left sidebar, click **Storage**.
+2. Click **Create Database** (or **Browse Marketplace**, depending on
+   what you see — either gets you to the same place).
+3. Find **Supabase** in the list and select it.
+4. Click **Install** (or **Continue**, if it's already showing
+   install options).
+5. Choose a billing plan — the free tier is enough for this.
+6. Choose a region for the database (pick one close to where most of
+   your visitors are, or the default is fine).
+7. Give the database a name, or leave the default.
+8. Click **Create**.
+9. Wait for it to finish provisioning — this takes under a minute.
 
-**2. Run the SQL setup script once.**
+When this is done, Vercel automatically adds several environment
+variables to your project by itself — you don't need to type or paste
+any keys manually. (Among them: `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY`, which the code already knows to look for.)
 
-Open your project in the **Supabase dashboard → SQL Editor → New query**,
-paste in everything from `/supabase/setup.sql`, and click **Run**. This
-creates:
+### Step 3. Open the Supabase SQL Editor
 
-- a `project_likes` table (one row per project, with a count)
-- a Postgres function, `increment_like()`, that does the actual +1 as a
-  single atomic database operation — so two people liking the same project
-  at the same instant can't race each other and lose a count
-- a read-only policy so anyone can see the counts, while writes are only
-  possible through that function (not by hitting the table directly)
+1. Still in the Vercel dashboard, on the **Storage** page, click into
+   the database you just created.
+2. Look for a button or link like **Open in Supabase** or **Supabase
+   Dashboard** — click it. This opens Supabase's own dashboard for
+   this specific database.
+3. In the Supabase dashboard's left sidebar, click **SQL Editor**.
+4. Click **New query**.
 
-**3. Deploy.** `@supabase/supabase-js` is already listed in `package.json`,
-so Vercel installs it automatically during the build. No further code
-changes needed — the heart button on each project card will start saving
-real, shared counts right after this deploy.
+### Step 4. Run the setup script
 
-### How it works
+1. Open the file `/supabase/setup.sql` from this project in your text
+   editor.
+2. Select all of it and copy it.
+3. Paste it into the empty query box in the Supabase SQL Editor.
+4. Click **Run** (or press Ctrl+Enter / Cmd+Enter).
+5. You should see a success message with no red error text. This
+   creates the `project_likes` table and the database function that
+   safely handles the +1 counting.
 
-- **GET /api/likes** returns the current like count for every project.
-- **POST /api/likes** with `{ "id": "<project-slug>" }` calls the
-  `increment_like()` database function for that project and returns the
-  new total.
-- A project's "id" is generated automatically from its name (lowercased,
-  spaces to hyphens) — you don't need to add anything to `projects.json`
-  for this to work.
-- Each visitor's browser remembers (via `localStorage`) which projects
-  they've already liked, so clicking again doesn't double-count. This is
-  just a courtesy so people don't rapid-click their own button — the real
-  count always lives in the database and is shared by everyone regardless.
+If you already ran this same script earlier for another feature (see
+Part 3), you don't need to run it twice for the parts that already
+exist — but running it again is harmless, it just skips anything
+that's already there.
 
-### If the database isn't connected yet
+### Step 5. Deploy
 
-The buttons still render and won't break the page. `/api/likes` responds
-with a clear "not configured yet" status, counts show as 0, and clicking a
-heart quietly fails with a small toast ("Couldn't save your like — try
-again"). Nothing else on the site depends on this feature.
+1. Go back to your project (push a commit, or trigger a redeploy from
+   the Vercel dashboard **Deployments** tab if nothing changed in the
+   code).
+2. This step matters even if you didn't touch any code — environment
+   variables only take effect on the *next* deployment after they were
+   added, not on a deployment that was already running.
 
-### Checking it's working
+### Step 6. Check it worked
 
-After deploying, open your site, open the browser's Network tab, and click
-a heart. You should see a `POST /api/likes` request come back with a
-`count` in the response. If it comes back with a 503, the environment
-variables aren't wired up yet — double-check step 1. If it's a 500, open
-the Vercel function logs for `/api/likes` — the actual Postgres/Supabase
-error is logged there (never sent to the browser, to avoid leaking
-internals), and it usually points straight at what's missing, most often
-that `/supabase/setup.sql` hasn't been run yet.
+1. Open your live site.
+2. Open your browser's developer tools (F12, or right-click → Inspect)
+   and go to the **Network** tab.
+3. Click a heart button on any project card.
+4. Look for a request to `/api/likes` in the Network tab and click it.
+5. If the response shows something like `{"id":"...","count":1}` —
+   it's working. The heart should also turn red and the number should
+   increase.
+6. If the response is a `503` error: the environment variables aren't
+   connected yet — go back to Step 2 and confirm the database was
+   actually created and linked to this project.
+7. If the response is a `500` error: go to the Vercel dashboard →
+   your project → **Logs**, find the `/api/likes` request, and read
+   the error there — it usually means Step 4 (running the SQL script)
+   hasn't happened yet.
 
 ---
 
-## 3. Avatar decorations, profile banners & nameplates
+## Part 3 — Turning on avatar decorations, banners & nameplates
 
-Member cards can show a real Discord avatar decoration ring, profile
-banner image, and nameplate badge — the same visual layer Discord's own
-profile popouts show. This data does **not** come from the live presence
-feed (Discord only sends a minimal user object over that), so it needs its
-own small pipeline:
+This makes member cards show real Discord avatar decorations, profile
+banners, and nameplates — the same visual extras you'd see on an actual
+Discord profile. This is optional and purely visual; skip this whole
+section if you don't want it, nothing else on the site depends on it.
 
-`api/profiles.js` (a scheduled job) → Discord's REST API (bot-authenticated)
-→ cached in Supabase → `api/profile-cache.js` (read-only) → `members.js`
+If you already completed Part 2, you already have a Supabase database
+connected — you can reuse it, skip ahead to Step 4.
 
-### One-time setup
+### Step 1. Create a Discord application
 
-**1. Create a Discord bot.**
+1. Go to https://discord.com/developers/applications
+2. Log in with your Discord account if it asks.
+3. Click **New Application** in the top-right corner.
+4. Type any name for it (this is not shown to anyone — visitors never
+   see this application or interact with it).
+5. Accept the Developer Terms of Service and Developer Policy if
+   prompted.
+6. Click **Create**.
 
-Go to https://discord.com/developers/applications → **New Application** →
-give it any name (this never needs to join a server or have any
-permissions — it's only used to call `GET /users/{id}`, which works for
-any public Discord user). Open **Bot** in the sidebar, click **Reset
-Token**, and copy it.
+### ℹ️ No, you don't need an invite link or to connect your account
 
-**2. Add the bot token to Vercel.**
+You do **not** need to generate an OAuth2/bot invite link for this
+bot, and you do **not** need to add it to any server or link it to
+your personal Discord account. Skip that entirely — there's no
+invite-link step in this walkthrough because none is needed.
 
-Project → Settings → Environment Variables → add `DISCORD_BOT_TOKEN` with
-the value you copied. **Never commit this token to the repo or share it —
-anyone with it can control that bot application.**
+Here's why: an invite link is only needed when a bot has to join a
+server and act inside it — send messages, read channels, react to
+things, and so on. This bot never does any of that. It's used for
+exactly one thing: calling Discord's `GET /users/{id}` endpoint to
+look up a person's public profile info (their avatar decoration,
+banner, nameplate). That endpoint works for any public Discord user
+the moment the bot exists and has a token — it doesn't matter whether
+the bot shares a server with them, has been invited anywhere, or has
+any permissions granted at all.
 
-**3. Run the SQL migration** (if you haven't already run the full
-`/supabase/setup.sql`, run it now — it includes the `discord_profiles`
-table this feature needs).
+So after Step 2 below (getting the token), you're done with the
+Discord Developer Portal for good — there's nothing else to configure
+there.
 
-**4. Deploy.** The cron job in `vercel.json` runs `/api/profiles`
-automatically once a day (6:00 UTC) once deployed to production — Vercel
-crons don't run on preview deployments, and the Hobby plan allows at most
-once-per-day scheduling, which is more than enough since decorations and
-banners change rarely.
+### Step 2. Get the bot token
 
-**5. (Optional) Trigger it immediately instead of waiting for the next
-scheduled run:**
+1. You should now be on the application's **General Information**
+   page. In the left sidebar, click **Bot**.
+2. A bot user is created automatically — you'll see its default
+   username and icon already there.
+3. Find the **Token** section and click **Reset Token**.
+4. Confirm the prompt (and enter your 2FA code if Discord asks for
+   one).
+5. Click **Copy** to copy the token to your clipboard.
+6. **Important: Discord only shows you this token once.** If you
+   navigate away before copying it, you'll have to click Reset Token
+   again to get a new one. Paste it somewhere temporarily safe (like a
+   password manager) if you're not adding it to Vercel immediately.
+7. Treat this token like a password. Never paste it into the code
+   files, never commit it to Git, never share it publicly. Anyone who
+   has it can control this bot application.
 
-```
-vercel crons run /api/profiles
-```
+### Step 3. Add the bot token to Vercel
 
-(This requires having already deployed with the cron configured — see
-`vercel crons` in the Vercel CLI docs.)
+1. Go to your project in the Vercel dashboard.
+2. Click **Settings** in the top navigation.
+3. Click **Environment Variables** in the left sidebar.
+4. Under "Add New" (or similar), type `DISCORD_BOT_TOKEN` in the
+   **Name** field.
+5. Paste the token you copied in Step 2 into the **Value** field.
+6. Leave the environment checkboxes on their defaults (Production,
+   Preview, Development all checked is fine).
+7. Click **Save**.
 
-### How it works
+### Step 4. Make sure the database table exists
 
-- `/api/profiles` loops through every member in `members.json`, calls
-  Discord's `GET /users/{id}` with the bot token, and stores whatever
-  avatar decoration, banner, and nameplate data comes back — including
-  overwriting with "none" if a member has since removed one.
-- `/api/profile-cache` is what the members page actually calls — a
-  public, read-only endpoint that just returns whatever's cached, with no
-  bot token involved. This keeps the bot token strictly server-side.
-- If a member has never had `/api/profiles` run for them yet, or has none
-  of these set on Discord, their card just doesn't show that layer —
-  nothing breaks or looks empty/broken.
-- A decoration image that fails to load (stale cache, asset removed) is
-  automatically hidden rather than showing a broken-image icon.
+If you already did Part 2 (project likes) and ran `/supabase/setup.sql`
+there, this table already exists — skip to Step 5.
 
-### Nameplate colors
+Otherwise:
 
-Discord's nameplate objects come with a `palette` name (e.g. `"crimson"`,
-`"violet"`, `"forest"`) rather than a hex code. `members.css` maps the
-known palette names to matching colors. If Discord adds new palette names
-in the future, an unrecognized one just falls back to the member's own
-accent color rather than looking wrong.
+1. Follow Part 2, Step 2 above to connect a Supabase database to this
+   project, if you haven't already.
+2. Follow Part 2, Steps 3–4 above to open the Supabase SQL Editor and
+   run everything in `/supabase/setup.sql`. This single script creates
+   both the likes table and the `discord_profiles` table this feature
+   needs — you only need to run it once total, not once per feature.
 
-### If the bot token isn't set up yet
+### Step 5. Deploy
 
-Everything still works exactly as before — `/api/profile-cache` returns
-an empty set instead of erroring, and cards render with the plain
-gradient banner and no decoration ring, same as they did before this
-feature existed.
+1. Deploy the project again (push a commit, or trigger a redeploy).
+   This is required so the new `DISCORD_BOT_TOKEN` environment
+   variable actually takes effect, and so the scheduled sync job
+   becomes active.
+
+### Step 6. Wait for the first sync, or trigger it manually
+
+By default, a scheduled job automatically fetches each member's
+decoration/banner/nameplate data once a day at 6:00 AM UTC. This only
+runs after the site is deployed to **production** — it does not run on
+preview deployments.
+
+To see it working right away instead of waiting:
+
+1. Install the Vercel CLI if you don't have it: run
+   `npm install -g vercel` in a terminal.
+2. Run `vercel login` and follow the prompts if you haven't linked
+   your account before.
+3. In the project folder, run:
+   ```
+   vercel crons run /api/profiles
+   ```
+4. This triggers the sync immediately instead of waiting for the next
+   scheduled run.
+
+### Step 7. Check it worked
+
+1. Open your site's `/members` page.
+2. Refresh it.
+3. Any member who has a Discord profile banner, avatar decoration, or
+   nameplate set on their real Discord account should now show it on
+   their card.
+4. Members with none of those set on Discord will just show the
+   normal plain card — that's expected, not an error.
+5. If nothing shows up for anyone: open the Vercel dashboard → your
+   project → **Logs**, and look for a run of `/api/profiles`. Any
+   errors logged there (missing token, missing database table, etc.)
+   will say specifically what's wrong.
+
+---
+
+## Reference — what each piece does, and what happens if something isn't set up
+
+### `members.json`
+Plain data file. One object per team member. Read directly by the
+members page and by the two API routes below.
+
+### Project likes
+- `/api/likes` (GET) returns the current like count for every project.
+- `/api/likes` (POST) increments one project's count by one, using a
+  database function that does the +1 as a single atomic step, so two
+  people liking at the same instant can't race each other and lose a
+  count.
+- A project's internal ID is generated automatically from its name
+  (lowercased, spaces turned into hyphens) — nothing needs to be added
+  to `projects.json` for this to work.
+- Each visitor's browser remembers which projects they've already
+  liked (so their own button can't be clicked twice), but the real
+  count always lives in the database and is shared by everyone.
+- **If the database isn't connected yet:** the heart buttons still
+  show up and the page still works — they just show 0 and clicking one
+  quietly fails with a small "Couldn't save your like" message. Nothing
+  else on the site is affected.
+
+### Avatar decorations, banners & nameplates
+- `/api/profiles` is the scheduled job. It reads `members.json`, asks
+  Discord for each member's full profile using the bot token, and
+  saves whatever decoration/banner/nameplate data comes back into the
+  database — including clearing it out if someone has since removed
+  one on Discord.
+- `/api/profile-cache` is what the members page actually calls when it
+  loads — a public, read-only endpoint that just returns whatever's
+  currently saved. It never touches the bot token, which stays
+  strictly on the server side inside `/api/profiles` only.
+- Nameplates come from Discord with a color name (like `"crimson"` or
+  `"violet"`) rather than a hex code — `members.css` already maps the
+  known names to matching colors. An unrecognized name in the future
+  just falls back to that member's own accent color instead of
+  breaking.
+- A decoration image that fails to load for any reason (stale cache,
+  Discord removed the asset) is automatically hidden rather than
+  showing a broken-image icon.
+- **If the bot token isn't set up yet:** everything still works
+  exactly as it did before this feature existed — plain gradient
+  banners, no decoration ring, nothing broken or missing-looking.
