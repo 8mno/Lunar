@@ -268,26 +268,37 @@ connected — you can reuse it, skip ahead to Step 4.
    prompted.
 6. Click **Create**.
 
-### ℹ️ No, you don't need an invite link or to connect your account
+### ℹ️ No, you don't need an invite link, an OAuth2 login link, or to connect your account
 
-You do **not** need to generate an OAuth2/bot invite link for this
-bot, and you do **not** need to add it to any server or link it to
-your personal Discord account. Skip that entirely — there's no
-invite-link step in this walkthrough because none is needed.
+There are two different things that sound similar here, and neither
+is needed for this feature:
 
-Here's why: an invite link is only needed when a bot has to join a
-server and act inside it — send messages, read channels, react to
-things, and so on. This bot never does any of that. It's used for
-exactly one thing: calling Discord's `GET /users/{id}` endpoint to
-look up a person's public profile info (their avatar decoration,
-banner, nameplate). That endpoint works for any public Discord user
-the moment the bot exists and has a token — it doesn't matter whether
-the bot shares a server with them, has been invited anywhere, or has
-any permissions granted at all.
+- **A bot invite link** (the kind that adds a bot to a server so it
+  can send messages, react, etc.) — not needed, this bot never joins
+  any server.
+- **A user OAuth2 login link** — something shaped like
+  `https://discord.com/oauth2/authorize?client_id=...&response_type=code&redirect_uri=...&scope=identify`,
+  which is what lets a *visitor* click "Login with Discord," approve
+  it, and get redirected back to your site with their own access
+  token — also not needed here. That flow is for letting people log
+  into a site with their Discord account, which isn't what this
+  feature does. Nobody visiting the site logs into anything.
+
+Skip both entirely — there's no invite-link or login-link step in this
+walkthrough because neither is needed.
+
+Here's why: this bot is used for exactly one thing — calling Discord's
+`GET /users/{id}` endpoint with the bot token, to look up a person's
+public profile info (their avatar decoration, banner, nameplate). That
+endpoint works for any public Discord user the moment the bot exists
+and has a token. It doesn't matter whether the bot shares a server
+with them, has been invited anywhere, has any permissions granted, or
+whether that person has ever "logged in" or approved anything.
 
 So after Step 2 below (getting the token), you're done with the
 Discord Developer Portal for good — there's nothing else to configure
-there.
+there, no redirect URI to set up, and no `/callback` route needed
+anywhere in the code.
 
 ### Step 2. Get the bot token
 
