@@ -1,17 +1,22 @@
 /**
  * /api/profiles
  *
- * Fetches each team member's avatar decoration, profile banner, and
- * nameplate from Discord's REST API (using a bot token) and caches
- * the results in Supabase, so members.js can render them without
- * calling Discord directly from the browser (which would need the
- * bot token exposed client-side — never do that).
+ * Fetches each team member's avatar decoration and profile banner
+ * from Discord's REST API (using a bot token) and caches the results
+ * in Supabase, so members.js can render them without calling Discord
+ * directly from the browser (which would need the bot token exposed
+ * client-side — never do that).
  *
- * Lanyard's live presence feed does NOT include this data — Discord
+ * Nameplates are intentionally NOT fetched: Discord's own API marks
+ * the nameplate "label" field as unused (it returns an internal
+ * accessibility key, not a real display name), so there's nothing
+ * reliable to show for it right now.
+ *
+ * Lanyard's live presence feed does NOT include any of this — Discord
  * only sends a minimal user object (id, username, avatar) over
- * presence updates. Decorations, banners, and nameplates only exist
- * on the full user object returned by GET /users/{id}, which needs
- * bot authentication. That's what this route does.
+ * presence updates. Decorations and banners only exist on the full
+ * user object returned by GET /users/{id}, which needs bot
+ * authentication. That's what this route does.
  *
  * This is meant to run on a schedule (see the "crons" entry in
  * vercel.json), not on every page load — Discord's REST API is
@@ -130,9 +135,6 @@ export default async function handler(req, res) {
         avatar_decoration_url: decorationUrl(user.avatar_decoration_data),
         banner_url: bannerUrl(id, user.banner),
         banner_color: user.banner_color || (user.accent_color != null ? `#${user.accent_color.toString(16).padStart(6, '0')}` : null),
-        nameplate_url: null,
-        nameplate_label: user.collectibles?.nameplate?.label || null,
-        nameplate_palette: user.collectibles?.nameplate?.palette || null,
         updated_at: new Date().toISOString(),
       };
 

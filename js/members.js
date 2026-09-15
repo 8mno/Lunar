@@ -6,13 +6,17 @@
    color is either the member's customColor override or an
    auto-extracted average color pulled from their Discord avatar.
 
-   Avatar decorations, profile banners, and nameplates are NOT
-   part of Lanyard's presence data (Discord doesn't send them
-   over presence updates) — those come from /api/profile-cache,
-   which reads a table that /api/profiles.js (a daily cron job
-   using a bot token) keeps in sync from Discord's REST API.
-   That data is optional and purely decorative: its absence
-   never blocks a card from rendering.
+   Avatar decorations and profile banners are NOT part of Lanyard's
+   presence data (Discord doesn't send them over presence updates) —
+   those come from /api/profile-cache, which reads a table that
+   /api/profiles.js (a daily cron job using a bot token) keeps in
+   sync from Discord's REST API. That data is optional and purely
+   decorative: its absence never blocks a card from rendering.
+
+   Nameplates are intentionally not shown: Discord's API marks the
+   nameplate "label" field as unused, and it returns an internal
+   accessibility key rather than a real display name, so there's
+   nothing reliable to show for it right now.
    ═══════════════════════════════════════════════════════════ */
 
 const LANYARD_REST = 'https://api.lanyard.rest/v1/users/';
@@ -25,40 +29,110 @@ const STATUS_RANK  = { online: 0, idle: 1, dnd: 1, offline: 2 };
 let membersData = [];          // raw members.json entries
 let presenceById = new Map();  // discord_id -> lanyard presence data
 let accentById = new Map();    // discord_id -> resolved accent color
-let profileCacheById = new Map(); // discord_id -> { avatar_decoration_url, banner_url, banner_color, nameplate_label, nameplate_palette }
+let profileCacheById = new Map(); // discord_id -> { avatar_decoration_url, banner_url, banner_color }
 let currentSort = 'status';
 let currentQuery = '';
 
-/* ── AVATAR AVERAGE-COLOR EXTRACTION ──
-   Draws the avatar to an offscreen canvas and averages pixel
-   colors to get a representative accent. Falls back silently
-   to DEFAULT_ACCENT on any cross-origin or decode failure. */
+/* ── AVATAR ACCENT-COLOR EXTRACTION ──
+   Draws the avatar to an offscreen canvas and finds a vibrant,
+   representative hue rather than a flat pixel average — bucketing by
+   hue (weighted by both pixel count and saturation) so the color
+   that actually reads as "the color" of the image wins, instead of a
+   muddy average across skin tones, background, and highlights. Falls
+   back to a neutral gray for genuinely grayscale/monochrome avatars,
+   and to DEFAULT_ACCENT on any cross-origin or decode failure. */
 function extractAvatarColor(imgUrl) {
     return new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
             try {
-                const size = 32;
+                const size = 48; // downsample for speed — an average, not detail
                 const canvas = document.createElement('canvas');
                 canvas.width = size; canvas.height = size;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, size, size);
                 const { data } = ctx.getImageData(0, 0, size, size);
 
-                let r = 0, g = 0, b = 0, count = 0;
-                for (let i = 0; i < data.length; i += 4) {
-                    if (data[i + 3] < 20) continue;
-                    r += data[i]; g += data[i + 1]; b += data[i + 2];
-                    count++;
-                }
-                if (!count) return resolve(DEFAULT_ACCENT);
+                // Bucket pixels by hue, weighting toward saturated + mid-
+                // brightness pixels, since those read as "the color" of an
+                // image to a human eye.
+                let bestScore = -1;
+                let bestColor = null;
+                const buckets = {};
 
-                r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
-                const [h, s, l] = rgbToHsl(r, g, b);
-                const [ar, ag, ab] = hslToRgb(h, Math.min(1, s * 1.15 + 0.1), Math.max(0.45, Math.min(0.72, l)));
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+                    if (a < 200) continue;
+
+                    const [h, s, l] = rgbToHsl(r, g, b);
+                    const hDeg = h * 360, sPct = s * 100, lPct = l * 100;
+                    if (lPct < 12 || lPct > 92) continue; // skip near-black / near-white
+                    if (sPct < 15) continue; // skip near-grayscale pixels — these often
+                    // carry a tiny, meaningless hue from compression noise or
+                    // anti-aliasing, and without this filter a black-and-white
+                    // image can end up "voting" for a color that was never
+                    // visually present.
+
+                    const hueBucket = Math.round(hDeg / 12) * 12;
+                    const score = sPct; // prioritize saturation
+
+                    if (!buckets[hueBucket]) buckets[hueBucket] = { count: 0, sSum: 0, lSum: 0 };
+                    buckets[hueBucket].count++;
+                    buckets[hueBucket].sSum += sPct;
+                    buckets[hueBucket].lSum += lPct;
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestColor = { h: hDeg, s: sPct, l: lPct };
+                    }
+                }
+
+                // Prefer the most populous saturated hue bucket over a single
+                // outlier pixel or a small decorative accent — weighting must
+                // favor pixel *count* strongly, not just average saturation,
+                // or a small but vivid decoration (e.g. a colored border
+                // around an otherwise black-and-white photo) can outvote the
+                // actual dominant image content.
+                let totalColorfulPixels = 0;
+                for (const bucket of Object.values(buckets)) totalColorfulPixels += bucket.count;
+
+                let topBucket = null;
+                let topBucketScore = -1;
+                for (const [hue, bucket] of Object.entries(buckets)) {
+                    const avgS = bucket.sSum / bucket.count;
+                    const shareOfImage = bucket.count / totalColorfulPixels;
+                    const weight = bucket.count * (0.5 + avgS / 200);
+                    if (weight > topBucketScore) {
+                        topBucketScore = weight;
+                        topBucket = { h: Number(hue), s: avgS, l: bucket.lSum / bucket.count, shareOfImage };
+                    }
+                }
+
+                // If even the winning bucket only accounts for a sliver of
+                // the image's colorful pixels, it isn't representative
+                // enough to color the whole card — treat this as grayscale.
+                if (topBucket && topBucket.shareOfImage < 0.12) topBucket = null;
+
+                const chosen = topBucket || bestColor;
+                if (!chosen) {
+                    // No sufficiently colorful pixels — grayscale/monochrome
+                    // avatar. A neutral slate accent reads better than a
+                    // fabricated hue.
+                    return resolve('#9599a6');
+                }
+
+                // Normalize into a pleasant accent range: keep hue, boost
+                // saturation, clamp lightness so it stays legible on the
+                // card's dark background.
+                const s = Math.min(Math.max(chosen.s, 45), 85) / 100;
+                const l = Math.min(Math.max(chosen.l, 55), 72) / 100;
+                const [ar, ag, ab] = hslToRgb(chosen.h / 360, s, l);
                 resolve(rgbToHex(ar, ag, ab));
-            } catch {
+            } catch (err) {
+                // getImageData can throw on a cross-origin-tainted canvas if
+                // the avatar host doesn't send CORS headers.
+                console.warn('Color extraction skipped:', err.message);
                 resolve(DEFAULT_ACCENT);
             }
         };
@@ -174,6 +248,7 @@ function setLiveState(state) {
 
 /* ── WEBSOCKET (real-time presence) ── */
 let socket, heartbeatTimer, reconnectTimer;
+let reconnectDelay = 1000; // grows on repeated failures, resets on a successful connection
 
 function connectLanyardSocket(ids) {
     if (!ids.length) return;
@@ -182,6 +257,7 @@ function connectLanyardSocket(ids) {
 
     socket.addEventListener('open', () => {
         socket.send(JSON.stringify({ op: 2, d: { subscribe_to_ids: ids } }));
+        reconnectDelay = 1000; // reset backoff once a connection actually succeeds
     });
 
     socket.addEventListener('message', (event) => {
@@ -221,7 +297,11 @@ function connectLanyardSocket(ids) {
         setLiveState('reconnecting');
         clearInterval(heartbeatTimer);
         clearTimeout(reconnectTimer);
-        reconnectTimer = setTimeout(() => connectLanyardSocket(ids), 3000);
+        // Back off exponentially (1s, 2s, 4s... capped at 30s) instead of
+        // retrying at a fixed interval, so a real outage on Lanyard's end
+        // doesn't get hammered with reconnect attempts every few seconds.
+        reconnectTimer = setTimeout(() => connectLanyardSocket(ids), reconnectDelay);
+        reconnectDelay = Math.min(reconnectDelay * 2, 30000);
     });
 
     socket.addEventListener('error', () => socket.close());
@@ -343,7 +423,6 @@ function buildCard(member, presence, accentColor) {
             </div>
             <div class="member-tags-row">
                 ${member.role ? `<span class="member-role">${escapeHtml(member.role)}</span>` : ''}
-                ${profile?.nameplate_label ? `<span class="member-nameplate" data-palette="${escapeHtml(profile.nameplate_palette || '')}"><i class="fas fa-wand-magic-sparkles"></i>${escapeHtml(profile.nameplate_label)}</span>` : ''}
             </div>
             <div class="member-status-pill status-${status}">
                 <span class="member-status-pill-dot"></span>
@@ -638,8 +717,8 @@ async function loadMembers() {
         .map(m => m.discord_id)
         .filter(id => id && !/^0+$/.test(id));
 
-    // Cached decoration/banner/nameplate data (see api/profiles.js) is
-    // a nice-to-have visual layer, fetched in parallel and applied
+    // Cached decoration/banner data (see api/profiles.js) is a
+    // nice-to-have visual layer, fetched in parallel and applied
     // wherever available — its absence never blocks the rest of the
     // page from rendering.
     const profileCachePromise = fetch('/api/profile-cache')

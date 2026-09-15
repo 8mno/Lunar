@@ -2,10 +2,10 @@
  * /api/profile-cache
  *
  * Read-only endpoint the members page calls to get the cached avatar
- * decoration / banner / nameplate data that /api/profiles.js (the
- * cron-triggered sync job) writes to Supabase. Kept separate from
- * that sync route so the public-facing read path never touches the
- * Discord bot token or triggers a Discord API call.
+ * decoration / banner data that /api/profiles.js (the cron-triggered
+ * sync job) writes to Supabase. Kept separate from that sync route so
+ * the public-facing read path never touches the Discord bot token or
+ * triggers a Discord API call.
  *
  * Contract:
  *   GET /api/profile-cache -> { profiles: { [discordId]: {...} } }
@@ -41,7 +41,7 @@ export default async function handler(req, res) {
   try {
     const { data, error } = await supabase
       .from('discord_profiles')
-      .select('discord_id, avatar_decoration_url, banner_url, banner_color, nameplate_label, nameplate_palette, updated_at');
+      .select('discord_id, avatar_decoration_url, banner_url, banner_color, updated_at');
 
     if (error) throw error;
 

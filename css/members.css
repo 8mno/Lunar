@@ -108,7 +108,7 @@
 }
 
 .member-body { padding: 0 18px 18px; border-radius: 0 0 var(--radius) var(--radius); display: flex; flex-direction: column; flex: 1; background: #111214; }
-.member-top { display: flex; align-items: flex-end; gap: 12px; margin-top: -38px; margin-bottom: 12px; padding: 0 4px; }
+.member-top { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 12px; padding: 0 4px; }
 
 /* avatar with a cut-out ring: the card background color "bites" a
    notch out of the avatar border so the status badge sits inset into
@@ -116,26 +116,36 @@
    <a> to the member's Discord profile, so reset default link styles. */
 .member-avatar-wrap {
     position: relative; flex-shrink: 0; width: 76px; height: 76px;
+    margin-top: -38px;
     display: block; text-decoration: none;
 }
 .member-avatar-wrap:focus-visible {
     outline: 2px solid var(--member-accent); outline-offset: 3px; border-radius: 50%;
 }
 .member-avatar {
-    width: 76px; height: 76px; border-radius: 50%; object-fit: cover;
+    /* deliberately smaller than its container — this is what leaves
+       room for the decoration ring to sit around the avatar instead
+       of overlapping its edge (matching how Discord's own client
+       lays this out), rather than relying entirely on however much
+       transparent padding a given decoration asset happens to have */
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 86%; height: 86%; border-radius: 50%; object-fit: cover;
     background: #111214;
     display: block;
-    -webkit-mask-image: radial-gradient(circle 14px at 85.5% 85.5%, transparent 98%, #000 100%);
-    mask-image: radial-gradient(circle 14px at 85.5% 85.5%, transparent 98%, #000 100%);
+    -webkit-mask-image: radial-gradient(circle 16px at 88% 88%, transparent 98%, #000 100%);
+    mask-image: radial-gradient(circle 16px at 88% 88%, transparent 98%, #000 100%);
     transition: filter 0.2s;
 }
 .member-avatar-wrap:hover .member-avatar { filter: brightness(1.08); }
-/* real Discord avatar decoration — an image ring drawn over the
-   avatar, slightly larger so its art extends past the avatar edge
-   the way it does on an actual Discord profile */
+/* real Discord avatar decoration — decoration assets are square PNGs
+   with the transparent padding already baked in around their ring
+   art, so the decoration spans the full wrap while the avatar photo
+   underneath is sized down (see .member-avatar above) to leave it
+   room, rather than the decoration trying to bleed past a
+   full-sized avatar entirely on its own. */
 .member-avatar-decoration {
-    position: absolute; top: 50%; left: 50%;
-    width: 100px; height: 100px; transform: translate(-50%, -50%);
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
     pointer-events: none; z-index: 2;
 }
 .member-avatar-wrap.has-decoration .member-status-badge { z-index: 3; }
@@ -185,28 +195,6 @@
     border: 1px solid color-mix(in srgb, var(--member-accent) 30%, transparent);
     padding: 3px 9px; border-radius: 20px;
 }
-/* nameplate — a small collectible badge, tinted by Discord's own
-   palette name where recognized, falling back to the member's accent */
-.member-nameplate {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-family: var(--font-mono); font-size: 0.62rem;
-    color: #fff; letter-spacing: 0.2px;
-    background: color-mix(in srgb, var(--nameplate-color, var(--member-accent)) 35%, transparent);
-    border: 1px solid color-mix(in srgb, var(--nameplate-color, var(--member-accent)) 55%, transparent);
-    padding: 3px 9px; border-radius: 20px;
-}
-.member-nameplate i { font-size: 0.58rem; opacity: 0.85; }
-.member-nameplate[data-palette="crimson"]    { --nameplate-color: #ef4444; }
-.member-nameplate[data-palette="berry"]      { --nameplate-color: #ec4899; }
-.member-nameplate[data-palette="sky"]        { --nameplate-color: #38bdf8; }
-.member-nameplate[data-palette="teal"]       { --nameplate-color: #2dd4bf; }
-.member-nameplate[data-palette="forest"]     { --nameplate-color: #4ade80; }
-.member-nameplate[data-palette="bubble_gum"] { --nameplate-color: #f9a8d4; }
-.member-nameplate[data-palette="violet"]     { --nameplate-color: #a78bfa; }
-.member-nameplate[data-palette="cobalt"]     { --nameplate-color: #3b82f6; }
-.member-nameplate[data-palette="clover"]     { --nameplate-color: #22c55e; }
-.member-nameplate[data-palette="lemon"]      { --nameplate-color: #facc15; }
-.member-nameplate[data-palette="white"]      { --nameplate-color: #e5e7eb; }
 
 /* status pill — a light inline indicator (dot + label), not a boxed
    chip competing visually with the activity card below it */
