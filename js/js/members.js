@@ -531,6 +531,52 @@ function buildUnreachableCard(member) {
     return card;
 }
 
+/* ── PROFILE CACHE POLLING (decorations/banners) ──
+   Lanyard's presence socket never carries avatar_decoration_data or
+   banner data — Discord only pushes a minimal user object over the
+   presence gateway. So instead of waiting on a push that will never
+   come, this tab re-fetches /api/profile-cache on an interval, which
+   itself calls Discord live (bot-authenticated) on every request —
+   see api/profile-cache.js. This is how a member's decoration change
+   reaches the page without waiting for the old once-daily cron. */
+const PROFILE_CACHE_POLL_MS = 30000;
+let profilePollTimer = null;
+
+async function pollProfileCache(validIds) {
+    if (!validIds.length) return;
+    try {
+        const res = await fetch('/api/profile-cache');
+        if (!res.ok) return;
+        const json = await res.json();
+        const incoming = json.profiles || {};
+
+        // Only touch cards whose decoration/banner actually changed —
+        // re-rendering everyone every 30s would restart entrance
+        // animations and reset scroll-adjacent state for no reason.
+        validIds.forEach(id => {
+            const prev = profileCacheById.get(id) || null;
+            const next = incoming[id] || null;
+            const changed =
+                (prev?.avatar_decoration_url || null) !== (next?.avatar_decoration_url || null) ||
+                (prev?.banner_url || null) !== (next?.banner_url || null) ||
+                (prev?.banner_color || null) !== (next?.banner_color || null);
+
+            if (changed) {
+                profileCacheById.set(id, next);
+                updateSingleCard(id);
+            }
+        });
+    } catch (err) {
+        console.error('Profile cache poll failed:', err);
+    }
+}
+
+function startProfileCachePolling(validIds) {
+    clearInterval(profilePollTimer);
+    if (!validIds.length) return;
+    profilePollTimer = setInterval(() => pollProfileCache(validIds), PROFILE_CACHE_POLL_MS);
+}
+
 /* ── SORT + FILTER + RENDER ── */
 function sortedMembers() {
     const list = membersData.map(member => {
@@ -759,11 +805,14 @@ async function loadMembers() {
 
     if (validIds.length) connectLanyardSocket(validIds);
     else setLiveState('offline');
+
+    startProfileCachePolling(validIds);
 }
 
 window.addEventListener('DOMContentLoaded', loadMembers);
 window.addEventListener('beforeunload', () => {
     clearInterval(heartbeatTimer);
     clearTimeout(reconnectTimer);
+    clearInterval(profilePollTimer);
     if (socket) socket.close();
 });
